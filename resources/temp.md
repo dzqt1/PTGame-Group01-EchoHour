@@ -1,0 +1,1 @@
+Folder dành cho các resource khác
