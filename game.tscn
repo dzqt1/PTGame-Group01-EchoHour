@@ -1,4 +1,4 @@
-[gd_scene load_steps=23 format=3 uid="uid://cgdbyd1touiiv"]
+[gd_scene format=3 uid="uid://cgdbyd1touiiv"]
 
 [ext_resource type="Script" uid="uid://doccekke4a38j" path="res://scripts/systems/game_manager.gd" id="1_iotsf"]
 [ext_resource type="Texture2D" uid="uid://lggjtqmfopt3" path="res://assets/tiles/sprites/buttondown_blue.png" id="1_vef74"]
