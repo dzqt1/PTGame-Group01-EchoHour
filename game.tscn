@@ -10,8 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://d3p586qp8gwx" path="res://assets/tiles/sprites/normal_tile.png" id="7_7sc4i"]
 [ext_resource type="Texture2D" uid="uid://c8idvvdvjkybe" path="res://assets/tiles/sprites/trapdoorclose_blue.png" id="8_80cx4"]
 [ext_resource type="Texture2D" uid="uid://co1tkcy4l620h" path="res://assets/tiles/sprites/trapdooropen_blue.png" id="9_e8heu"]
-[ext_resource type="Texture2D" uid="uid://cxs7tj2rsp87r" path="res://assets/entities/sprites/character.png" id="10_hve3p"]
-[ext_resource type="Script" uid="uid://bctxu56jv4ble" path="res://scripts/character/player.gd" id="12_lc2xo"]
+[ext_resource type="PackedScene" uid="uid://dpksvy0lwglo2" path="res://scenes/player.tscn" id="11_mfdv2"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_iotsf"]
 texture = ExtResource("7_7sc4i")
@@ -70,15 +69,13 @@ sources/6 = SubResource("TileSetAtlasSource_rvswv")
 sources/7 = SubResource("TileSetAtlasSource_boyg6")
 sources/8 = SubResource("TileSetAtlasSource_e36ub")
 
-[node name="Game" type="Node2D"]
+[node name="Game" type="Node2D" unique_id=1253857120]
 script = ExtResource("1_iotsf")
 
-[node name="MapContainer" type="Node2D" parent="."]
+[node name="MapContainer" type="Node2D" parent="." unique_id=849884536]
 texture_filter = 1
 
-[node name="TileMapLayer" type="TileMapLayer" parent="MapContainer"]
+[node name="TileMapLayer" type="TileMapLayer" parent="MapContainer" unique_id=1999367755]
 tile_set = SubResource("TileSet_xa8c5")
 
-[node name="Player" type="Sprite2D" parent="MapContainer"]
-texture = ExtResource("10_hve3p")
-script = ExtResource("12_lc2xo")
+[node name="Player" parent="MapContainer" unique_id=1241688056 instance=ExtResource("11_mfdv2")]

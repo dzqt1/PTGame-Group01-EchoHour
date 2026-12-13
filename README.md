@@ -9,8 +9,8 @@ Group 01 - cam on lord gaben
 | Student ID | Name |
 | --- | --- |
 | 23120059 | Trần Đình Luân | 
-| 23120064 | Võ Thiện Nhân |
-| 23120066 | Nguyễn Thiện Nhân |
+| 23120064 | Nguyễn Thiện Nhân |
+| 23120066 | Võ Thiện Nhân |
 
 ## Run the game
 

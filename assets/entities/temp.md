@@ -1,1 +1,0 @@
-Folder dành cho các entities

@@ -59,11 +59,11 @@ func execute_recorded_step(recorded_dir: Vector2i) -> void:
 		var below_pos = grid_pos + Vector2i.DOWN
 		if game_manager.is_within_bounds(below_pos):
 			await _move_to(below_pos)
-		else:
+		# else:
 			_vanish()
 			return
 			
-	if remaining_turns <= 0:
+	# if remaining_turns <= 0:
 		_vanish()
 
 func _should_fall() -> bool:
@@ -96,7 +96,12 @@ func _try_move(dir: Vector2i) -> void:
 func _move_to(target_pos: Vector2i) -> void:
 	is_moving = true
 	var old_pos = grid_pos
+	var move_dir = target_pos - old_pos
 	grid_pos = target_pos
+	
+	# Lật sprite theo hướng
+	if move_dir.x != 0:
+		flip_h = move_dir.x < 0
 	
 	# Kiểm tra va chạm ngay khi Echo bắt đầu bước vào ô mới hoặc giao nhau với Player
 	if game_manager.check_echo_collision():

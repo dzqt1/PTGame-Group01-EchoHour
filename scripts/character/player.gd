@@ -1,4 +1,4 @@
-extends Node2D
+extends Sprite2D
 
 var grid_pos: Vector2i
 var game_manager: Node2D
@@ -84,6 +84,10 @@ func move_to(target_pos: Vector2i) -> void:
 	var old_pos = grid_pos
 	var move_dir = target_pos - old_pos
 	grid_pos = target_pos
+	
+	# Lật sprite theo hướng
+	if move_dir.x != 0:
+		flip_h = move_dir.x < 0
 	
 	# Kiểm tra va chạm ngay khi vừa xác định tọa độ đích (bắt được cả trường hợp đi xuyên qua nhau)
 	if game_manager.check_echo_collision():

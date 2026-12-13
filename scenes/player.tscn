@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://dpksvy0lwglo2"]
+
+[ext_resource type="Texture2D" uid="uid://cxs7tj2rsp87r" path="res://assets/entities/sprites/player.png" id="1_g2els"]
+[ext_resource type="Script" uid="uid://bctxu56jv4ble" path="res://scripts/character/player.gd" id="2_qhqgy"]
+
+[node name="Player" type="Sprite2D" unique_id=1241688056]
+texture = ExtResource("1_g2els")
+offset = Vector2(0, -5)
+script = ExtResource("2_qhqgy")
