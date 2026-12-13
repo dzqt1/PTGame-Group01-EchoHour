@@ -1,0 +1,112 @@
+extends Node2D
+
+var grid_pos: Vector2i
+var game_manager: Node2D
+var is_moving: bool = false
+var is_falling_step: bool = false
+
+const MOVE_DURATION = 0.15
+
+func init_position(start_coords: Vector2i, manager: Node2D) -> void:
+	grid_pos = start_coords
+	game_manager = manager
+	position = game_manager.grid_to_world(grid_pos)
+
+func _process(_delta: float) -> void:
+	if is_moving or game_manager == null or	 game_manager.is_game_over:
+		return
+		
+	# 1. Kiểm tra rơi tự do (nếu trapdoor bên dưới vừa mở ra, nhân vật sẽ rơi ngay lập tức)
+	if should_fall():
+		var below_pos = grid_pos + Vector2i.DOWN
+		if game_manager.is_within_bounds(below_pos):
+			is_falling_step = true
+			move_to(below_pos)
+		else:
+			print("Nhân vật đã rơi khỏi bản đồ! Reset level...")
+			game_manager.start_level("res://levels/level_1.json")
+		return
+		
+	# 2. Nhận phím di chuyển
+	var input_dir = Vector2i.ZERO
+	if Input.is_action_pressed("ui_left"):
+		input_dir = Vector2i.LEFT
+	elif Input.is_action_pressed("ui_right"):
+		input_dir = Vector2i.RIGHT
+	elif Input.is_action_pressed("ui_up"):
+		input_dir = Vector2i.UP
+	elif Input.is_action_pressed("ui_down"):
+		input_dir = Vector2i.DOWN
+		
+	if input_dir != Vector2i.ZERO:
+		is_falling_step = false
+		try_move(input_dir)
+
+func should_fall() -> bool:
+	# Đang bám trên thang thì không rơi
+	if game_manager.is_ladder(grid_pos):
+		return false
+		
+	# Kiểm tra chính ô hiện tại có mặt sàn đỡ (normal hoặc trapdoor đóng) hay không
+	if game_manager.has_ground_support(grid_pos):
+		return false
+		
+	# Ngoài ra, nếu ngay bên dưới là đỉnh thang thì cũng đứng vững
+	var below_pos = grid_pos + Vector2i.DOWN
+	if game_manager.is_ladder(below_pos):
+		return false
+		
+	return true
+
+func try_move(dir: Vector2i) -> void:
+	var target_pos = grid_pos + dir
+	if not game_manager.is_within_bounds(target_pos):
+		return
+		
+	# Đi ngang (Trái / Phải)
+	if dir == Vector2i.LEFT or dir == Vector2i.RIGHT:
+		if game_manager.can_move_horizontally_to(target_pos):
+			move_to(target_pos)
+			
+	# Leo lên (Chỉ leo được khi ô hiện tại là thang và ô trên không bị cửa đóng chặn)
+	elif dir == Vector2i.UP:
+		if game_manager.is_ladder(grid_pos) and game_manager.can_move_horizontally_to(target_pos):
+			move_to(target_pos)
+			
+	# Leo xuống (Khi đang ở thang hoặc ô bên dưới là thang)
+	elif dir == Vector2i.DOWN:
+		if game_manager.is_ladder(grid_pos) or game_manager.is_ladder(target_pos):
+			if game_manager.can_move_horizontally_to(target_pos):
+				move_to(target_pos)
+
+func move_to(target_pos: Vector2i) -> void:
+	is_moving = true
+	var old_pos = grid_pos
+	var move_dir = target_pos - old_pos
+	grid_pos = target_pos
+	
+	# Kiểm tra va chạm ngay khi vừa xác định tọa độ đích (bắt được cả trường hợp đi xuyên qua nhau)
+	if game_manager.check_echo_collision():
+		is_moving = false
+		return
+
+	game_manager.on_entity_left_cell(old_pos, self)
+	
+	var target_world_pos = game_manager.grid_to_world(grid_pos)
+	var tween = create_tween()
+	tween.tween_property(self, "position", target_world_pos, MOVE_DURATION).set_trans(Tween.TRANS_SINE)
+	
+	await tween.finished
+	is_moving = false
+
+	if game_manager.is_game_over:
+		return
+	
+	game_manager.on_entity_entered_cell(grid_pos, self)
+	
+	# Chỉ ghi nhận vào lịch sử nếu là bước đi chủ động (không tính lúc rơi tự do vì Echo tự tính trọng lực riêng)
+	if not is_falling_step:
+		game_manager.register_player_step(move_dir)
+
+	# Kiểm tra lại lần nữa sau khi Echo cũng vừa thực hiện xong bước đi tương ứng
+	game_manager.check_echo_collision()

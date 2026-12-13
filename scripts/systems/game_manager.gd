@@ -1,0 +1,237 @@
+extends Node2D
+
+const BASE_TILE_SIZE = 32.0   # Kích thước gốc của 1 tile trong TileSet
+const TARGET_TILE_SIZE = 64.0 # Kích thước hiển thị mong muốn (192x192)
+
+const ECHO_SCENE = preload("res://scenes/echo.tscn")
+
+# Ánh xạ loại/trạng thái tile sang source_id trong TileSet (mỗi ảnh rời 32x32 là 1 source_id)
+const TILE_SOURCE_MAP = {
+	"normal": 0,
+	"ladder": 1,
+	"button_released": 2,
+	"button_pressed": 3,
+	"door_closed": 4,
+	"door_open": 5,
+	"trapdoor_closed": 6,
+	"trapdoor_open": 7,
+	"goal": 8
+}
+
+@onready var map_container: Node2D = $MapContainer
+@onready var tile_map: TileMapLayer = $MapContainer/TileMapLayer
+@onready var player: Node2D = $MapContainer/Player
+
+var current_level: LevelData
+var map_loader: BaseMapLoader
+
+# Echo interaction manage variables
+var move_history: Array[Vector2i] = []
+var active_echo: EchoEntity = null
+var cell_occupants: Dictionary = {} # Key: Vector2i -> Value: Array của các Node2D đang đứng trên ô đó
+
+# Game over (skill issue detected)
+var is_game_over: bool = false
+
+func _ready() -> void:
+	map_loader = JsonMapLoader.new()
+	start_level("res://levels/level_1.json")
+	get_viewport().size_changed.connect(center_and_scale_map)
+
+func start_level(file_path: String) -> void:
+	is_game_over = false
+	current_level = map_loader.load_from_file(file_path)
+	if current_level == null:
+		return
+		
+	# Reset dữ liệu Echo và lịch sử mỗi khi bắt đầu/reset màn chơi
+	move_history.clear()
+	cell_occupants.clear()
+	if active_echo != null and is_instance_valid(active_echo):
+		active_echo.queue_free()
+		active_echo = null
+		
+	build_visual_map()
+	player.init_position(current_level.player_start_pos, self)
+	on_entity_entered_cell(current_level.player_start_pos, player)
+	center_and_scale_map()
+
+func build_visual_map() -> void:
+	tile_map.clear()
+	for coords in current_level.cells:
+		update_cell_visual(current_level.cells[coords])
+
+func update_cell_visual(cell: TileCell) -> void:
+	var visual_key = cell.type
+	
+	match cell.type:
+		"button":
+			visual_key = "button_pressed" if cell.get_prop("is_pressed", false) else "button_released"
+		"door":
+			visual_key = "door_open" if cell.get_prop("is_open", false) else "door_closed"
+		"trapdoor":
+			visual_key = "trapdoor_open" if cell.get_prop("is_open", false) else "trapdoor_closed"
+			
+	if TILE_SOURCE_MAP.has(visual_key):
+		# Với các ảnh rời 32x32, tọa độ atlas luôn là Vector2i(0, 0)
+		tile_map.set_cell(cell.coords, TILE_SOURCE_MAP[visual_key], Vector2i(0, 0))
+	else:
+		tile_map.erase_cell(cell.coords)
+
+# --- API truy vấn dành cho Player ---
+
+func is_within_bounds(coords: Vector2i) -> bool:
+	return coords.x >= 0 and coords.x < current_level.width and coords.y >= 0 and coords.y < current_level.height
+
+func get_cell_at(coords: Vector2i) -> TileCell:
+	if not is_within_bounds(coords):
+		return null
+	return current_level.get_cell(coords)
+
+func can_move_horizontally_to(coords: Vector2i) -> bool:
+	if not is_within_bounds(coords):
+		return false
+	return get_cell_at(coords).allows_horizontal_entry()
+
+func has_ground_support(coords: Vector2i) -> bool:
+	# Nếu rơi xuống đáy màn hình thì không có sàn đỡ (có thể xử lý thua/reset tại đây)
+	if not is_within_bounds(coords):
+		return false
+	return get_cell_at(coords).can_support_from_below()
+
+func is_ladder(coords: Vector2i) -> bool:
+	if not is_within_bounds(coords):
+		return false
+	return get_cell_at(coords).is_ladder()
+
+# --- Xử lý sự kiện khi nhân vật rời/bước vào ô ---
+
+func on_entity_left_cell(coords: Vector2i, entity: Node2D) -> void:
+	if cell_occupants.has(coords):
+		cell_occupants[coords].erase(entity)
+		
+	var cell = get_cell_at(coords)
+	if cell == null:
+		return
+		
+	# Chỉ nhả nút "hold" khi KHÔNG CÒN thực thể nào đứng trên ô đó
+	if cell.type == "button" and cell.get_prop("mode", "toggle") == "hold":
+		if cell_occupants.get(coords, []).is_empty():
+			cell.set_prop("is_pressed", false)
+			update_cell_visual(cell)
+			_trigger_linked_objects(cell.get_prop("target_id", ""), false)
+
+func on_entity_entered_cell(coords: Vector2i, entity: Node2D) -> void:
+	if not cell_occupants.has(coords):
+		cell_occupants[coords] = []
+	if not cell_occupants[coords].has(entity):
+		cell_occupants[coords].append(entity)
+		
+	var cell = get_cell_at(coords)
+	if cell == null:
+		return
+		
+	if cell.type == "button":
+		var mode = cell.get_prop("mode", "toggle")
+		# Với nút "hold", chỉ kích hoạt nếu trước đó nút chưa bị đè
+		if mode == "hold":
+			if not cell.get_prop("is_pressed", false):
+				cell.set_prop("is_pressed", true)
+				update_cell_visual(cell)
+				_trigger_linked_objects(cell.get_prop("target_id", ""), true)
+		else:
+			var new_state = not cell.get_prop("is_pressed", false)
+			cell.set_prop("is_pressed", new_state)
+			update_cell_visual(cell)
+			_trigger_linked_objects(cell.get_prop("target_id", ""), new_state)
+			
+	# Chỉ Player thực sự chạm Goal mới tính là qua màn (Echo chạm Goal không thắng)
+	elif cell.type == "goal" and entity == player:
+		print("Hoàn thành màn chơi: ", current_level.level_name)
+
+func register_player_step(dir: Vector2i) -> void:
+	if not current_level.echo_enabled:
+		return
+		
+	move_history.append(dir)
+	var total_steps = move_history.size()
+	
+	# 1. Đúng thời điểm đủ echo_delay -> Triệu hồi Echo tại vị trí xuất phát ban đầu của Player
+	if total_steps == current_level.echo_delay and current_level.echo_turn > 0:
+		_spawn_echo()
+		
+	# 2. Từ bước tiếp theo trở đi -> Ra lệnh cho Echo lặp lại bước đi tương ứng trong quá khứ
+	elif total_steps > current_level.echo_delay and active_echo != null and is_instance_valid(active_echo):
+		var history_index = total_steps - current_level.echo_delay - 1
+		if history_index < move_history.size():
+			active_echo.execute_recorded_step(move_history[history_index])
+
+func _spawn_echo() -> void:
+	active_echo = ECHO_SCENE.instantiate() as EchoEntity
+	map_container.add_child(active_echo)
+	active_echo.setup(current_level.player_start_pos, current_level.echo_turn, self)
+	check_echo_collision() # Kiểm tra va chạm ngay khi Echo vừa xuất hiện
+
+func _trigger_linked_objects(target_id: String, open_state: bool) -> void:
+	if target_id == "":
+		return
+	for coords in current_level.cells:
+		var c: TileCell = current_level.cells[coords]
+		if (c.type == "door" or c.type == "trapdoor") and c.get_prop("id") == target_id:
+			c.set_prop("is_open", open_state)
+			update_cell_visual(c)
+			
+# --- Kiểm tra va chạm giữa Player và Echo ---
+
+func check_echo_collision() -> bool:
+	if is_game_over or active_echo == null or not is_instance_valid(active_echo):
+		return false
+		
+	# Trường hợp 1: Cả hai đang đứng hoặc cùng hướng tới 1 ô tọa độ
+	if player.grid_pos == active_echo.grid_pos:
+		trigger_game_over("Chạm phải Dư ảnh (cùng ô)!")
+		return true
+		
+	# Trường hợp 2: Đi ngược chiều xuyên qua nhau (hoán đổi vị trí cũ và mới trong cùng 1 nhịp)
+	if player.grid_pos == active_echo.prev_grid_pos and active_echo.grid_pos == player.prev_grid_pos:
+		trigger_game_over("Chạm phải Dư ảnh (đi xuyên qua nhau)!")
+		return true
+		
+	return false
+
+func trigger_game_over(reason: String = "Game Over") -> void:
+	if is_game_over:
+		return
+	is_game_over = true
+	print("GAME OVER: ", reason)
+	
+	# Hiệu ứng chớp đỏ báo hiệu thua trước khi tự động chơi lại màn
+	player.modulate = Color(1.0, 0.2, 0.2)
+	if active_echo != null and is_instance_valid(active_echo):
+		active_echo.modulate = Color(1.0, 0.2, 0.2)
+		
+	await get_tree().create_timer(0.6).timeout
+	player.modulate = Color.WHITE
+	start_level("res://levels/level_1.json")
+
+func grid_to_world(coords: Vector2i) -> Vector2:
+	return Vector2(coords.x * BASE_TILE_SIZE + BASE_TILE_SIZE / 2.0, coords.y * BASE_TILE_SIZE + BASE_TILE_SIZE / 2.0)
+
+func center_and_scale_map() -> void:
+	if current_level == null:
+		return
+		
+	# 1. Tính hệ số phóng đại (192 / 32 = 6.0)
+	var scale_factor: float = TARGET_TILE_SIZE / BASE_TILE_SIZE
+	map_container.scale = Vector2(scale_factor, scale_factor)
+	
+	# 2. Tính tổng chiều rộng và chiều cao thực tế của bản đồ sau khi phóng to (tính bằng pixel)
+	var map_pixel_width: float = current_level.width * TARGET_TILE_SIZE
+	var map_pixel_height: float = current_level.height * TARGET_TILE_SIZE
+	
+	# 3. Lấy kích thước khung hình (Viewport) hiện tại và đặt MapContainer vào chính giữa
+	var viewport_size: Vector2 = get_viewport_rect().size
+	map_container.position = Vector2(
+		(viewport_size.x - map_pixel_width) / 2.0,
+		(viewport_size.y - map_pixel_height) / 2.0
+	)

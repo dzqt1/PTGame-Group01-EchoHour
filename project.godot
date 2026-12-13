@@ -11,5 +11,18 @@ config_version=5
 [application]
 
 config/name="Echo Hour"
+run/main_scene="uid://cgdbyd1touiiv"
 config/features=PackedStringArray("4.4", "Forward Plus")
 config/icon="res://icon.svg"
+
+[display]
+
+window/size/viewport_width=960
+window/size/viewport_height=640
+window/size/window_width_override=960
+window/size/window_height_override=640
+window/stretch/mode="canvas_items"
+
+[rendering]
+
+environment/defaults/default_clear_color=Color(0.0470588, 0.0666667, 0.101961, 1)

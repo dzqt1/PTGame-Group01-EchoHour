@@ -1,0 +1,67 @@
+{
+	"level_name": "Màn 0: Test",
+	"width": 12,
+	"height": 7,
+	"player_spawn": {
+		"x": 1,
+		"y": 1
+	},
+	"tiles": [
+		{ "x": 0, "y": 2, "type": "normal" },
+		{ "x": 1, "y": 2, "type": "normal" },
+		{ "x": 2, "y": 2, "type": "normal" },
+		{ "x": 3, "y": 2, "type": "normal" },
+		{ "x": 4, "y": 2, "type": "normal" },
+		{
+			"x": 5,
+			"y": 2,
+			"type": "trapdoor",
+			"properties": {
+				"id": "trap_1",
+				"is_open": false
+			}
+		},
+		{ "x": 6, "y": 2, "type": "normal" },
+		{ "x": 7, "y": 2, "type": "normal" },
+		{
+			"x": 8,
+			"y": 1,
+			"type": "door",
+			"properties": {
+				"id": "door_1",
+				"is_open": false
+			}
+		},
+		{ "x": 8, "y": 2, "type": "normal" },
+		{ "x": 9, "y": 1, "type": "goal" },
+		{ "x": 9, "y": 2, "type": "normal" },
+		{ "x": 10, "y": 2, "type": "normal" },
+		{
+			"x": 4,
+			"y": 1,
+			"type": "button",
+			"properties": {
+				"target_id": "trap_1",
+				"mode": "hold",
+				"is_pressed": false
+			}
+		},
+		{ "x": 6, "y": 3, "type": "ladder" },
+		{ "x": 6, "y": 4, "type": "ladder" },
+		{
+			"x": 5,
+			"y": 4,
+			"type": "button",
+			"properties": {
+				"target_id": "door_1",
+				"mode": "toggle",
+				"is_pressed": false
+			}
+		},
+		{ "x": 3, "y": 5, "type": "normal" },
+		{ "x": 4, "y": 5, "type": "normal" },
+		{ "x": 5, "y": 5, "type": "normal" },
+		{ "x": 6, "y": 5, "type": "normal" },
+		{ "x": 7, "y": 5, "type": "normal" }
+	]
+}
