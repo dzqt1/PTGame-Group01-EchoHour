@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://cgdbyd1touiiv"]
+
+[ext_resource type="Script" uid="uid://doccekke4a38j" path="res://scripts/systems/game_manager.gd" id="1_lnu2h"]
+[ext_resource type="TileSet" uid="uid://on0ii3hy1anb" path="res://assets/tiles/tile_sets/map_tile.tres" id="2_lbhrr"]
+[ext_resource type="PackedScene" uid="uid://dpksvy0lwglo2" path="res://scenes/player.tscn" id="3_iywne"]
+
+[node name="Game" type="Node2D" unique_id=1253857120]
+script = ExtResource("1_lnu2h")
+
+[node name="MapContainer" type="Node2D" parent="." unique_id=849884536]
+texture_filter = 1
+
+[node name="TileMapLayer" type="TileMapLayer" parent="MapContainer" unique_id=1999367755]
+tile_set = ExtResource("2_lbhrr")
+
+[node name="Player" parent="MapContainer" unique_id=1241688056 instance=ExtResource("3_iywne")]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=248921291]
+
+[node name="BackButton" type="Button" parent="CanvasLayer" unique_id=952577601]
+offset_left = 8.0
+offset_top = 6.0
+offset_right = 61.0
+offset_bottom = 37.0
+text = "Menu"

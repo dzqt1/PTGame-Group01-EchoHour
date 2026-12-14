@@ -36,6 +36,11 @@ func save_to_file(level_data: LevelData, file_path: String) -> bool:
 			"x": level_data.player_start_pos.x,
 			"y": level_data.player_start_pos.y
 		},
+		"echo_config": {
+			"enabled": level_data.echo_enabled,
+			"echo_delay": level_data.echo_delay,
+			"echo_turn": level_data.echo_turn
+		},
 		"tiles": tiles_array
 	}
 	

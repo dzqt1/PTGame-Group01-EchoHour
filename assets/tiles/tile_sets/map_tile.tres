@@ -1,0 +1,68 @@
+[gd_resource type="TileSet" format=3 uid="uid://on0ii3hy1anb"]
+
+[ext_resource type="Texture2D" uid="uid://d3p586qp8gwx" path="res://assets/tiles/sprites/normal_tile.png" id="1_ctck2"]
+[ext_resource type="Texture2D" uid="uid://bu3j5s6tjqvyy" path="res://assets/tiles/sprites/ladder_tile.png" id="2_pu3b8"]
+[ext_resource type="Texture2D" uid="uid://c1t04aasqmrp5" path="res://assets/tiles/sprites/button_blue.png" id="3_27iob"]
+[ext_resource type="Texture2D" uid="uid://lggjtqmfopt3" path="res://assets/tiles/sprites/buttondown_blue.png" id="4_hqgn2"]
+[ext_resource type="Texture2D" uid="uid://btupk66x2hgaa" path="res://assets/tiles/sprites/doorclose_blue.png" id="5_vudwb"]
+[ext_resource type="Texture2D" uid="uid://diqjbnjvobsnm" path="res://assets/tiles/sprites/dooropen_blue.png" id="6_3wtnf"]
+[ext_resource type="Texture2D" uid="uid://c8idvvdvjkybe" path="res://assets/tiles/sprites/trapdoorclose_blue.png" id="7_w1r8u"]
+[ext_resource type="Texture2D" uid="uid://co1tkcy4l620h" path="res://assets/tiles/sprites/trapdooropen_blue.png" id="8_j51y1"]
+[ext_resource type="Texture2D" uid="uid://dwfs0nyxsfy13" path="res://assets/tiles/sprites/finish_tile.png" id="9_fx1ri"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_iotsf"]
+texture = ExtResource("1_ctck2")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_lc2xo"]
+texture = ExtResource("2_pu3b8")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_215e1"]
+texture = ExtResource("3_27iob")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_7sc4i"]
+texture = ExtResource("4_hqgn2")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_80cx4"]
+texture = ExtResource("5_vudwb")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_e8heu"]
+texture = ExtResource("6_3wtnf")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_rvswv"]
+texture = ExtResource("7_w1r8u")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_boyg6"]
+texture = ExtResource("8_j51y1")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_e36ub"]
+texture = ExtResource("9_fx1ri")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+
+[resource]
+tile_size = Vector2i(32, 32)
+sources/0 = SubResource("TileSetAtlasSource_iotsf")
+sources/1 = SubResource("TileSetAtlasSource_lc2xo")
+sources/2 = SubResource("TileSetAtlasSource_215e1")
+sources/3 = SubResource("TileSetAtlasSource_7sc4i")
+sources/4 = SubResource("TileSetAtlasSource_80cx4")
+sources/5 = SubResource("TileSetAtlasSource_e8heu")
+sources/6 = SubResource("TileSetAtlasSource_rvswv")
+sources/7 = SubResource("TileSetAtlasSource_boyg6")
+sources/8 = SubResource("TileSetAtlasSource_e36ub")

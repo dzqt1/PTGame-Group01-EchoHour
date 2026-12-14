@@ -15,10 +15,14 @@ compatibility/default_parent_skeleton_in_mesh_instance_3d=true
 [application]
 
 config/name="Echo Hour"
-run/main_scene="uid://cgdbyd1touiiv"
+run/main_scene="uid://xfumtj615rrk"
 config/features=PackedStringArray("4.8", "Forward Plus")
 config/icon="res://assets/icon.svg"
 <<<<<<<Updatedupstreamrun/main_scene="uid://cgdbyd1touiiv"
+
+[autoload]
+
+GameSession="*uid://kqhk0a6cj8se"
 
 [display]
 

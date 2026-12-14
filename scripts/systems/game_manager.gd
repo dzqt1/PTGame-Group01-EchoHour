@@ -1,7 +1,8 @@
+class_name GameManager
 extends Node2D
 
 const BASE_TILE_SIZE = 32.0   # Kích thước gốc của 1 tile trong TileSet
-const TARGET_TILE_SIZE = 64.0 # Kích thước hiển thị mong muốn (192x192)
+const TARGET_TILE_SIZE = 86.0 # Kích thước hiển thị mong muốn
 
 const ECHO_SCENE = preload("res://scenes/echo.tscn")
 
@@ -35,8 +36,18 @@ var is_game_over: bool = false
 
 func _ready() -> void:
 	map_loader = JsonMapLoader.new()
-	start_level("res://levels/level_1.json")
+	start_level(GameSession.current_level_path)
 	get_viewport().size_changed.connect(center_and_scale_map)
+	
+	var back_btn: Button = $CanvasLayer/BackButton
+	back_btn.text = "Back to Editor" if GameSession.is_testing_from_editor else "Back to Menu"
+	back_btn.pressed.connect(_on_back_pressed)
+
+func _on_back_pressed() -> void:
+	if GameSession.is_testing_from_editor:
+		GameSession.open_editor(GameSession.TEMP_TEST_PATH)
+	else:
+		get_tree().change_scene_to_file("res://scenes/ui/menus/main_menu.tscn")
 
 func start_level(file_path: String) -> void:
 	is_game_over = false

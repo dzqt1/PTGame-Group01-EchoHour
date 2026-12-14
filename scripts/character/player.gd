@@ -24,7 +24,7 @@ func _process(_delta: float) -> void:
 			move_to(below_pos)
 		else:
 			print("Nhân vật đã rơi khỏi bản đồ! Reset level...")
-			game_manager.start_level("res://levels/level_1.json")
+			game_manager.start_level(GameSession.current_level_path)
 		return
 		
 	# 2. Nhận phím di chuyển
