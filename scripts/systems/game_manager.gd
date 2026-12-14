@@ -2,7 +2,7 @@ class_name GameManager
 extends Node2D
 
 const BASE_TILE_SIZE = 32.0   # Kích thước gốc của 1 tile trong TileSet
-const TARGET_TILE_SIZE = 86.0 # Kích thước hiển thị mong muốn
+const TARGET_TILE_SIZE = 72.0 # Kích thước hiển thị mong muốn
 
 const ECHO_SCENE = preload("res://scenes/echo.tscn")
 
@@ -223,7 +223,7 @@ func trigger_game_over(reason: String = "Game Over") -> void:
 		
 	await get_tree().create_timer(0.6).timeout
 	player.modulate = Color.WHITE
-	start_level("res://levels/level_1.json")
+	start_level(GameSession.current_level_path)
 
 func grid_to_world(coords: Vector2i) -> Vector2:
 	return Vector2(coords.x * BASE_TILE_SIZE + BASE_TILE_SIZE / 2.0, coords.y * BASE_TILE_SIZE + BASE_TILE_SIZE / 2.0)
