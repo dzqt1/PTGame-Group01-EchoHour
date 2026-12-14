@@ -3,9 +3,35 @@
 [ext_resource type="Script" uid="uid://doccekke4a38j" path="res://scripts/systems/game_manager.gd" id="1_lnu2h"]
 [ext_resource type="TileSet" uid="uid://on0ii3hy1anb" path="res://assets/tiles/tile_sets/map_tile.tres" id="2_lbhrr"]
 [ext_resource type="PackedScene" uid="uid://dpksvy0lwglo2" path="res://scenes/player.tscn" id="3_iywne"]
+[ext_resource type="Texture2D" uid="uid://xn08j3l8su87" path="res://assets/background/red-ish.png" id="4_bg"]
+[ext_resource type="Theme" uid="uid://cjej2ijijij8r" path="res://assets/ui/ui_theme.tres" id="5_ui_theme"]
 
 [node name="Game" type="Node2D" unique_id=1253857120]
 script = ExtResource("1_lnu2h")
+
+[node name="BackgroundLayer" type="CanvasLayer" parent="." unique_id=510255319]
+layer = -1
+
+[node name="Background" type="TextureRect" parent="BackgroundLayer" unique_id=1283024343]
+texture_filter = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("4_bg")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Overlay" type="ColorRect" parent="BackgroundLayer" unique_id=1651661630]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0.5882353)
 
 [node name="MapContainer" type="Node2D" parent="." unique_id=849884536]
 texture_filter = 1
@@ -18,8 +44,52 @@ tile_set = ExtResource("2_lbhrr")
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=248921291]
 
 [node name="BackButton" type="Button" parent="CanvasLayer" unique_id=952577601]
-offset_left = 8.0
-offset_top = 6.0
-offset_right = 61.0
-offset_bottom = 37.0
+offset_left = 12.0
+offset_top = 12.0
+offset_right = 292.0
+offset_bottom = 68.0
+theme = ExtResource("5_ui_theme")
 text = "Menu"
+
+[node name="HudRoot" type="Control" parent="CanvasLayer" unique_id=2069402173]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("5_ui_theme")
+
+[node name="HintPanel" type="PanelContainer" parent="CanvasLayer/HudRoot" unique_id=1669682093]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 12.0
+offset_top = -66.0
+offset_right = 300.0
+offset_bottom = -12.0
+grow_vertical = 0
+mouse_filter = 2
+theme_type_variation = &"HudPanel"
+
+[node name="HBox" type="HBoxContainer" parent="CanvasLayer/HudRoot/HintPanel" unique_id=1065359657]
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="KeycapPanel" type="PanelContainer" parent="CanvasLayer/HudRoot/HintPanel/HBox" unique_id=1756297270]
+layout_mode = 2
+theme_type_variation = &"KeycapPanel"
+
+[node name="KeyLabel" type="Label" parent="CanvasLayer/HudRoot/HintPanel/HBox/KeycapPanel" unique_id=475808243]
+layout_mode = 2
+text = "ARROWS"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HintLabel" type="Label" parent="CanvasLayer/HudRoot/HintPanel/HBox" unique_id=1954040401]
+layout_mode = 2
+text = "MOVE"
+vertical_alignment = 1

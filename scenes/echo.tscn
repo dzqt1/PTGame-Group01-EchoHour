@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://d1wojcv80o166"]
 
-[ext_resource type="Texture2D" uid="uid://st0i46lg4baw" path="res://assets/entities/sprites/echo.png" id="1_qgr1w"]
+[ext_resource type="Texture2D" uid="uid://st0i46lg4baw" path="res://assets/entities/sprites/echo/echo.png" id="1_qgr1w"]
 [ext_resource type="Script" uid="uid://cp2qye1up0i5x" path="res://scripts/character/echo.gd" id="2_11v73"]
 
 [node name="Echo" type="Sprite2D" unique_id=2104758832]
