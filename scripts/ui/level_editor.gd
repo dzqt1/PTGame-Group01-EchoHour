@@ -1,0 +1,249 @@
+extends Node2D
+
+const BASE_TILE_SIZE = 32.0
+# Chừa khoảng trống bên phải 360px cho bảng công cụ UI
+const UI_PANEL_WIDTH = 360.0
+
+const TILE_SOURCE_MAP = {
+	"normal": 0,
+	"ladder": 1,
+	"button": 2,
+	"door": 4,
+	"trapdoor": 6,
+	"goal": 8
+}
+
+const BRUSH_TYPES = ["normal", "ladder", "button", "door", "trapdoor", "goal", "player_spawn"]
+
+@onready var map_container: Node2D = $MapContainer
+@onready var tile_map: TileMapLayer = $MapContainer/TileMapLayer
+@onready var player_marker: Sprite2D = $MapContainer/PlayerMarker
+
+@onready var level_name_input: LineEdit = $CanvasLayer/SidePanel/VBox/LevelNameInput
+@onready var width_spin: SpinBox = $CanvasLayer/SidePanel/VBox/SizeBox/WidthSpin
+@onready var height_spin: SpinBox = $CanvasLayer/SidePanel/VBox/SizeBox/HeightSpin
+@onready var brush_selector: OptionButton = $CanvasLayer/SidePanel/VBox/BrushSelector
+
+@onready var props_container: VBoxContainer = $CanvasLayer/SidePanel/VBox/PropsContainer
+@onready var link_id_input: LineEdit = $CanvasLayer/SidePanel/VBox/PropsContainer/LinkIdInput
+@onready var mode_option: OptionButton = $CanvasLayer/SidePanel/VBox/PropsContainer/ModeOption
+@onready var file_dialog: FileDialog = $CanvasLayer/FileDialog
+
+@onready var echo_check: CheckBox = $CanvasLayer/SidePanel/VBox/EchoSection/EchoCheck
+@onready var echo_params_box: HBoxContainer = $CanvasLayer/SidePanel/VBox/EchoSection/EchoParamsBox
+@onready var delay_spin: SpinBox = $CanvasLayer/SidePanel/VBox/EchoSection/EchoParamsBox/DelaySpin
+@onready var turn_spin: SpinBox = $CanvasLayer/SidePanel/VBox/EchoSection/EchoParamsBox/TurnSpin
+
+var current_level: LevelData
+var exporter := JsonMapExporter.new()
+var loader := JsonMapLoader.new()
+var is_saving_mode: bool = true
+
+func _ready() -> void:
+	for b_type in BRUSH_TYPES:
+		brush_selector.add_item(b_type.capitalize())
+		
+	mode_option.add_item("toggle")
+	mode_option.add_item("hold")
+	
+	brush_selector.item_selected.connect(_on_brush_changed)
+	$CanvasLayer/SidePanel/VBox/SizeBox/ResizeBtn.pressed.connect(_on_resize_pressed)
+	$CanvasLayer/SidePanel/VBox/TestPlayBtn.pressed.connect(_on_test_play_pressed)
+	$CanvasLayer/SidePanel/VBox/SaveBtn.pressed.connect(_on_save_pressed)
+	$CanvasLayer/SidePanel/VBox/LoadBtn.pressed.connect(_on_load_pressed)
+	$CanvasLayer/SidePanel/VBox/BackMenuBtn.pressed.connect(_on_back_menu_pressed)
+	file_dialog.file_selected.connect(_on_file_selected)
+	get_viewport().size_changed.connect(_fit_map_to_workspace)
+	
+	_on_brush_changed(0)
+	
+	echo_check.toggled.connect(_on_echo_toggled)
+	_on_echo_toggled(echo_check.button_pressed)
+	
+	# Nếu quay lại từ chế độ Test Play, nạp lại màn đang làm dở
+	if GameSession.current_level_path != "" and FileAccess.file_exists(GameSession.current_level_path):
+		_load_level_into_editor(GameSession.current_level_path)
+	else:
+		_init_blank_level(int(width_spin.value), int(height_spin.value))
+
+func _sync_ui_to_level_data() -> void:
+	current_level.level_name = level_name_input.text if level_name_input.text != "" else "Untitled"
+	current_level.echo_enabled = echo_check.button_pressed
+	current_level.echo_delay = int(delay_spin.value)
+	current_level.echo_turn = int(turn_spin.value)
+
+func _init_blank_level(w: int, h: int) -> void:
+	current_level = LevelData.new()
+	current_level.level_name = "Màn chơi mới"
+	current_level.width = w
+	current_level.height = h
+	current_level.player_start_pos = Vector2i(1, h - 2)
+	
+	echo_check.button_pressed = false
+	delay_spin.value = 3
+	turn_spin.value = 5
+	
+	for y in range(h):
+		for x in range(w):
+			var pos = Vector2i(x, y)
+			var tile_type = "normal" if y == h - 1 else "empty"
+			current_level.set_cell(TileCell.new(pos, tile_type))
+			
+	_refresh_visuals()
+
+# --- Tự động phóng to và căn giữa lưới vào vùng làm việc bên trái UI ---
+
+func _fit_map_to_workspace() -> void:
+	if current_level == null:
+		return
+	var viewport_size = get_viewport_rect().size
+	var avail_w = max(viewport_size.x - UI_PANEL_WIDTH - 80.0, 200.0)
+	var avail_h = max(viewport_size.y - 80.0, 200.0)
+	
+	var scale_x = avail_w / (current_level.width * BASE_TILE_SIZE)
+	var scale_y = avail_h / (current_level.height * BASE_TILE_SIZE)
+	var final_scale = min(scale_x, scale_y, 6.0) # Giới hạn phóng tối đa 192x192 (6x)
+	
+	map_container.scale = Vector2(final_scale, final_scale)
+	var map_w = current_level.width * BASE_TILE_SIZE * final_scale
+	var map_h = current_level.height * BASE_TILE_SIZE * final_scale
+	
+	map_container.position = Vector2(
+		(avail_w + 80.0 - map_w) / 2.0,
+		(viewport_size.y - map_h) / 2.0
+	)
+	queue_redraw()
+
+# --- Vẽ / Xóa tile bằng chuột ---
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventMouseButton and event.pressed:
+		# Chuyển tọa độ chuột màn hình sang tọa độ cục bộ bên trong MapContainer
+		var local_pos = map_container.to_local(get_global_mouse_position())
+		var grid_coords = Vector2i(floor(local_pos.x / BASE_TILE_SIZE), floor(local_pos.y / BASE_TILE_SIZE))
+		
+		if grid_coords.x < 0 or grid_coords.x >= current_level.width or grid_coords.y < 0 or grid_coords.y >= current_level.height:
+			return
+			
+		if event.button_index == MOUSE_BUTTON_LEFT:
+			_paint_cell(grid_coords)
+		elif event.button_index == MOUSE_BUTTON_RIGHT:
+			_erase_cell(grid_coords)
+
+func _paint_cell(coords: Vector2i) -> void:
+	var selected_type = BRUSH_TYPES[brush_selector.selected]
+	
+	if selected_type == "player_spawn":
+		current_level.player_start_pos = coords
+		player_marker.position = _grid_to_local(coords)
+		return
+		
+	var props: Dictionary = {}
+	var link_id = link_id_input.text.strip_edges()
+	if link_id == "":
+		link_id = "obj_1"
+		
+	match selected_type:
+		"button":
+			props = {
+				"target_id": link_id,
+				"mode": mode_option.get_item_text(mode_option.selected),
+				"is_pressed": false
+			}
+		"door", "trapdoor":
+			props = {
+				"id": link_id,
+				"is_open": false
+			}
+			
+	var cell = TileCell.new(coords, selected_type, props)
+	current_level.set_cell(cell)
+	_update_cell_visual(cell)
+
+func _erase_cell(coords: Vector2i) -> void:
+	var cell = TileCell.new(coords, "empty")
+	current_level.set_cell(cell)
+	_update_cell_visual(cell)
+
+# --- Xử lý sự kiện UI ---
+
+func _on_brush_changed(index: int) -> void:
+	var selected_type = BRUSH_TYPES[index]
+	props_container.visible = selected_type in ["button", "door", "trapdoor"]
+	mode_option.visible = (selected_type == "button")
+
+func _on_resize_pressed() -> void:
+	_init_blank_level(int(width_spin.value), int(height_spin.value))
+
+func _on_echo_toggled(enabled: bool) -> void:
+	echo_params_box.visible = enabled
+
+func _on_test_play_pressed() -> void:
+	_sync_ui_to_level_data()
+	GameSession.test_custom_level(current_level)
+
+func _on_save_pressed() -> void:
+	is_saving_mode = true
+	file_dialog.file_mode = FileDialog.FILE_MODE_SAVE_FILE
+	file_dialog.current_dir = GameSession.CUSTOM_LEVEL_DIR
+	file_dialog.current_file = "my_level.json"
+	file_dialog.popup_centered(Vector2i(700, 450))
+
+func _on_load_pressed() -> void:
+	is_saving_mode = false
+	file_dialog.file_mode = FileDialog.FILE_MODE_OPEN_FILE
+	file_dialog.current_dir = GameSession.CUSTOM_LEVEL_DIR
+	file_dialog.popup_centered(Vector2i(700, 450))
+
+func _on_file_selected(path: String) -> void:
+	if is_saving_mode:
+		_sync_ui_to_level_data()
+		exporter.save_to_file(current_level, path)
+	else:
+		_load_level_into_editor(path)
+
+func _load_level_into_editor(path: String) -> void:
+	var loaded = loader.load_from_file(path)
+	if loaded != null:
+		current_level = loaded
+		level_name_input.text = current_level.level_name
+		width_spin.value = current_level.width
+		height_spin.value = current_level.height
+		
+		echo_check.button_pressed = current_level.echo_enabled
+		delay_spin.value = max(current_level.echo_delay, 1)
+		turn_spin.value = max(current_level.echo_turn, 1)
+		
+		_refresh_visuals()
+
+func _on_back_menu_pressed() -> void:
+	get_tree().change_scene_to_file("res://scenes/ui/menus/main_menu.tscn")
+
+# --- Vẽ hiển thị và Lưới ---
+
+func _refresh_visuals() -> void:
+	tile_map.clear()
+	for coords in current_level.cells:
+		_update_cell_visual(current_level.cells[coords])
+	player_marker.position = _grid_to_local(current_level.player_start_pos)
+	_fit_map_to_workspace()
+
+func _update_cell_visual(cell: TileCell) -> void:
+	if TILE_SOURCE_MAP.has(cell.type):
+		tile_map.set_cell(cell.coords, TILE_SOURCE_MAP[cell.type], Vector2i(0, 0))
+	else:
+		tile_map.erase_cell(cell.coords)
+
+func _grid_to_local(coords: Vector2i) -> Vector2:
+	return Vector2(coords.x * BASE_TILE_SIZE + BASE_TILE_SIZE / 2.0, coords.y * BASE_TILE_SIZE + BASE_TILE_SIZE / 2.0)
+
+func _draw() -> void:
+	if current_level == null:
+		return
+	var s = map_container.scale.x * BASE_TILE_SIZE
+	var origin = map_container.position
+	var grid_color = Color(1, 1, 1, 0.2)
+	for x in range(current_level.width + 1):
+		draw_line(origin + Vector2(x * s, 0), origin + Vector2(x * s, current_level.height * s), grid_color)
+	for y in range(current_level.height + 1):
+		draw_line(origin + Vector2(0, y * s), origin + Vector2(current_level.width * s, y * s), grid_color)

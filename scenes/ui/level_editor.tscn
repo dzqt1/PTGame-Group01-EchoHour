@@ -1,0 +1,178 @@
+[gd_scene format=3 uid="uid://fmoxox0knbqa"]
+
+[ext_resource type="TileSet" uid="uid://on0ii3hy1anb" path="res://assets/tiles/tile_sets/map_tile.tres" id="1_it3u4"]
+[ext_resource type="Script" uid="uid://c5pwsd0aps40x" path="res://scripts/ui/level_editor.gd" id="1_nfv6x"]
+[ext_resource type="Texture2D" uid="uid://cxs7tj2rsp87r" path="res://assets/entities/sprites/player.png" id="2_ybpcy"]
+[ext_resource type="Texture2D" uid="uid://d3p586qp8gwx" path="res://assets/tiles/sprites/normal_tile.png" id="3_yhbyg"]
+[ext_resource type="Texture2D" uid="uid://bu3j5s6tjqvyy" path="res://assets/tiles/sprites/ladder_tile.png" id="4_a1kfm"]
+[ext_resource type="Texture2D" uid="uid://c1t04aasqmrp5" path="res://assets/tiles/sprites/button_blue.png" id="5_nfv6x"]
+[ext_resource type="Texture2D" uid="uid://btupk66x2hgaa" path="res://assets/tiles/sprites/doorclose_blue.png" id="6_re4el"]
+[ext_resource type="Texture2D" uid="uid://c8idvvdvjkybe" path="res://assets/tiles/sprites/trapdoorclose_blue.png" id="7_w4p7m"]
+[ext_resource type="Texture2D" uid="uid://dwfs0nyxsfy13" path="res://assets/tiles/sprites/finish_tile.png" id="8_a1kfm"]
+
+[node name="LevelEditor" type="Node2D" unique_id=664216816]
+script = ExtResource("1_nfv6x")
+
+[node name="MapContainer" type="Node2D" parent="." unique_id=1144269381]
+texture_filter = 1
+
+[node name="TileMapLayer" type="TileMapLayer" parent="MapContainer" unique_id=20073626]
+tile_set = ExtResource("1_it3u4")
+
+[node name="PlayerMarker" type="Sprite2D" parent="MapContainer" unique_id=831217381]
+texture = ExtResource("2_ybpcy")
+offset = Vector2(0, -0.5)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=726854513]
+
+[node name="SidePanel" type="PanelContainer" parent="CanvasLayer" unique_id=827950395]
+custom_minimum_size = Vector2(300, 0)
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -302.0
+grow_horizontal = 0
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="CanvasLayer/SidePanel" unique_id=458911492]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="CanvasLayer/SidePanel/VBox" unique_id=64935397]
+layout_mode = 2
+text = "LEVEL EDITOR"
+horizontal_alignment = 1
+
+[node name="Label3" type="Label" parent="CanvasLayer/SidePanel/VBox" unique_id=373841546]
+layout_mode = 2
+text = "Level name:"
+
+[node name="LevelNameInput" type="LineEdit" parent="CanvasLayer/SidePanel/VBox" unique_id=1804180141]
+layout_mode = 2
+placeholder_text = "Level name"
+
+[node name="Label4" type="Label" parent="CanvasLayer/SidePanel/VBox" unique_id=778427454]
+layout_mode = 2
+text = "Level size:"
+
+[node name="SizeBox" type="HBoxContainer" parent="CanvasLayer/SidePanel/VBox" unique_id=887111230]
+layout_mode = 2
+
+[node name="WidthSpin" type="SpinBox" parent="CanvasLayer/SidePanel/VBox/SizeBox" unique_id=35826060]
+layout_mode = 2
+min_value = 6.0
+max_value = 20.0
+value = 12.0
+rounded = true
+
+[node name="HeightSpin" type="SpinBox" parent="CanvasLayer/SidePanel/VBox/SizeBox" unique_id=1828736710]
+layout_mode = 2
+min_value = 6.0
+max_value = 16.0
+value = 8.0
+rounded = true
+
+[node name="ResizeBtn" type="Button" parent="CanvasLayer/SidePanel/VBox/SizeBox" unique_id=903965767]
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+text = "Resize"
+
+[node name="Label2" type="Label" parent="CanvasLayer/SidePanel/VBox" unique_id=2046361813]
+layout_mode = 2
+text = "Select tile:"
+
+[node name="BrushSelector" type="OptionButton" parent="CanvasLayer/SidePanel/VBox" unique_id=423512378]
+layout_mode = 2
+item_count = 7
+popup/item_0/text = "normal"
+popup/item_0/icon = ExtResource("3_yhbyg")
+popup/item_0/id = 0
+popup/item_1/text = "ladder"
+popup/item_1/icon = ExtResource("4_a1kfm")
+popup/item_1/id = 1
+popup/item_2/text = "button"
+popup/item_2/icon = ExtResource("5_nfv6x")
+popup/item_2/id = 2
+popup/item_3/text = "door"
+popup/item_3/icon = ExtResource("6_re4el")
+popup/item_3/id = 3
+popup/item_4/text = "trapdoor"
+popup/item_4/icon = ExtResource("7_w4p7m")
+popup/item_4/id = 4
+popup/item_5/text = "goal"
+popup/item_5/icon = ExtResource("8_a1kfm")
+popup/item_5/id = 5
+popup/item_6/text = "player_spawn"
+popup/item_6/icon = ExtResource("2_ybpcy")
+popup/item_6/id = 6
+
+[node name="PropsContainer" type="VBoxContainer" parent="CanvasLayer/SidePanel/VBox" unique_id=872034899]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="CanvasLayer/SidePanel/VBox/PropsContainer" unique_id=702149241]
+layout_mode = 2
+text = "Tile properties:"
+
+[node name="IdLabel" type="Label" parent="CanvasLayer/SidePanel/VBox/PropsContainer" unique_id=1705931159]
+layout_mode = 2
+
+[node name="LinkIdInput" type="LineEdit" parent="CanvasLayer/SidePanel/VBox/PropsContainer" unique_id=1504490784]
+layout_mode = 2
+
+[node name="ModeOption" type="OptionButton" parent="CanvasLayer/SidePanel/VBox/PropsContainer" unique_id=1087270469]
+layout_mode = 2
+
+[node name="HSeparator" type="HSeparator" parent="CanvasLayer/SidePanel/VBox" unique_id=688953491]
+layout_mode = 2
+
+[node name="EchoSection" type="VBoxContainer" parent="CanvasLayer/SidePanel/VBox" unique_id=1754637007]
+layout_mode = 2
+
+[node name="EchoCheck" type="CheckBox" parent="CanvasLayer/SidePanel/VBox/EchoSection" unique_id=2135321440]
+layout_mode = 2
+text = "Using Echo?"
+
+[node name="EchoParamsBox" type="HBoxContainer" parent="CanvasLayer/SidePanel/VBox/EchoSection" unique_id=1283277228]
+layout_mode = 2
+alignment = 1
+
+[node name="DelaySpin" type="SpinBox" parent="CanvasLayer/SidePanel/VBox/EchoSection/EchoParamsBox" unique_id=735757157]
+custom_minimum_size = Vector2(150, 40)
+layout_mode = 2
+min_value = 1.0
+max_value = 20.0
+value = 1.0
+rounded = true
+prefix = "Delay: "
+
+[node name="TurnSpin" type="SpinBox" parent="CanvasLayer/SidePanel/VBox/EchoSection/EchoParamsBox" unique_id=19009433]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+min_value = 1.0
+max_value = 20.0
+value = 1.0
+rounded = true
+prefix = "Turn: "
+
+[node name="HSeparator2" type="HSeparator" parent="CanvasLayer/SidePanel/VBox" unique_id=2061213660]
+layout_mode = 2
+
+[node name="TestPlayBtn" type="Button" parent="CanvasLayer/SidePanel/VBox" unique_id=1653528295]
+layout_mode = 2
+text = "Play"
+
+[node name="SaveBtn" type="Button" parent="CanvasLayer/SidePanel/VBox" unique_id=1584762548]
+layout_mode = 2
+text = "Save"
+
+[node name="LoadBtn" type="Button" parent="CanvasLayer/SidePanel/VBox" unique_id=479996131]
+layout_mode = 2
+text = "Load"
+
+[node name="BackMenuBtn" type="Button" parent="CanvasLayer/SidePanel/VBox" unique_id=1877112097]
+layout_mode = 2
+text = "Back"
+
+[node name="FileDialog" type="FileDialog" parent="CanvasLayer" unique_id=390561628]
+access = 1
+filters = PackedStringArray("*.json")

@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://xfumtj615rrk"]
+
+[ext_resource type="Script" uid="uid://cxxssranb4ojw" path="res://scripts/ui/menus/main_menu.gd" id="1_flhq8"]
+
+[node name="MainMenu" type="Control" unique_id=429520301]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_flhq8")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=645173069]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -224.0
+offset_top = -192.0
+offset_right = 224.0
+offset_bottom = 192.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="PlayOfficialBtn" type="Button" parent="VBoxContainer" unique_id=150169171]
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "Official Level"
+
+[node name="PlayCustomBtn" type="Button" parent="VBoxContainer" unique_id=341530850]
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "Custom Level"
+
+[node name="EditorBtn" type="Button" parent="VBoxContainer" unique_id=1014337455]
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "Editor"
+
+[connection signal="pressed" from="VBoxContainer/PlayOfficialBtn" to="." method="_on_play_official_btn_pressed"]
+[connection signal="pressed" from="VBoxContainer/PlayCustomBtn" to="." method="_on_play_custom_btn_pressed"]
+[connection signal="pressed" from="VBoxContainer/EditorBtn" to="." method="_on_editor_btn_pressed"]
