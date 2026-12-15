@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://dpksvy0lwglo2" path="res://scenes/player.tscn" id="3_iywne"]
 [ext_resource type="Texture2D" uid="uid://xn08j3l8su87" path="res://assets/background/red-ish.png" id="4_bg"]
 [ext_resource type="Theme" uid="uid://cjej2ijijij8r" path="res://assets/ui/ui_theme.tres" id="5_ui_theme"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud/level_result_panel.tscn" id="6_result_panel"]
 
 [node name="Game" type="Node2D" unique_id=1253857120]
 script = ExtResource("1_lnu2h")
@@ -93,3 +94,6 @@ vertical_alignment = 1
 layout_mode = 2
 text = "MOVE"
 vertical_alignment = 1
+
+[node name="LevelResultPanel" parent="CanvasLayer/HudRoot" instance=ExtResource("6_result_panel")]
+layout_mode = 1

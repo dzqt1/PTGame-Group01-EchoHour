@@ -31,7 +31,7 @@ func _process(_delta: float) -> void:
 			is_falling_step = true
 			move_to(below_pos)
 		else:
-			game_manager.trigger_game_over("Nhân vật đã rơi khỏi bản đồ!")
+			game_manager.trigger_game_over("You fell off the map!")
 		return
 		
 	# 2. Nhận phím di chuyển
