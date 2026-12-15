@@ -32,7 +32,7 @@ func setup(start_coords: Vector2i, max_turns: int, manager: Node2D) -> void:
 		if game_manager.is_within_bounds(below_pos):
 			await _move_to(below_pos)
 		else:
-			_vanish()
+			await _vanish()
 			return
 
 # Hàm được GameManager gọi mỗi khi Player thực hiện xong 1 bước đi
@@ -48,23 +48,23 @@ func execute_recorded_step(recorded_dir: Vector2i) -> void:
 		if game_manager.is_within_bounds(below_pos):
 			await _move_to(below_pos)
 		else:
-			_vanish()
+			await _vanish()
 			return
 	# 2. Nếu đứng vững, thực hiện hướng đi được ghi lại từ Player
 	elif recorded_dir != Vector2i.ZERO:
 		await _try_move(recorded_dir)
 		
 	# 3. Kiểm tra sau khi đi xong bước này thì có bị hụt chân rơi xuống không
-	while not _should_fall() == false:
+	while _should_fall():
 		var below_pos = grid_pos + Vector2i.DOWN
 		if game_manager.is_within_bounds(below_pos):
 			await _move_to(below_pos)
-		# else:
-			_vanish()
+		else:
+			await _vanish()
 			return
-			
-	# if remaining_turns <= 0:
-		_vanish()
+
+	if remaining_turns <= 0:
+		await _vanish()
 
 func _should_fall() -> bool:
 	if game_manager.is_ladder(grid_pos):
@@ -97,6 +97,7 @@ func _move_to(target_pos: Vector2i) -> void:
 	is_moving = true
 	var old_pos = grid_pos
 	var move_dir = target_pos - old_pos
+	prev_grid_pos = old_pos
 	grid_pos = target_pos
 	
 	# Lật sprite theo hướng

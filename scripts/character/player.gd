@@ -5,12 +5,17 @@ var game_manager: Node2D
 var is_moving: bool = false
 var is_falling_step: bool = false
 
+var prev_grid_pos: Vector2i
+
 const MOVE_DURATION = 0.15
 
 func init_position(start_coords: Vector2i, manager: Node2D) -> void:
 	grid_pos = start_coords
 	game_manager = manager
+	is_moving = false
+	is_falling_step = false
 	position = game_manager.grid_to_world(grid_pos)
+	prev_grid_pos = start_coords
 
 func _process(_delta: float) -> void:
 	if is_moving or game_manager == null or	 game_manager.is_game_over:
@@ -65,24 +70,30 @@ func try_move(dir: Vector2i) -> void:
 		
 	# Đi ngang (Trái / Phải)
 	if dir == Vector2i.LEFT or dir == Vector2i.RIGHT:
-		if game_manager.can_move_horizontally_to(target_pos):
+		if game_manager.can_player_attempt_move_to(target_pos):
 			move_to(target_pos)
 			
 	# Leo lên (Chỉ leo được khi ô hiện tại là thang và ô trên không bị cửa đóng chặn)
 	elif dir == Vector2i.UP:
-		if game_manager.is_ladder(grid_pos) and game_manager.can_move_horizontally_to(target_pos):
+		if game_manager.is_ladder(grid_pos) and game_manager.can_player_attempt_move_to(target_pos):
 			move_to(target_pos)
 			
 	# Leo xuống (Khi đang ở thang hoặc ô bên dưới là thang)
 	elif dir == Vector2i.DOWN:
 		if game_manager.is_ladder(grid_pos) or game_manager.is_ladder(target_pos):
-			if game_manager.can_move_horizontally_to(target_pos):
+			if game_manager.can_player_attempt_move_to(target_pos):
 				move_to(target_pos)
 
 func move_to(target_pos: Vector2i) -> void:
+	if not is_falling_step:
+		game_manager.capture_undo_snapshot()
+	var destination_is_door: bool = (
+		not is_falling_step and game_manager.get_cell_at(target_pos).type == "door"
+	)
 	is_moving = true
 	var old_pos = grid_pos
 	var move_dir = target_pos - old_pos
+	prev_grid_pos = old_pos
 	grid_pos = target_pos
 	
 	# Lật sprite theo hướng
@@ -100,17 +111,32 @@ func move_to(target_pos: Vector2i) -> void:
 	var tween = create_tween()
 	tween.tween_property(self, "position", target_world_pos, MOVE_DURATION).set_trans(Tween.TRANS_SINE)
 	
-	await tween.finished
-	is_moving = false
-
-	if game_manager.is_game_over:
-		return
-	
 	game_manager.on_entity_entered_cell(grid_pos, self)
 	
 	# Chỉ ghi nhận vào lịch sử nếu là bước đi chủ động (không tính lúc rơi tự do vì Echo tự tính trọng lực riêng)
 	if not is_falling_step:
-		game_manager.register_player_step(move_dir)
+		await game_manager.register_player_step(move_dir)
+
+	if tween.is_running():
+		await tween.finished
+
+	if game_manager.is_game_over:
+		is_moving = false
+		return
+
+	if destination_is_door and not game_manager.can_move_horizontally_to(grid_pos):
+		game_manager.on_entity_left_cell(grid_pos, self)
+		grid_pos = old_pos
+		prev_grid_pos = old_pos
+		game_manager.restore_entity_to_cell(old_pos, self)
+
+		var return_tween = create_tween()
+		return_tween.tween_property(self, "position", game_manager.grid_to_world(old_pos), MOVE_DURATION).set_trans(Tween.TRANS_SINE)
+		await return_tween.finished
+		game_manager.check_echo_collision()
+		is_moving = false
+		return
 
 	# Kiểm tra lại lần nữa sau khi Echo cũng vừa thực hiện xong bước đi tương ứng
 	game_manager.check_echo_collision()
+	is_moving = false
