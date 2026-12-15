@@ -8,6 +8,7 @@
 [ext_resource type="Theme" uid="uid://cjej2ijijij8r" path="res://assets/ui/ui_theme.tres" id="5_ui_theme"]
 [ext_resource type="PackedScene" uid="uid://b5u1d52y4aqx2" path="res://scenes/ui/hud/level_result_panel.tscn" id="6_result_panel"]
 [ext_resource type="PackedScene" path="res://scenes/ui/hud/pause_menu.tscn" id="7_pause_menu"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud/echo_timeline.tscn" id="8_echo_timeline"]
 
 [node name="Game" type="Node2D" unique_id=1253857120]
 script = ExtResource("1_lnu2h")
@@ -100,6 +101,9 @@ vertical_alignment = 1
 layout_mode = 2
 text = "MOVE"
 vertical_alignment = 1
+
+[node name="EchoTimeline" parent="CanvasLayer/HudRoot" unique_id=1849203765 instance=ExtResource("8_echo_timeline")]
+layout_mode = 1
 
 [node name="LevelResultPanel" parent="CanvasLayer/HudRoot" unique_id=2030979796 instance=ExtResource("6_result_panel")]
 layout_mode = 1

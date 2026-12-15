@@ -24,6 +24,7 @@ const TILE_SOURCE_MAP = {
 @onready var player: Node2D = $MapContainer/Player
 @onready var result_panel: LevelResultPanel = $CanvasLayer/HudRoot/LevelResultPanel
 @onready var pause_menu: PauseMenu = $CanvasLayer/HudRoot/PauseMenu
+@onready var echo_timeline: EchoTimeline = $CanvasLayer/HudRoot/EchoTimeline
 
 var current_level: LevelData
 var map_loader: BaseMapLoader
@@ -99,6 +100,7 @@ func undo_last_turn() -> void:
 	_add_entity_to_occupants(player.grid_pos, player)
 	if active_echo != null and is_instance_valid(active_echo) and not active_echo.is_queued_for_deletion():
 		_add_entity_to_occupants(active_echo.grid_pos, active_echo)
+	_update_echo_timeline()
 
 func _add_entity_to_occupants(coords: Vector2i, entity: Node2D) -> void:
 	if not cell_occupants.has(coords):
@@ -166,6 +168,20 @@ func start_level(file_path: String) -> void:
 	player.init_position(current_level.player_start_pos, self)
 	on_entity_entered_cell(current_level.player_start_pos, player)
 	center_and_scale_map()
+	_update_echo_timeline()
+
+func _update_echo_timeline() -> void:
+	if current_level == null:
+		return
+	var highlighted_slot := -1
+	if active_echo != null and is_instance_valid(active_echo) and not active_echo.is_queued_for_deletion():
+		var steps_taken := current_level.echo_turn - active_echo.remaining_turns
+		if steps_taken > 0:
+			highlighted_slot = clampi(steps_taken - 1, -1, current_level.echo_turn - 1)
+			var echo_finished := active_echo.remaining_turns <= 0 and move_history.size() > current_level.echo_delay + current_level.echo_turn
+			if echo_finished:
+				highlighted_slot = -1
+	echo_timeline.update_state(current_level.echo_enabled, current_level.echo_delay, current_level.echo_turn, move_history, highlighted_slot)
 
 func build_visual_map() -> void:
 	tile_map.clear()
@@ -307,6 +323,7 @@ func register_player_step(dir: Vector2i) -> void:
 		return
 		
 	move_history.append(dir)
+	_update_echo_timeline()
 	var total_steps = move_history.size()
 	
 	# 1. Đúng thời điểm đủ echo_delay -> Triệu hồi Echo tại vị trí xuất phát ban đầu của Player
@@ -318,6 +335,7 @@ func register_player_step(dir: Vector2i) -> void:
 		var history_index = total_steps - current_level.echo_delay - 1
 		if history_index < move_history.size():
 			await active_echo.execute_recorded_step(move_history[history_index])
+			_update_echo_timeline()
 
 func _spawn_echo() -> void:
 	if echo_scene == null:
@@ -380,6 +398,7 @@ func trigger_game_over(reason: String = "Game Over") -> void:
 	if active_echo != null and is_instance_valid(active_echo):
 		active_echo.queue_free()
 		active_echo = null
+	_update_echo_timeline()
 
 	# Player chạy animation chết theo death_sheet rồi hiện bảng thất bại
 	await player.play_death()
