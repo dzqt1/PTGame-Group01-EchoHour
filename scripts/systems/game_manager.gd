@@ -43,6 +43,16 @@ func _ready() -> void:
 	back_btn.text = "Back to Editor" if GameSession.is_testing_from_editor else "Back to Menu"
 	back_btn.pressed.connect(_on_back_pressed)
 
+func _unhandled_key_input(event: InputEvent) -> void:
+	if event.pressed and not event.echo:
+		if event.keycode == KEY_R:
+			start_level(GameSession.current_level_path)
+		elif event.keycode == KEY_Z:
+			undo_last_turn()
+
+func undo_last_turn():
+	pass # to be implement
+
 func _on_back_pressed() -> void:
 	if GameSession.is_testing_from_editor:
 		GameSession.open_editor(GameSession.TEMP_TEST_PATH)
