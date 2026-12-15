@@ -1,14 +1,17 @@
 [gd_scene format=3 uid="uid://cgdbyd1touiiv"]
 
 [ext_resource type="Script" uid="uid://doccekke4a38j" path="res://scripts/systems/game_manager.gd" id="1_lnu2h"]
+[ext_resource type="PackedScene" uid="uid://d1wojcv80o166" path="res://scenes/entities/echo.tscn" id="2_gee14"]
 [ext_resource type="TileSet" uid="uid://on0ii3hy1anb" path="res://assets/tiles/tile_sets/map_tile.tres" id="2_lbhrr"]
-[ext_resource type="PackedScene" uid="uid://dpksvy0lwglo2" path="res://scenes/player.tscn" id="3_iywne"]
+[ext_resource type="PackedScene" uid="uid://dpksvy0lwglo2" path="res://scenes/entities/player.tscn" id="3_iywne"]
 [ext_resource type="Texture2D" uid="uid://xn08j3l8su87" path="res://assets/background/red-ish.png" id="4_bg"]
 [ext_resource type="Theme" uid="uid://cjej2ijijij8r" path="res://assets/ui/ui_theme.tres" id="5_ui_theme"]
-[ext_resource type="PackedScene" path="res://scenes/ui/hud/level_result_panel.tscn" id="6_result_panel"]
+[ext_resource type="PackedScene" uid="uid://b5u1d52y4aqx2" path="res://scenes/ui/hud/level_result_panel.tscn" id="6_result_panel"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud/pause_menu.tscn" id="7_pause_menu"]
 
 [node name="Game" type="Node2D" unique_id=1253857120]
 script = ExtResource("1_lnu2h")
+echo_scene = ExtResource("2_gee14")
 
 [node name="BackgroundLayer" type="CanvasLayer" parent="." unique_id=510255319]
 layer = -1
@@ -43,14 +46,17 @@ tile_set = ExtResource("2_lbhrr")
 [node name="Player" parent="MapContainer" unique_id=1241688056 instance=ExtResource("3_iywne")]
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=248921291]
+process_mode = 3
 
-[node name="BackButton" type="Button" parent="CanvasLayer" unique_id=952577601]
+[node name="PauseButton" type="Button" parent="CanvasLayer" unique_id=952577601]
 offset_left = 12.0
 offset_top = 12.0
-offset_right = 292.0
+offset_right = 74.0
 offset_bottom = 68.0
+tooltip_text = "Pause"
 theme = ExtResource("5_ui_theme")
-text = "Menu"
+theme_override_font_sizes/font_size = 24
+text = "||"
 
 [node name="HudRoot" type="Control" parent="CanvasLayer" unique_id=2069402173]
 layout_mode = 3
@@ -95,5 +101,8 @@ layout_mode = 2
 text = "MOVE"
 vertical_alignment = 1
 
-[node name="LevelResultPanel" parent="CanvasLayer/HudRoot" instance=ExtResource("6_result_panel")]
+[node name="LevelResultPanel" parent="CanvasLayer/HudRoot" unique_id=2030979796 instance=ExtResource("6_result_panel")]
+layout_mode = 1
+
+[node name="PauseMenu" parent="CanvasLayer/HudRoot" unique_id=1497326805 instance=ExtResource("7_pause_menu")]
 layout_mode = 1

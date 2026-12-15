@@ -4,7 +4,7 @@ extends Node2D
 const BASE_TILE_SIZE = 32.0   # Kích thước gốc của 1 tile trong TileSet
 const TARGET_TILE_SIZE = 72.0 # Kích thước hiển thị mong muốn
 
-const ECHO_SCENE = preload("res://scenes/echo.tscn")
+@export var echo_scene: PackedScene
 
 # Ánh xạ loại/trạng thái tile sang source_id trong TileSet (mỗi ảnh rời 32x32 là 1 source_id)
 const TILE_SOURCE_MAP = {
@@ -23,6 +23,7 @@ const TILE_SOURCE_MAP = {
 @onready var tile_map: TileMapLayer = $MapContainer/TileMapLayer
 @onready var player: Node2D = $MapContainer/Player
 @onready var result_panel: LevelResultPanel = $CanvasLayer/HudRoot/LevelResultPanel
+@onready var pause_menu: PauseMenu = $CanvasLayer/HudRoot/PauseMenu
 
 var current_level: LevelData
 var map_loader: BaseMapLoader
@@ -37,13 +38,15 @@ var undo_history: Array[Dictionary] = []
 var is_game_over: bool = false
 
 func _ready() -> void:
+	get_tree().paused = false
 	map_loader = JsonMapLoader.new()
 	start_level(GameSession.current_level_path)
 	get_viewport().size_changed.connect(center_and_scale_map)
 	
-	var back_btn: Button = $CanvasLayer/BackButton
-	back_btn.text = "Back to Editor" if GameSession.is_testing_from_editor else "Back to Menu"
-	back_btn.pressed.connect(_on_back_pressed)
+	var pause_btn: Button = $CanvasLayer/PauseButton
+	pause_btn.pressed.connect(_on_pause_pressed)
+	pause_menu.resume_pressed.connect(_on_resume_pressed)
+	pause_menu.main_menu_pressed.connect(_on_pause_main_menu_pressed)
 
 	result_panel.retry_pressed.connect(func(): start_level(GameSession.current_level_path))
 	result_panel.next_level_pressed.connect(func(): GameSession.go_to_next_level())
@@ -71,7 +74,7 @@ func undo_last_turn() -> void:
 
 	if snapshot["echo_exists"]:
 		if active_echo == null or not is_instance_valid(active_echo) or active_echo.is_queued_for_deletion():
-			active_echo = ECHO_SCENE.instantiate() as EchoEntity
+			active_echo = echo_scene.instantiate() as EchoEntity
 			map_container.add_child(active_echo)
 		active_echo.grid_pos = snapshot["echo_grid_pos"]
 		active_echo.prev_grid_pos = snapshot["echo_prev_grid_pos"]
@@ -121,7 +124,23 @@ func capture_undo_snapshot() -> void:
 		snapshot["echo_flip_h"] = active_echo.flip_h
 	undo_history.append(snapshot)
 
+func _on_pause_pressed() -> void:
+	if is_game_over or pause_menu.visible:
+		return
+	pause_menu.visible = true
+	get_tree().paused = true
+
+func _on_resume_pressed() -> void:
+	pause_menu.visible = false
+	get_tree().paused = false
+
+func _on_pause_main_menu_pressed() -> void:
+	pause_menu.visible = false
+	get_tree().paused = false
+	_on_back_pressed()
+
 func _on_back_pressed() -> void:
+	get_tree().paused = false
 	if GameSession.is_testing_from_editor:
 		GameSession.open_editor(GameSession.TEMP_TEST_PATH)
 	else:
@@ -301,7 +320,10 @@ func register_player_step(dir: Vector2i) -> void:
 			await active_echo.execute_recorded_step(move_history[history_index])
 
 func _spawn_echo() -> void:
-	active_echo = ECHO_SCENE.instantiate() as EchoEntity
+	if echo_scene == null:
+		push_error("GameManager: echo_scene is not assigned")
+		return
+	active_echo = echo_scene.instantiate() as EchoEntity
 	map_container.add_child(active_echo)
 	await active_echo.setup(current_level.player_start_pos, current_level.echo_turn, self)
 	check_echo_collision() # Kiểm tra va chạm ngay khi Echo vừa xuất hiện

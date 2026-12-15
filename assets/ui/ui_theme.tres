@@ -1,14 +1,14 @@
 [gd_resource type="Theme" format=3 uid="uid://cjej2ijijij8r"]
 
 [ext_resource type="FontFile" uid="uid://do6s8d0ncivmw" path="res://assets/fonts/monogram - kinda 8bit/monogram.ttf" id="1_mono"]
-[ext_resource type="Texture2D" uid="uid://bf3n7ch17hm3y" path="res://assets/ui/sprites/button_disabled.png" id="2_jjarc"]
+[ext_resource type="Texture2D" uid="uid://dcs13g85jgv6p" path="res://assets/ui/sprites/button_disabled.png" id="2_jjarc"]
 [ext_resource type="FontFile" uid="uid://dfqdcpmsjtqu5" path="res://assets/fonts/peaberry - kinda bit-y/PeaberryBase.ttf" id="2_peaberry"]
-[ext_resource type="Texture2D" uid="uid://jho0s4ahmtvh" path="res://assets/ui/sprites/button_selected.png" id="3_e1g2j"]
-[ext_resource type="Texture2D" uid="uid://cib34e43vw3j2" path="res://assets/ui/sprites/button_hover.png" id="4_45kcn"]
-[ext_resource type="Texture2D" uid="uid://wdmgbv7nw4q3" path="res://assets/ui/sprites/button_pressed.png" id="5_q4rak"]
-[ext_resource type="Texture2D" uid="uid://d3se70jc6evmu" path="res://assets/ui/sprites/button_normal.png" id="6_vsr3o"]
-[ext_resource type="Texture2D" uid="uid://bfr1dq7c57f34" path="res://assets/ui/sprites/window_ornate.png" id="7_63028"]
-[ext_resource type="Texture2D" uid="uid://dc3tp2e1y1xmc" path="res://assets/ui/sprites/keycap.png" id="8_07ixe"]
+[ext_resource type="Texture2D" uid="uid://bc4j8c40h5slk" path="res://assets/ui/sprites/button_selected.png" id="3_e1g2j"]
+[ext_resource type="Texture2D" uid="uid://nu3vqwoqrpoj" path="res://assets/ui/sprites/button_hover.png" id="4_45kcn"]
+[ext_resource type="Texture2D" uid="uid://bw0elr2x3fcpi" path="res://assets/ui/sprites/button_pressed.png" id="5_q4rak"]
+[ext_resource type="Texture2D" uid="uid://0lw1g1a6veu6" path="res://assets/ui/sprites/button_normal.png" id="6_vsr3o"]
+[ext_resource type="Texture2D" uid="uid://d1ll53qjystjk" path="res://assets/ui/sprites/window_ornate.png" id="7_63028"]
+[ext_resource type="Texture2D" uid="uid://cg7q8m64acbcb" path="res://assets/ui/sprites/keycap.png" id="8_07ixe"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_btn_disabled"]
 content_margin_left = 20.0
@@ -87,6 +87,29 @@ texture_margin_top = 4.0
 texture_margin_right = 4.0
 texture_margin_bottom = 4.0
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jjarc"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(1, 1, 1, 0.75)
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+expand_margin_left = 2.0
+expand_margin_top = 2.0
+expand_margin_right = 2.0
+expand_margin_bottom = 2.0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_e1g2j"]
+
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ornate"]
 content_margin_left = 34.0
 content_margin_top = 30.0
@@ -124,15 +147,24 @@ HudPanel/styles/panel = SubResource("StyleBoxTexture_hud_panel")
 KeycapPanel/base_type = &"PanelContainer"
 KeycapPanel/styles/panel = SubResource("StyleBoxTexture_keycap")
 Label/colors/font_color = Color(0.96, 0.92, 0.82, 1)
-Label/colors/font_shadow_color = Color(0, 0, 0, 0.5)
+Label/colors/font_outline_color = Color(0, 0, 0, 1)
+Label/colors/font_shadow_color = Color(0, 0, 0, 0.6117647)
+Label/constants/line_spacing = 3
+Label/constants/outline_size = 0
 Label/constants/shadow_offset_x = 1
-Label/constants/shadow_offset_y = 1
+Label/constants/shadow_offset_y = 8
+Label/constants/shadow_outline_size = 1
+Label/font_sizes/font_size = 32
+Label/styles/focus = SubResource("StyleBoxFlat_jjarc")
+Label/styles/normal = SubResource("StyleBoxEmpty_e1g2j")
 OrnatePanel/base_type = &"PanelContainer"
 OrnatePanel/styles/panel = SubResource("StyleBoxTexture_ornate")
 TitleLabel/base_type = &"Label"
-TitleLabel/colors/font_color = Color(1, 0.9, 0.62, 1)
-TitleLabel/colors/font_shadow_color = Color(0, 0, 0, 0.55)
-TitleLabel/constants/shadow_offset_x = 4
-TitleLabel/constants/shadow_offset_y = 4
-TitleLabel/font_sizes/font_size = 88
+TitleLabel/colors/font_color = Color(1, 0.872, 0.52, 1)
+TitleLabel/colors/font_outline_color = Color(0.32941177, 0.12941177, 0.050980393, 1)
+TitleLabel/colors/font_shadow_color = Color(1, 0.7833333, 0, 0.54901963)
+TitleLabel/constants/outline_size = 16
+TitleLabel/constants/shadow_offset_y = 0
+TitleLabel/constants/shadow_outline_size = 40
+TitleLabel/font_sizes/font_size = 108
 TitleLabel/fonts/font = ExtResource("2_peaberry")

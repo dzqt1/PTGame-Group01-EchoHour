@@ -5,8 +5,8 @@ signal retry_pressed
 signal next_level_pressed
 signal main_menu_pressed
 
-@onready var title_label: Label = $CenterContainer/PanelContainer/MarginContainer/VBoxContainer/TitleLabel
-@onready var message_label: Label = $CenterContainer/PanelContainer/MarginContainer/VBoxContainer/MessageLabel
+@onready var title_label: Label = $CenterContainer/PanelContainer/MarginContainer/VBoxContainer/HeaderBox/TitleLabel
+@onready var message_label: Label = $CenterContainer/PanelContainer/MarginContainer/VBoxContainer/HeaderBox/MessageLabel
 @onready var retry_button: Button = $CenterContainer/PanelContainer/MarginContainer/VBoxContainer/ButtonBox/RetryButton
 @onready var next_level_button: Button = $CenterContainer/PanelContainer/MarginContainer/VBoxContainer/ButtonBox/NextLevelButton
 @onready var main_menu_button: Button = $CenterContainer/PanelContainer/MarginContainer/VBoxContainer/ButtonBox/MainMenuButton
@@ -20,7 +20,7 @@ func _ready() -> void:
 func show_victory(level_name: String, can_next_level: bool) -> void:
 	title_label.text = "VICTORY!"
 	title_label.modulate = Color(0.45, 0.95, 0.55)
-	message_label.text = "Completed: " + level_name if level_name != "" else "Level Completed!"
+	message_label.text = "Completed\n" + level_name if level_name != "" else "Level Completed!"
 	retry_button.visible = false
 	next_level_button.visible = true
 	next_level_button.disabled = not can_next_level
