@@ -90,7 +90,7 @@ func _try_move(dir: Vector2i) -> void:
 		if game_manager.is_ladder(grid_pos) and game_manager.can_move_horizontally_to(target_pos):
 			await _move_to(target_pos)
 	elif dir == Vector2i.DOWN:
-		if game_manager.is_ladder(grid_pos) or game_manager.is_ladder(target_pos):
+		if game_manager.is_ladder(target_pos):
 			if game_manager.can_move_horizontally_to(target_pos):
 				await _move_to(target_pos)
 

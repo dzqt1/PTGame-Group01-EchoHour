@@ -6,7 +6,7 @@
 [ext_resource type="FontFile" uid="uid://dfqdcpmsjtqu5" path="res://assets/fonts/peaberry - kinda bit-y/PeaberryBase.ttf" id="4_font"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bar"]
-content_margin_left = 14.0
+content_margin_left = 8.0
 content_margin_top = 8.0
 content_margin_right = 18.0
 content_margin_bottom = 8.0
@@ -16,19 +16,19 @@ border_width_top = 2
 border_width_right = 2
 border_width_bottom = 2
 border_color = Color(0.56, 0.44, 0.24, 0.95)
-corner_radius_top_left = 38
-corner_radius_top_right = 38
-corner_radius_bottom_right = 38
-corner_radius_bottom_left = 38
+corner_radius_top_left = 42
+corner_radius_top_right = 42
+corner_radius_bottom_right = 42
+corner_radius_bottom_left = 42
 shadow_color = Color(0, 0, 0, 0.35)
 shadow_size = 4
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_countdown"]
 bg_color = Color(0.06, 0.1, 0.2, 0.95)
-border_width_left = 3
-border_width_top = 3
-border_width_right = 3
-border_width_bottom = 3
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
 border_color = Color(0.86, 0.69, 0.36, 1)
 corner_radius_top_left = 34
 corner_radius_top_right = 34

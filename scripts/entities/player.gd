@@ -83,9 +83,9 @@ func try_move(dir: Vector2i) -> void:
 		if game_manager.is_ladder(grid_pos) and game_manager.can_player_attempt_move_to(target_pos):
 			move_to(target_pos)
 			
-	# Leo xuống (Khi đang ở thang hoặc ô bên dưới là thang)
+	# Leo xuống (Chỉ leo xuống được khi ô bên dưới là thang)
 	elif dir == Vector2i.DOWN:
-		if game_manager.is_ladder(grid_pos) or game_manager.is_ladder(target_pos):
+		if game_manager.is_ladder(target_pos):
 			if game_manager.can_player_attempt_move_to(target_pos):
 				move_to(target_pos)
 

@@ -29,10 +29,10 @@ func _ready() -> void:
 		var glow := _countdown_normal_style.duplicate() as StyleBoxFlat
 		glow.bg_color = Color(0.14, 0.22, 0.38, 0.98)
 		glow.border_color = Color(1.0, 0.92, 0.62, 1.0)
-		glow.border_width_left = 3
-		glow.border_width_top = 3
-		glow.border_width_right = 3
-		glow.border_width_bottom = 3
+		glow.border_width_left = 2
+		glow.border_width_top = 2
+		glow.border_width_right = 2
+		glow.border_width_bottom = 2
 		glow.shadow_color = Color(1.0, 0.84, 0.38, 0.9)
 		glow.shadow_size = 3
 		glow.expand_margin_left = 1.5
