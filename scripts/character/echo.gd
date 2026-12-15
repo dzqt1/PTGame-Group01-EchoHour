@@ -122,7 +122,8 @@ func _move_to(target_pos: Vector2i, is_falling: bool = false) -> void:
 	game_manager.on_entity_left_cell(old_pos, self)
 	
 	var tween = create_tween()
-	tween.tween_property(self, "position", game_manager.grid_to_world(grid_pos), MOVE_DURATION).set_trans(Tween.TRANS_SINE)
+	var trans_type := Tween.TRANS_LINEAR if is_falling else Tween.TRANS_SINE
+	tween.tween_property(self, "position", game_manager.grid_to_world(grid_pos), MOVE_DURATION).set_trans(trans_type)
 	await tween.finished
 	
 	is_moving = false

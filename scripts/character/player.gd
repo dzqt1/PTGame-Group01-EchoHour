@@ -107,7 +107,8 @@ func move_to(target_pos: Vector2i) -> void:
 	
 	var target_world_pos = game_manager.grid_to_world(grid_pos)
 	var tween = create_tween()
-	tween.tween_property(self, "position", target_world_pos, MOVE_DURATION).set_trans(Tween.TRANS_SINE)
+	var trans_type := Tween.TRANS_LINEAR if is_falling_step else Tween.TRANS_SINE
+	tween.tween_property(self, "position", target_world_pos, MOVE_DURATION).set_trans(trans_type)
 	
 	await tween.finished
 	is_moving = false
