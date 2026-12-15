@@ -67,9 +67,6 @@ func execute_recorded_step(recorded_dir: Vector2i) -> void:
 			_vanish()
 			return
 
-	if remaining_turns <= 0:
-		await _vanish()
-
 func _should_fall() -> bool:
 	if game_manager.is_ladder(grid_pos):
 		return false

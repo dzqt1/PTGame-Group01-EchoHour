@@ -3,12 +3,14 @@ extends Node
 const CUSTOM_LEVEL_DIR = "user://custom_levels/"
 const TEMP_TEST_PATH = "user://custom_levels/_temp_test.json"
 
-var current_level_path: String = "res://levels/level_1.json"
+var current_level_path: String = "res://levels/level_0-1.json"
 var is_testing_from_editor: bool = false
 
 # Danh sách màn chơi chính thức theo thứ tự (mở rộng bằng cách thêm đường dẫn vào mảng này)
 var official_levels: Array[String] = [
-	"res://levels/level_1.json"
+	"res://levels/level_0-1.json",
+	"res://levels/level_0-2.json",
+	"res://levels/level_0-3.json"
 ]
 
 func _ready() -> void:
