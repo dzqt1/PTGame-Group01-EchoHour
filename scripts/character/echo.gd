@@ -63,7 +63,7 @@ func execute_recorded_step(recorded_dir: Vector2i) -> void:
 		var below_pos = grid_pos + Vector2i.DOWN
 		if game_manager.is_within_bounds(below_pos):
 			await _move_to(below_pos, true)
-		# else:
+		else:
 			_vanish()
 			return
 

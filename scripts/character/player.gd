@@ -112,20 +112,17 @@ func move_to(target_pos: Vector2i) -> void:
 	elif move_dir.x != 0:
 		play("walk")
 
+	# Kiểm tra va chạm ngay khi vừa xác định tọa độ đích (bắt được cả trường hợp đi xuyên qua nhau)
+	if game_manager.check_echo_collision():
+		is_moving = false
+		return
+
 	game_manager.on_entity_left_cell(old_pos, self)
 	
 	var target_world_pos = game_manager.grid_to_world(grid_pos)
 	var tween = create_tween()
 	var trans_type := Tween.TRANS_LINEAR if is_falling_step else Tween.TRANS_SINE
 	tween.tween_property(self, "position", target_world_pos, MOVE_DURATION).set_trans(trans_type)
-	
-	await tween.finished
-	is_moving = false
-
-	if game_manager.check_echo_collision() or game_manager.is_game_over:
-		return
-
-	play("idle")
 	
 	game_manager.on_entity_entered_cell(grid_pos, self)
 	
@@ -152,6 +149,9 @@ func move_to(target_pos: Vector2i) -> void:
 		game_manager.check_echo_collision()
 		is_moving = false
 		return
+
+	is_moving = false
+	play("idle")
 
 	# Kiểm tra lại lần nữa sau khi Echo cũng vừa thực hiện xong bước đi tương ứng
 	game_manager.check_echo_collision()

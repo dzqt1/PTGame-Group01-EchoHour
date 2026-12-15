@@ -25,7 +25,7 @@ func can_support_from_below() -> bool:
 			# Cửa sập chỉ đỡ được nhân vật khi đang đóng
 			return properties.get("is_open", false) == false
 		"door":
-			return properties.get("is_open", false) == true
+			return properties.get("is_open", false)
 		_:
 			return false
 
