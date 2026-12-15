@@ -102,11 +102,6 @@ func move_to(target_pos: Vector2i) -> void:
 		play("climb")
 	elif move_dir.x != 0:
 		play("walk")
-	
-	# Kiểm tra va chạm ngay khi vừa xác định tọa độ đích (bắt được cả trường hợp đi xuyên qua nhau)
-	if game_manager.check_echo_collision():
-		is_moving = false
-		return
 
 	game_manager.on_entity_left_cell(old_pos, self)
 	
@@ -117,7 +112,7 @@ func move_to(target_pos: Vector2i) -> void:
 	await tween.finished
 	is_moving = false
 
-	if game_manager.is_game_over:
+	if game_manager.check_echo_collision() or game_manager.is_game_over:
 		return
 
 	play("idle")
