@@ -216,13 +216,13 @@ func trigger_game_over(reason: String = "Game Over") -> void:
 	is_game_over = true
 	print("GAME OVER: ", reason)
 	
-	# Hiệu ứng chớp đỏ báo hiệu thua trước khi tự động chơi lại màn
-	player.modulate = Color(1.0, 0.2, 0.2)
+	# Echo biến mất khi va chạm với Player
 	if active_echo != null and is_instance_valid(active_echo):
-		active_echo.modulate = Color(1.0, 0.2, 0.2)
-		
-	await get_tree().create_timer(0.6).timeout
-	player.modulate = Color.WHITE
+		active_echo.queue_free()
+		active_echo = null
+
+	# Player chạy animation chết theo death_sheet rồi mới reset màn
+	await player.play_death()
 	start_level(GameSession.current_level_path)
 
 func grid_to_world(coords: Vector2i) -> Vector2:
