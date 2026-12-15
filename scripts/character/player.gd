@@ -1,4 +1,4 @@
-extends Sprite2D
+extends AnimatedSprite2D
 
 var grid_pos: Vector2i
 var game_manager: Node2D
@@ -9,11 +9,17 @@ var prev_grid_pos: Vector2i
 
 const MOVE_DURATION = 0.15
 
+func _ready() -> void:
+	sprite_frames = SpriteAnimationHelper.build_sprite_frames("res://assets/entities/sprites/player")
+	play("idle")
+
 func init_position(start_coords: Vector2i, manager: Node2D) -> void:
 	grid_pos = start_coords
 	game_manager = manager
 	is_moving = false
 	is_falling_step = false
+	modulate = Color.WHITE
+	play("idle")
 	position = game_manager.grid_to_world(grid_pos)
 	prev_grid_pos = start_coords
 
@@ -28,8 +34,7 @@ func _process(_delta: float) -> void:
 			is_falling_step = true
 			move_to(below_pos)
 		else:
-			print("Nhân vật đã rơi khỏi bản đồ! Reset level...")
-			game_manager.start_level(GameSession.current_level_path)
+			game_manager.trigger_game_over("You fell off the map!")
 		return
 		
 	# 2. Nhận phím di chuyển
@@ -99,17 +104,28 @@ func move_to(target_pos: Vector2i) -> void:
 	# Lật sprite theo hướng
 	if move_dir.x != 0:
 		flip_h = move_dir.x < 0
-	
-	# Kiểm tra va chạm ngay khi vừa xác định tọa độ đích (bắt được cả trường hợp đi xuyên qua nhau)
-	if game_manager.check_echo_collision():
-		is_moving = false
-		return
+
+	if is_falling_step:
+		play("fall")
+	elif move_dir.y != 0:
+		play("climb")
+	elif move_dir.x != 0:
+		play("walk")
 
 	game_manager.on_entity_left_cell(old_pos, self)
 	
 	var target_world_pos = game_manager.grid_to_world(grid_pos)
 	var tween = create_tween()
-	tween.tween_property(self, "position", target_world_pos, MOVE_DURATION).set_trans(Tween.TRANS_SINE)
+	var trans_type := Tween.TRANS_LINEAR if is_falling_step else Tween.TRANS_SINE
+	tween.tween_property(self, "position", target_world_pos, MOVE_DURATION).set_trans(trans_type)
+	
+	await tween.finished
+	is_moving = false
+
+	if game_manager.check_echo_collision() or game_manager.is_game_over:
+		return
+
+	play("idle")
 	
 	game_manager.on_entity_entered_cell(grid_pos, self)
 	
@@ -139,4 +155,8 @@ func move_to(target_pos: Vector2i) -> void:
 
 	# Kiểm tra lại lần nữa sau khi Echo cũng vừa thực hiện xong bước đi tương ứng
 	game_manager.check_echo_collision()
+
+func play_death() -> void:
 	is_moving = false
+	play("death")
+	await animation_finished

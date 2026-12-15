@@ -1,5 +1,5 @@
 class_name EchoEntity
-extends Sprite2D
+extends AnimatedSprite2D
 
 const MOVE_DURATION = 0.15
 
@@ -9,6 +9,10 @@ var remaining_turns: int = 0
 var is_moving: bool = false
 
 var prev_grid_pos: Vector2i
+
+func _ready() -> void:
+	sprite_frames = SpriteAnimationHelper.build_sprite_frames("res://assets/entities/sprites/echo")
+	play("idle")
 
 func setup(start_coords: Vector2i, max_turns: int, manager: Node2D) -> void:
 	grid_pos = start_coords
@@ -30,7 +34,7 @@ func setup(start_coords: Vector2i, max_turns: int, manager: Node2D) -> void:
 			return
 		var below_pos = grid_pos + Vector2i.DOWN
 		if game_manager.is_within_bounds(below_pos):
-			await _move_to(below_pos)
+			await _move_to(below_pos, true)
 		else:
 			await _vanish()
 			return
@@ -46,7 +50,7 @@ func execute_recorded_step(recorded_dir: Vector2i) -> void:
 	if _should_fall():
 		var below_pos = grid_pos + Vector2i.DOWN
 		if game_manager.is_within_bounds(below_pos):
-			await _move_to(below_pos)
+			await _move_to(below_pos, true)
 		else:
 			await _vanish()
 			return
@@ -58,9 +62,9 @@ func execute_recorded_step(recorded_dir: Vector2i) -> void:
 	while _should_fall():
 		var below_pos = grid_pos + Vector2i.DOWN
 		if game_manager.is_within_bounds(below_pos):
-			await _move_to(below_pos)
-		else:
-			await _vanish()
+			await _move_to(below_pos, true)
+		# else:
+			_vanish()
 			return
 
 	if remaining_turns <= 0:
@@ -93,7 +97,7 @@ func _try_move(dir: Vector2i) -> void:
 			if game_manager.can_move_horizontally_to(target_pos):
 				await _move_to(target_pos)
 
-func _move_to(target_pos: Vector2i) -> void:
+func _move_to(target_pos: Vector2i, is_falling: bool = false) -> void:
 	is_moving = true
 	var old_pos = grid_pos
 	var move_dir = target_pos - old_pos
@@ -103,6 +107,13 @@ func _move_to(target_pos: Vector2i) -> void:
 	# Lật sprite theo hướng
 	if move_dir.x != 0:
 		flip_h = move_dir.x < 0
+
+	if is_falling:
+		play("fall")
+	elif move_dir.y != 0:
+		play("climb")
+	elif move_dir.x != 0:
+		play("walk")
 	
 	# Kiểm tra va chạm ngay khi Echo bắt đầu bước vào ô mới hoặc giao nhau với Player
 	if game_manager.check_echo_collision():
@@ -112,13 +123,16 @@ func _move_to(target_pos: Vector2i) -> void:
 	game_manager.on_entity_left_cell(old_pos, self)
 	
 	var tween = create_tween()
-	tween.tween_property(self, "position", game_manager.grid_to_world(grid_pos), MOVE_DURATION).set_trans(Tween.TRANS_SINE)
+	var trans_type := Tween.TRANS_LINEAR if is_falling else Tween.TRANS_SINE
+	tween.tween_property(self, "position", game_manager.grid_to_world(grid_pos), MOVE_DURATION).set_trans(trans_type)
 	await tween.finished
 	
 	is_moving = false
 	
 	if game_manager.is_game_over:
 		return
+
+	play("idle")
 
 	game_manager.on_entity_entered_cell(grid_pos, self)
 	game_manager.check_echo_collision()

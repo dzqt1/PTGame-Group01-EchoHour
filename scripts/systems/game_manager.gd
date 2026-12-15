@@ -22,6 +22,7 @@ const TILE_SOURCE_MAP = {
 @onready var map_container: Node2D = $MapContainer
 @onready var tile_map: TileMapLayer = $MapContainer/TileMapLayer
 @onready var player: Node2D = $MapContainer/Player
+@onready var result_panel: LevelResultPanel = $CanvasLayer/HudRoot/LevelResultPanel
 
 var current_level: LevelData
 var map_loader: BaseMapLoader
@@ -44,6 +45,10 @@ func _ready() -> void:
 	back_btn.text = "Back to Editor" if GameSession.is_testing_from_editor else "Back to Menu"
 	back_btn.pressed.connect(_on_back_pressed)
 
+	result_panel.retry_pressed.connect(func(): start_level(GameSession.current_level_path))
+	result_panel.next_level_pressed.connect(func(): GameSession.go_to_next_level())
+	result_panel.main_menu_pressed.connect(_on_back_pressed)
+  
 func _unhandled_key_input(event: InputEvent) -> void:
 	if event.pressed and not event.echo:
 		if player.is_moving:
@@ -124,6 +129,8 @@ func _on_back_pressed() -> void:
 
 func start_level(file_path: String) -> void:
 	is_game_over = false
+	if result_panel != null:
+		result_panel.visible = false
 	current_level = map_loader.load_from_file(file_path)
 	if current_level == null:
 		return
@@ -257,7 +264,7 @@ func on_entity_entered_cell(coords: Vector2i, entity: Node2D) -> void:
 			
 	# Chỉ Player thực sự chạm Goal mới tính là qua màn (Echo chạm Goal không thắng)
 	elif cell.type == "goal" and entity == player:
-		print("Hoàn thành màn chơi: ", current_level.level_name)
+		trigger_victory()
 
 func restore_entity_to_cell(coords: Vector2i, entity: Node2D) -> void:
 	if not cell_occupants.has(coords):
@@ -331,12 +338,12 @@ func check_echo_collision() -> bool:
 		
 	# Trường hợp 1: Cả hai đang đứng hoặc cùng hướng tới 1 ô tọa độ
 	if player.grid_pos == active_echo.grid_pos:
-		trigger_game_over("Chạm phải Dư ảnh (cùng ô)!")
+		trigger_game_over("You collided with your Echo!")
 		return true
 		
 	# Trường hợp 2: Đi ngược chiều xuyên qua nhau (hoán đổi vị trí cũ và mới trong cùng 1 nhịp)
 	if player.grid_pos == active_echo.prev_grid_pos and active_echo.grid_pos == player.prev_grid_pos:
-		trigger_game_over("Chạm phải Dư ảnh (đi xuyên qua nhau)!")
+		trigger_game_over("You collided with your Echo!")
 		return true
 		
 	return false
@@ -347,14 +354,21 @@ func trigger_game_over(reason: String = "Game Over") -> void:
 	is_game_over = true
 	print("GAME OVER: ", reason)
 	
-	# Hiệu ứng chớp đỏ báo hiệu thua trước khi tự động chơi lại màn
-	player.modulate = Color(1.0, 0.2, 0.2)
+	# Echo biến mất khi va chạm với Player
 	if active_echo != null and is_instance_valid(active_echo):
-		active_echo.modulate = Color(1.0, 0.2, 0.2)
-		
-	await get_tree().create_timer(0.6).timeout
-	player.modulate = Color.WHITE
-	start_level(GameSession.current_level_path)
+		active_echo.queue_free()
+		active_echo = null
+
+	# Player chạy animation chết theo death_sheet rồi hiện bảng thất bại
+	await player.play_death()
+	result_panel.show_defeat(reason)
+
+func trigger_victory() -> void:
+	if is_game_over:
+		return
+	is_game_over = true
+	print("Hoàn thành màn chơi: ", current_level.level_name)
+	result_panel.show_victory(current_level.level_name, GameSession.has_next_level())
 
 func grid_to_world(coords: Vector2i) -> Vector2:
 	return Vector2(coords.x * BASE_TILE_SIZE + BASE_TILE_SIZE / 2.0, coords.y * BASE_TILE_SIZE + BASE_TILE_SIZE / 2.0)
