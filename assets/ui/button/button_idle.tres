@@ -1,0 +1,10 @@
+[gd_resource type="StyleBoxTexture" format=3 uid="uid://dgq6iq5n3w8kv"]
+
+[ext_resource type="Texture2D" uid="uid://d3se70jc6evmu" path="res://assets/ui/sprites/button_normal.png" id="1_cm5m3"]
+
+[resource]
+texture = ExtResource("1_cm5m3")
+texture_margin_left = 8.0
+texture_margin_top = 8.0
+texture_margin_right = 8.0
+texture_margin_bottom = 8.0

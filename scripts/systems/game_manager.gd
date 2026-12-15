@@ -31,6 +31,7 @@ var map_loader: BaseMapLoader
 var move_history: Array[Vector2i] = []
 var active_echo: EchoEntity = null
 var cell_occupants: Dictionary = {} # Key: Vector2i -> Value: Array của các Node2D đang đứng trên ô đó
+var undo_history: Array[Dictionary] = []
 
 # Game over (skill issue detected)
 var is_game_over: bool = false
@@ -47,6 +48,78 @@ func _ready() -> void:
 	result_panel.retry_pressed.connect(func(): start_level(GameSession.current_level_path))
 	result_panel.next_level_pressed.connect(func(): GameSession.go_to_next_level())
 	result_panel.main_menu_pressed.connect(_on_back_pressed)
+  
+func _unhandled_key_input(event: InputEvent) -> void:
+	if event.pressed and not event.echo:
+		if player.is_moving:
+			return
+		if event.keycode == KEY_R:
+			start_level(GameSession.current_level_path)
+		elif event.keycode == KEY_Z:
+			undo_last_turn()
+
+func undo_last_turn() -> void:
+	if is_game_over or player.is_moving or undo_history.is_empty():
+		return
+
+	var snapshot: Dictionary = undo_history.pop_back()
+	player.grid_pos = snapshot["player_grid_pos"]
+	player.position = grid_to_world(player.grid_pos)
+	player.flip_h = snapshot["player_flip_h"]
+	player.is_falling_step = false
+	move_history.assign(snapshot["move_history"])
+
+	if snapshot["echo_exists"]:
+		if active_echo == null or not is_instance_valid(active_echo) or active_echo.is_queued_for_deletion():
+			active_echo = ECHO_SCENE.instantiate() as EchoEntity
+			map_container.add_child(active_echo)
+		active_echo.grid_pos = snapshot["echo_grid_pos"]
+		active_echo.prev_grid_pos = snapshot["echo_prev_grid_pos"]
+		active_echo.remaining_turns = snapshot["echo_remaining_turns"]
+		active_echo.game_manager = self
+		active_echo.position = grid_to_world(active_echo.grid_pos)
+		active_echo.flip_h = snapshot["echo_flip_h"]
+		active_echo.is_moving = false
+		active_echo.modulate = Color(0.3, 0.85, 1.0, 0.65)
+	else:
+		if active_echo != null and is_instance_valid(active_echo):
+			active_echo.queue_free()
+		active_echo = null
+
+	var saved_cell_properties: Dictionary = snapshot["cell_properties"]
+	for coords in saved_cell_properties:
+		var cell: TileCell = current_level.get_cell(coords)
+		cell.properties = saved_cell_properties[coords].duplicate(true)
+		update_cell_visual(cell)
+
+	cell_occupants.clear()
+	_add_entity_to_occupants(player.grid_pos, player)
+	if active_echo != null and is_instance_valid(active_echo) and not active_echo.is_queued_for_deletion():
+		_add_entity_to_occupants(active_echo.grid_pos, active_echo)
+
+func _add_entity_to_occupants(coords: Vector2i, entity: Node2D) -> void:
+	if not cell_occupants.has(coords):
+		cell_occupants[coords] = []
+	cell_occupants[coords].append(entity)
+
+func capture_undo_snapshot() -> void:
+	var cell_properties: Dictionary = {}
+	for coords in current_level.cells:
+		cell_properties[coords] = current_level.cells[coords].properties.duplicate(true)
+
+	var snapshot: Dictionary = {
+		"player_grid_pos": player.grid_pos,
+		"player_flip_h": player.flip_h,
+		"move_history": move_history.duplicate(),
+		"cell_properties": cell_properties,
+		"echo_exists": active_echo != null and is_instance_valid(active_echo) and not active_echo.is_queued_for_deletion()
+	}
+	if snapshot["echo_exists"]:
+		snapshot["echo_grid_pos"] = active_echo.grid_pos
+		snapshot["echo_prev_grid_pos"] = active_echo.prev_grid_pos
+		snapshot["echo_remaining_turns"] = active_echo.remaining_turns
+		snapshot["echo_flip_h"] = active_echo.flip_h
+	undo_history.append(snapshot)
 
 func _on_back_pressed() -> void:
 	if GameSession.is_testing_from_editor:
@@ -64,6 +137,7 @@ func start_level(file_path: String) -> void:
 		
 	# Reset dữ liệu Echo và lịch sử mỗi khi bắt đầu/reset màn chơi
 	move_history.clear()
+	undo_history.clear()
 	cell_occupants.clear()
 	if active_echo != null and is_instance_valid(active_echo):
 		active_echo.queue_free()
@@ -111,6 +185,31 @@ func can_move_horizontally_to(coords: Vector2i) -> bool:
 		return false
 	return get_cell_at(coords).allows_horizontal_entry()
 
+func can_player_attempt_move_to(coords: Vector2i) -> bool:
+	if can_move_horizontally_to(coords):
+		return true
+
+	var cell = get_cell_at(coords)
+	return cell != null and cell.type == "door" and _echo_will_take_next_step()
+
+func _echo_will_take_next_step() -> bool:
+	if current_level == null or not current_level.echo_enabled:
+		return false
+
+	var next_total_steps = move_history.size() + 1
+	if next_total_steps == current_level.echo_delay:
+		return current_level.echo_turn > 0
+	if next_total_steps <= current_level.echo_delay:
+		return false
+
+	return (
+		active_echo != null
+		and is_instance_valid(active_echo)
+		and not active_echo.is_queued_for_deletion()
+		and active_echo.remaining_turns > 0
+		and not active_echo.is_moving
+	)
+
 func has_ground_support(coords: Vector2i) -> bool:
 	# Nếu rơi xuống đáy màn hình thì không có sàn đỡ (có thể xử lý thua/reset tại đây)
 	if not is_within_bounds(coords):
@@ -137,7 +236,7 @@ func on_entity_left_cell(coords: Vector2i, entity: Node2D) -> void:
 		if cell_occupants.get(coords, []).is_empty():
 			cell.set_prop("is_pressed", false)
 			update_cell_visual(cell)
-			_trigger_linked_objects(cell.get_prop("target_id", ""), false)
+			_trigger_linked_objects(cell.get_prop("target_id", ""))
 
 func on_entity_entered_cell(coords: Vector2i, entity: Node2D) -> void:
 	if not cell_occupants.has(coords):
@@ -156,16 +255,33 @@ func on_entity_entered_cell(coords: Vector2i, entity: Node2D) -> void:
 			if not cell.get_prop("is_pressed", false):
 				cell.set_prop("is_pressed", true)
 				update_cell_visual(cell)
-				_trigger_linked_objects(cell.get_prop("target_id", ""), true)
+				_trigger_linked_objects(cell.get_prop("target_id", ""))
 		else:
 			var new_state = not cell.get_prop("is_pressed", false)
 			cell.set_prop("is_pressed", new_state)
 			update_cell_visual(cell)
-			_trigger_linked_objects(cell.get_prop("target_id", ""), new_state)
+			_trigger_linked_objects(cell.get_prop("target_id", ""))
 			
 	# Chỉ Player thực sự chạm Goal mới tính là qua màn (Echo chạm Goal không thắng)
 	elif cell.type == "goal" and entity == player:
 		trigger_victory()
+
+func restore_entity_to_cell(coords: Vector2i, entity: Node2D) -> void:
+	if not cell_occupants.has(coords):
+		cell_occupants[coords] = []
+	if not cell_occupants[coords].has(entity):
+		cell_occupants[coords].append(entity)
+
+	var cell = get_cell_at(coords)
+	if (
+		cell != null
+		and cell.type == "button"
+		and cell.get_prop("mode", "toggle") == "hold"
+		and not cell.get_prop("is_pressed", false)
+	):
+		cell.set_prop("is_pressed", true)
+		update_cell_visual(cell)
+		_trigger_linked_objects(cell.get_prop("target_id", ""))
 
 func register_player_step(dir: Vector2i) -> void:
 	if not current_level.echo_enabled:
@@ -176,28 +292,43 @@ func register_player_step(dir: Vector2i) -> void:
 	
 	# 1. Đúng thời điểm đủ echo_delay -> Triệu hồi Echo tại vị trí xuất phát ban đầu của Player
 	if total_steps == current_level.echo_delay and current_level.echo_turn > 0:
-		_spawn_echo()
+		await _spawn_echo()
 		
 	# 2. Từ bước tiếp theo trở đi -> Ra lệnh cho Echo lặp lại bước đi tương ứng trong quá khứ
 	elif total_steps > current_level.echo_delay and active_echo != null and is_instance_valid(active_echo):
 		var history_index = total_steps - current_level.echo_delay - 1
 		if history_index < move_history.size():
-			active_echo.execute_recorded_step(move_history[history_index])
+			await active_echo.execute_recorded_step(move_history[history_index])
 
 func _spawn_echo() -> void:
 	active_echo = ECHO_SCENE.instantiate() as EchoEntity
 	map_container.add_child(active_echo)
-	active_echo.setup(current_level.player_start_pos, current_level.echo_turn, self)
+	await active_echo.setup(current_level.player_start_pos, current_level.echo_turn, self)
 	check_echo_collision() # Kiểm tra va chạm ngay khi Echo vừa xuất hiện
 
-func _trigger_linked_objects(target_id: String, open_state: bool) -> void:
+func _trigger_linked_objects(target_id: String) -> void:
 	if target_id == "":
 		return
+
+	var should_open := false
 	for coords in current_level.cells:
-		var c: TileCell = current_level.cells[coords]
-		if (c.type == "door" or c.type == "trapdoor") and c.get_prop("id") == target_id:
-			c.set_prop("is_open", open_state)
-			update_cell_visual(c)
+		var cell: TileCell = current_level.cells[coords]
+		if (
+			cell.type == "button"
+			and cell.get_prop("target_id", "") == target_id
+			and cell.get_prop("is_pressed", false)
+		):
+			should_open = true
+			break
+
+	for coords in current_level.cells:
+		var cell: TileCell = current_level.cells[coords]
+		if (
+			(cell.type == "door" or cell.type == "trapdoor")
+			and cell.get_prop("id", "") == target_id
+		):
+			cell.set_prop("is_open", should_open)
+			update_cell_visual(cell)
 			
 # --- Kiểm tra va chạm giữa Player và Echo ---
 
