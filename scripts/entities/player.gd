@@ -129,6 +129,7 @@ func move_to(target_pos: Vector2i) -> void:
 	# Chỉ ghi nhận vào lịch sử nếu là bước đi chủ động (không tính lúc rơi tự do vì Echo tự tính trọng lực riêng)
 	if not is_falling_step:
 		await game_manager.register_player_step(move_dir)
+		AudioManager.play_move()
 
 	if tween.is_running():
 		await tween.finished

@@ -101,6 +101,7 @@ func undo_last_turn() -> void:
 	if active_echo != null and is_instance_valid(active_echo) and not active_echo.is_queued_for_deletion():
 		_add_entity_to_occupants(active_echo.grid_pos, active_echo)
 	_update_echo_timeline()
+	AudioManager.play_undo()
 
 func _add_entity_to_occupants(coords: Vector2i, entity: Node2D) -> void:
 	if not cell_occupants.has(coords):
@@ -402,6 +403,7 @@ func trigger_game_over(reason: String = "Game Over") -> void:
 
 	# Player chạy animation chết theo death_sheet rồi hiện bảng thất bại
 	await player.play_death()
+	AudioManager.play_lose()
 	result_panel.show_defeat(reason)
 
 func trigger_victory() -> void:
@@ -409,6 +411,7 @@ func trigger_victory() -> void:
 		return
 	is_game_over = true
 	print("Hoàn thành màn chơi: ", current_level.level_name)
+	AudioManager.play_win()
 	result_panel.show_victory(current_level.level_name, GameSession.has_next_level())
 
 func grid_to_world(coords: Vector2i) -> Vector2:

@@ -1,24 +1,24 @@
 [gd_scene format=4 uid="uid://fmoxox0knbqa"]
 
-[ext_resource type="TileSet" uid="uid://on0ii3hy1anb" path="res://assets/tiles/tile_sets/map_tile.tres" id="1_it3u4"]
-[ext_resource type="Script" uid="uid://c5pwsd0aps40x" path="res://scripts/ui/level_editor.gd" id="1_nfv6x"]
-[ext_resource type="Texture2D" uid="uid://cxe6ojqvh16om" path="res://assets/entities/sprites/player/player.png" id="2_ybpcy"]
-[ext_resource type="Texture2D" uid="uid://d3p586qp8gwx" path="res://assets/tiles/sprites/normal_tile.png" id="3_yhbyg"]
-[ext_resource type="Texture2D" uid="uid://bu3j5s6tjqvyy" path="res://assets/tiles/sprites/ladder_tile.png" id="4_a1kfm"]
-[ext_resource type="Texture2D" uid="uid://cib34e43vw3j2" path="res://assets/ui/sprites/button_hover.png" id="4_iil76"]
-[ext_resource type="FontFile" uid="uid://dfqdcpmsjtqu5" path="res://assets/fonts/peaberry - kinda bit-y/PeaberryBase.ttf" id="5_1asxj"]
-[ext_resource type="Texture2D" uid="uid://c1t04aasqmrp5" path="res://assets/tiles/sprites/button_blue.png" id="5_nfv6x"]
-[ext_resource type="FontFile" uid="uid://cdogyti2m7b2u" path="res://assets/fonts/peaberry - kinda bit-y/PeaberryMono.ttf" id="6_4b1gh"]
-[ext_resource type="Texture2D" uid="uid://btupk66x2hgaa" path="res://assets/tiles/sprites/doorclose_blue.png" id="6_re4el"]
-[ext_resource type="Texture2D" uid="uid://c8idvvdvjkybe" path="res://assets/tiles/sprites/trapdoorclose_blue.png" id="7_w4p7m"]
-[ext_resource type="Texture2D" uid="uid://dwfs0nyxsfy13" path="res://assets/tiles/sprites/finish_tile.png" id="8_a1kfm"]
-[ext_resource type="StyleBox" uid="uid://dgq6iq5n3w8kv" path="res://assets/ui/button/button_idle.tres" id="11_jx8xj"]
-[ext_resource type="StyleBox" uid="uid://buu0gvjeyys0b" path="res://assets/ui/button/button_pressed.tres" id="12_1asxj"]
-[ext_resource type="StyleBox" uid="uid://2yf14ewpl06n" path="res://assets/ui/button/button_hover.tres" id="13_4b1gh"]
-[ext_resource type="StyleBox" uid="uid://b4gvcn6x71aig" path="res://assets/ui/button/button_disabled.tres" id="14_iukno"]
+[ext_resource type="Script" uid="uid://c5pwsd0aps40x" path="res://scripts/ui/level_editor.gd" id="1_1asxj"]
+[ext_resource type="TileSet" uid="uid://on0ii3hy1anb" path="res://assets/tiles/tile_sets/map_tile.tres" id="2_4b1gh"]
+[ext_resource type="Texture2D" uid="uid://cxe6ojqvh16om" path="res://assets/entities/sprites/player/player.png" id="3_iukno"]
+[ext_resource type="Texture2D" uid="uid://cib34e43vw3j2" path="res://assets/ui/sprites/button_hover.png" id="4_pb6j5"]
+[ext_resource type="FontFile" uid="uid://dfqdcpmsjtqu5" path="res://assets/fonts/peaberry - kinda bit-y/PeaberryBase.ttf" id="5_carsc"]
+[ext_resource type="FontFile" uid="uid://cdogyti2m7b2u" path="res://assets/fonts/peaberry - kinda bit-y/PeaberryMono.ttf" id="6_kyxq8"]
+[ext_resource type="StyleBox" uid="uid://dgq6iq5n3w8kv" path="res://assets/ui/button/button_idle.tres" id="7_jdh12"]
+[ext_resource type="StyleBox" uid="uid://buu0gvjeyys0b" path="res://assets/ui/button/button_pressed.tres" id="8_fio7n"]
+[ext_resource type="StyleBox" uid="uid://2yf14ewpl06n" path="res://assets/ui/button/button_hover.tres" id="9_xdf1u"]
+[ext_resource type="StyleBox" uid="uid://b4gvcn6x71aig" path="res://assets/ui/button/button_disabled.tres" id="10_jha66"]
+[ext_resource type="Texture2D" uid="uid://d3p586qp8gwx" path="res://assets/tiles/sprites/normal_tile.png" id="11_eeqsg"]
+[ext_resource type="Texture2D" uid="uid://bu3j5s6tjqvyy" path="res://assets/tiles/sprites/ladder_tile.png" id="12_hpgi8"]
+[ext_resource type="Texture2D" uid="uid://c1t04aasqmrp5" path="res://assets/tiles/sprites/button_blue.png" id="13_hhfdi"]
+[ext_resource type="Texture2D" uid="uid://btupk66x2hgaa" path="res://assets/tiles/sprites/doorclose_blue.png" id="14_r2uog"]
+[ext_resource type="Texture2D" uid="uid://c8idvvdvjkybe" path="res://assets/tiles/sprites/trapdoorclose_blue.png" id="15_mwrjn"]
+[ext_resource type="Texture2D" uid="uid://dwfs0nyxsfy13" path="res://assets/tiles/sprites/finish_tile.png" id="16_pxeb0"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_amvbk"]
-texture = ExtResource("4_iil76")
+texture = ExtResource("4_pb6j5")
 texture_margin_left = 16.0
 texture_margin_top = 16.0
 texture_margin_right = 16.0
@@ -809,16 +809,16 @@ cache/0/20/0/glyphs/92/uv_rect = Rect2(81, 19, 13, 17)
 cache/0/20/0/glyphs/92/texture_idx = 0
 
 [node name="LevelEditor" type="Node2D" unique_id=664216816]
-script = ExtResource("1_nfv6x")
+script = ExtResource("1_1asxj")
 
 [node name="MapContainer" type="Node2D" parent="." unique_id=1144269381]
 texture_filter = 1
 
 [node name="TileMapLayer" type="TileMapLayer" parent="MapContainer" unique_id=20073626]
-tile_set = ExtResource("1_it3u4")
+tile_set = ExtResource("2_4b1gh")
 
 [node name="PlayerMarker" type="Sprite2D" parent="MapContainer" unique_id=831217381]
-texture = ExtResource("2_ybpcy")
+texture = ExtResource("3_iukno")
 offset = Vector2(0, -0.5)
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=726854513]
@@ -839,7 +839,7 @@ layout_mode = 2
 
 [node name="Label" type="Label" parent="CanvasLayer/SidePanel/VBox" unique_id=64935397]
 layout_mode = 2
-theme_override_fonts/font = ExtResource("5_1asxj")
+theme_override_fonts/font = ExtResource("5_carsc")
 theme_override_font_sizes/font_size = 30
 text = "LEVEL EDITOR"
 horizontal_alignment = 1
@@ -849,20 +849,20 @@ layout_mode = 2
 
 [node name="Label3" type="Label" parent="CanvasLayer/SidePanel/VBox" unique_id=373841546]
 layout_mode = 2
-theme_override_fonts/font = ExtResource("6_4b1gh")
+theme_override_fonts/font = ExtResource("6_kyxq8")
 theme_override_font_sizes/font_size = 20
 text = "Level name:"
 horizontal_alignment = 1
 
 [node name="LevelNameInput" type="LineEdit" parent="CanvasLayer/SidePanel/VBox" unique_id=1804180141]
 layout_mode = 2
-theme_override_fonts/font = ExtResource("6_4b1gh")
+theme_override_fonts/font = ExtResource("6_kyxq8")
 theme_override_font_sizes/font_size = 20
 placeholder_text = "Level name"
 
 [node name="Label4" type="Label" parent="CanvasLayer/SidePanel/VBox" unique_id=778427454]
 layout_mode = 2
-theme_override_fonts/font = ExtResource("6_4b1gh")
+theme_override_fonts/font = ExtResource("6_kyxq8")
 theme_override_font_sizes/font_size = 20
 text = "Level size:"
 horizontal_alignment = 1
@@ -887,12 +887,12 @@ rounded = true
 [node name="ResizeBtn" type="Button" parent="CanvasLayer/SidePanel/VBox/SizeBox" unique_id=903965767]
 custom_minimum_size = Vector2(120, 0)
 layout_mode = 2
-theme_override_fonts/font = ExtResource("6_4b1gh")
+theme_override_fonts/font = ExtResource("6_kyxq8")
 theme_override_font_sizes/font_size = 20
-theme_override_styles/normal = ExtResource("11_jx8xj")
-theme_override_styles/pressed = ExtResource("12_1asxj")
-theme_override_styles/hover = ExtResource("13_4b1gh")
-theme_override_styles/disabled = ExtResource("14_iukno")
+theme_override_styles/normal = ExtResource("7_jdh12")
+theme_override_styles/pressed = ExtResource("8_fio7n")
+theme_override_styles/hover = ExtResource("9_xdf1u")
+theme_override_styles/disabled = ExtResource("10_jha66")
 text = "Resize"
 
 [node name="HSeparator4" type="HSeparator" parent="CanvasLayer/SidePanel/VBox" unique_id=818581895]
@@ -900,7 +900,7 @@ layout_mode = 2
 
 [node name="Label2" type="Label" parent="CanvasLayer/SidePanel/VBox" unique_id=2046361813]
 layout_mode = 2
-theme_override_fonts/font = ExtResource("6_4b1gh")
+theme_override_fonts/font = ExtResource("6_kyxq8")
 theme_override_font_sizes/font_size = 20
 text = "Select tile:"
 horizontal_alignment = 1
@@ -909,25 +909,25 @@ horizontal_alignment = 1
 layout_mode = 2
 item_count = 7
 popup/item_0/text = "normal"
-popup/item_0/icon = ExtResource("3_yhbyg")
+popup/item_0/icon = ExtResource("11_eeqsg")
 popup/item_0/id = 0
 popup/item_1/text = "ladder"
-popup/item_1/icon = ExtResource("4_a1kfm")
+popup/item_1/icon = ExtResource("12_hpgi8")
 popup/item_1/id = 1
 popup/item_2/text = "button"
-popup/item_2/icon = ExtResource("5_nfv6x")
+popup/item_2/icon = ExtResource("13_hhfdi")
 popup/item_2/id = 2
 popup/item_3/text = "door"
-popup/item_3/icon = ExtResource("6_re4el")
+popup/item_3/icon = ExtResource("14_r2uog")
 popup/item_3/id = 3
 popup/item_4/text = "trapdoor"
-popup/item_4/icon = ExtResource("7_w4p7m")
+popup/item_4/icon = ExtResource("15_mwrjn")
 popup/item_4/id = 4
 popup/item_5/text = "goal"
-popup/item_5/icon = ExtResource("8_a1kfm")
+popup/item_5/icon = ExtResource("16_pxeb0")
 popup/item_5/id = 5
 popup/item_6/text = "player_spawn"
-popup/item_6/icon = ExtResource("2_ybpcy")
+popup/item_6/icon = ExtResource("3_iukno")
 popup/item_6/id = 6
 
 [node name="PropsContainer" type="VBoxContainer" parent="CanvasLayer/SidePanel/VBox" unique_id=872034899]
@@ -935,14 +935,14 @@ layout_mode = 2
 
 [node name="Label" type="Label" parent="CanvasLayer/SidePanel/VBox/PropsContainer" unique_id=702149241]
 layout_mode = 2
-theme_override_fonts/font = ExtResource("6_4b1gh")
+theme_override_fonts/font = ExtResource("6_kyxq8")
 theme_override_font_sizes/font_size = 20
 text = "Tile properties:"
 horizontal_alignment = 1
 
 [node name="IdLabel" type="Label" parent="CanvasLayer/SidePanel/VBox/PropsContainer" unique_id=1705931159]
 layout_mode = 2
-theme_override_fonts/font = ExtResource("6_4b1gh")
+theme_override_fonts/font = ExtResource("6_kyxq8")
 text = "Link ID:"
 
 [node name="LinkIdInput" type="LineEdit" parent="CanvasLayer/SidePanel/VBox/PropsContainer" unique_id=1504490784]
@@ -959,7 +959,7 @@ layout_mode = 2
 
 [node name="EchoCheck" type="CheckBox" parent="CanvasLayer/SidePanel/VBox/EchoSection" unique_id=2135321440]
 layout_mode = 2
-theme_override_fonts/font = ExtResource("6_4b1gh")
+theme_override_fonts/font = ExtResource("6_kyxq8")
 theme_override_font_sizes/font_size = 20
 text = "Using Echo?"
 
@@ -993,43 +993,43 @@ custom_minimum_size = Vector2(0, 40)
 layout_mode = 2
 theme_override_fonts/font = SubResource("FontFile_iil76")
 theme_override_font_sizes/font_size = 20
-theme_override_styles/normal = ExtResource("11_jx8xj")
-theme_override_styles/pressed = ExtResource("12_1asxj")
-theme_override_styles/hover = ExtResource("13_4b1gh")
-theme_override_styles/disabled = ExtResource("14_iukno")
+theme_override_styles/normal = ExtResource("7_jdh12")
+theme_override_styles/pressed = ExtResource("8_fio7n")
+theme_override_styles/hover = ExtResource("9_xdf1u")
+theme_override_styles/disabled = ExtResource("10_jha66")
 text = "Play"
 
 [node name="SaveBtn" type="Button" parent="CanvasLayer/SidePanel/VBox" unique_id=1584762548]
 custom_minimum_size = Vector2(0, 40)
 layout_mode = 2
-theme_override_fonts/font = ExtResource("6_4b1gh")
+theme_override_fonts/font = ExtResource("6_kyxq8")
 theme_override_font_sizes/font_size = 20
-theme_override_styles/normal = ExtResource("11_jx8xj")
-theme_override_styles/pressed = ExtResource("12_1asxj")
-theme_override_styles/hover = ExtResource("13_4b1gh")
-theme_override_styles/disabled = ExtResource("14_iukno")
+theme_override_styles/normal = ExtResource("7_jdh12")
+theme_override_styles/pressed = ExtResource("8_fio7n")
+theme_override_styles/hover = ExtResource("9_xdf1u")
+theme_override_styles/disabled = ExtResource("10_jha66")
 text = "Save"
 
 [node name="LoadBtn" type="Button" parent="CanvasLayer/SidePanel/VBox" unique_id=479996131]
 custom_minimum_size = Vector2(0, 40)
 layout_mode = 2
-theme_override_fonts/font = ExtResource("6_4b1gh")
+theme_override_fonts/font = ExtResource("6_kyxq8")
 theme_override_font_sizes/font_size = 20
-theme_override_styles/normal = ExtResource("11_jx8xj")
-theme_override_styles/pressed = ExtResource("12_1asxj")
-theme_override_styles/hover = ExtResource("13_4b1gh")
-theme_override_styles/disabled = ExtResource("14_iukno")
+theme_override_styles/normal = ExtResource("7_jdh12")
+theme_override_styles/pressed = ExtResource("8_fio7n")
+theme_override_styles/hover = ExtResource("9_xdf1u")
+theme_override_styles/disabled = ExtResource("10_jha66")
 text = "Load"
 
 [node name="BackMenuBtn" type="Button" parent="CanvasLayer/SidePanel/VBox" unique_id=1877112097]
 custom_minimum_size = Vector2(0, 40)
 layout_mode = 2
-theme_override_fonts/font = ExtResource("6_4b1gh")
+theme_override_fonts/font = ExtResource("6_kyxq8")
 theme_override_font_sizes/font_size = 20
-theme_override_styles/normal = ExtResource("11_jx8xj")
-theme_override_styles/pressed = ExtResource("12_1asxj")
-theme_override_styles/hover = ExtResource("13_4b1gh")
-theme_override_styles/disabled = ExtResource("14_iukno")
+theme_override_styles/normal = ExtResource("7_jdh12")
+theme_override_styles/pressed = ExtResource("8_fio7n")
+theme_override_styles/hover = ExtResource("9_xdf1u")
+theme_override_styles/disabled = ExtResource("10_jha66")
 text = "Back"
 
 [node name="FileDialog" type="FileDialog" parent="CanvasLayer" unique_id=390561628]

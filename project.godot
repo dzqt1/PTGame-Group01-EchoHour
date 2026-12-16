@@ -18,10 +18,12 @@ config/name="Echo Hour"
 run/main_scene="uid://xfumtj615rrk"
 config/features=PackedStringArray("4.8", "Forward Plus")
 <<<<<<<Updatedupstreamrun/main_scene="uid://cgdbyd1touiiv"
+Updatedupstreamrun/main_scene="uid://cgdbyd1touiiv"
 
 [autoload]
 
 GameSession="*uid://kqhk0a6cj8se"
+AudioManager="*uid://p1edk5u234yb"
 
 [display]
 
