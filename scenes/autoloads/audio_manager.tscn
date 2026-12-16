@@ -5,6 +5,7 @@
 [ext_resource type="AudioStream" uid="uid://cxmy6n5hhg644" path="res://assets/audio/sfx/Environment/clock_tock_only.wav" id="3_r584j"]
 [ext_resource type="AudioStream" uid="uid://bmlncxn7sbvm1" path="res://assets/audio/sfx/Musical Effects/brass_chime_quick.wav" id="4_mkeco"]
 [ext_resource type="AudioStream" uid="uid://c5c7ci6ipw46x" path="res://assets/audio/sfx/Musical Effects/brass_negative.wav" id="5_4pssd"]
+[ext_resource type="AudioStream" uid="uid://o76sb0bgyq2s" path="res://assets/audio/music/bgm.wav" id="6_r584j"]
 
 [node name="AudioManager" type="Node2D" unique_id=196214296]
 script = ExtResource("1_kvl1p")
@@ -12,3 +13,4 @@ move_stream = ExtResource("2_j8oa5")
 undo_stream = ExtResource("3_r584j")
 win_stream = ExtResource("4_mkeco")
 lose_stream = ExtResource("5_4pssd")
+music_stream = ExtResource("6_r584j")
