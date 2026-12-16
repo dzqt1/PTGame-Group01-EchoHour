@@ -7,6 +7,9 @@ var is_falling_step: bool = false
 
 var prev_grid_pos: Vector2i
 
+@export_range(0.0, 2.0, 0.05) var input_cooldown_seconds := 0.3
+var input_allowed_at_msec: int = 0
+
 const MOVE_DURATION = 0.15
 
 func _ready() -> void:
@@ -35,6 +38,9 @@ func _process(_delta: float) -> void:
 			move_to(below_pos)
 		else:
 			game_manager.trigger_game_over("You fell off the map!")
+		return
+	
+	if Time.get_ticks_msec() < input_allowed_at_msec:
 		return
 		
 	# 2. Nhận phím di chuyển
@@ -92,9 +98,12 @@ func try_move(dir: Vector2i) -> void:
 func move_to(target_pos: Vector2i) -> void:
 	if not is_falling_step:
 		game_manager.capture_undo_snapshot()
+		input_allowed_at_msec = Time.get_ticks_msec() + int(input_cooldown_seconds * 1000.0)
+
 	var destination_is_door: bool = (
 		not is_falling_step and game_manager.get_cell_at(target_pos).type == "door"
 	)
+
 	is_moving = true
 	var old_pos = grid_pos
 	var move_dir = target_pos - old_pos
