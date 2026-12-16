@@ -3,12 +3,12 @@
 [ext_resource type="Script" uid="uid://doccekke4a38j" path="res://scripts/systems/game_manager.gd" id="1_lnu2h"]
 [ext_resource type="PackedScene" uid="uid://d1wojcv80o166" path="res://scenes/entities/echo.tscn" id="2_gee14"]
 [ext_resource type="TileSet" uid="uid://on0ii3hy1anb" path="res://assets/tiles/tile_sets/map_tile.tres" id="2_lbhrr"]
+[ext_resource type="Texture2D" uid="uid://bb8eigiv63ep7" path="res://assets/background/tower_bottom.png" id="3_0tnpc"]
 [ext_resource type="PackedScene" uid="uid://dpksvy0lwglo2" path="res://scenes/entities/player.tscn" id="3_iywne"]
-[ext_resource type="Texture2D" uid="uid://xn08j3l8su87" path="res://assets/background/red-ish.png" id="4_bg"]
 [ext_resource type="Theme" uid="uid://cjej2ijijij8r" path="res://assets/ui/ui_theme.tres" id="5_ui_theme"]
 [ext_resource type="PackedScene" uid="uid://b5u1d52y4aqx2" path="res://scenes/ui/hud/level_result_panel.tscn" id="6_result_panel"]
 [ext_resource type="PackedScene" path="res://scenes/ui/hud/pause_menu.tscn" id="7_pause_menu"]
-[ext_resource type="PackedScene" path="res://scenes/ui/hud/echo_timeline.tscn" id="8_echo_timeline"]
+[ext_resource type="PackedScene" uid="uid://dj32x4f8uqttd" path="res://scenes/ui/hud/echo_timeline.tscn" id="8_echo_timeline"]
 
 [node name="Game" type="Node2D" unique_id=1253857120]
 script = ExtResource("1_lnu2h")
@@ -25,7 +25,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-texture = ExtResource("4_bg")
+texture = ExtResource("3_0tnpc")
 expand_mode = 1
 stretch_mode = 6
 
