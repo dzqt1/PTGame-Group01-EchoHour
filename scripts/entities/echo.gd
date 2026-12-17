@@ -46,19 +46,11 @@ func execute_recorded_step(recorded_dir: Vector2i) -> void:
 		
 	remaining_turns -= 1
 	
-	# 1. Kiểm tra xem tại thời điểm này Echo có đang bị rơi tự do không
-	if _should_fall():
-		var below_pos = grid_pos + Vector2i.DOWN
-		if game_manager.is_within_bounds(below_pos):
-			await _move_to(below_pos, true)
-		else:
-			await _vanish()
-			return
-	# 2. Nếu đứng vững, thực hiện hướng đi được ghi lại từ Player
-	elif recorded_dir != Vector2i.ZERO:
+	# 1. Thực hiện hướng đi được ghi lại từ Player trước (đồng thời với bước đi của Player)
+	if recorded_dir != Vector2i.ZERO:
 		await _try_move(recorded_dir)
 		
-	# 3. Kiểm tra sau khi đi xong bước này thì có bị hụt chân rơi xuống không
+	# 2. Kiểm tra sau khi đi xong bước này thì có bị hụt chân rơi xuống không
 	while _should_fall():
 		var below_pos = grid_pos + Vector2i.DOWN
 		if game_manager.is_within_bounds(below_pos):

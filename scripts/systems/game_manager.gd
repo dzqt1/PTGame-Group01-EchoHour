@@ -385,7 +385,8 @@ func _trigger_linked_objects(target_id: String) -> void:
 			(cell.type == "door" or cell.type == "trapdoor")
 			and cell.get_prop("id", "") == target_id
 		):
-			cell.set_prop("is_open", should_open)
+			var start_closed: bool = cell.get_prop("start_closed", true)
+			cell.set_prop("is_open", should_open if start_closed else not should_open)
 			update_cell_visual(cell)
 			
 # --- Kiểm tra va chạm giữa Player và Echo ---

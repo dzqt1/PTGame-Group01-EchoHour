@@ -27,6 +27,7 @@ const BRUSH_TYPES = ["empty", "normal", "ladder", "button", "door", "trapdoor", 
 @onready var props_container: VBoxContainer = $CanvasLayer/SidePanel/VBox/PropsContainer
 @onready var color_option: OptionButton = $CanvasLayer/SidePanel/VBox/PropsContainer/ColorOption
 @onready var mode_option: OptionButton = $CanvasLayer/SidePanel/VBox/PropsContainer/ModeOption
+@onready var start_closed_check: CheckBox = $CanvasLayer/SidePanel/VBox/PropsContainer/StartClosedCheck
 @onready var file_dialog: FileDialog = $CanvasLayer/FileDialog
 
 @onready var echo_check: CheckBox = $CanvasLayer/SidePanel/VBox/EchoSection/EchoCheck
@@ -170,9 +171,11 @@ func _paint_cell(coords: Vector2i) -> void:
 				"is_pressed": false
 			}
 		"door", "trapdoor":
+			var start_closed := start_closed_check.button_pressed
 			props = {
 				"id": link_id,
-				"is_open": false
+				"start_closed": start_closed,
+				"is_open": not start_closed
 			}
 			
 	var cell = TileCell.new(coords, selected_type, props)
@@ -190,6 +193,7 @@ func _on_brush_changed(index: int) -> void:
 	var selected_type = BRUSH_TYPES[index]
 	props_container.visible = selected_type in ["button", "door", "trapdoor"]
 	mode_option.visible = (selected_type == "button")
+	start_closed_check.visible = selected_type in ["door", "trapdoor"]
 
 func _on_resize_pressed() -> void:
 	_init_blank_level(int(width_spin.value), int(height_spin.value))
@@ -328,10 +332,10 @@ func _update_cell_visual(cell: TileCell) -> void:
 			visual_key = "button_released"
 			color_key = cell.get_prop("target_id", "blue")
 		elif cell.type == "door":
-			visual_key = "door_closed"
+			visual_key = "door_open" if cell.get_prop("is_open", false) else "door_closed"
 			color_key = cell.get_prop("id", "blue")
 		elif cell.type == "trapdoor":
-			visual_key = "trapdoor_closed"
+			visual_key = "trapdoor_open" if cell.get_prop("is_open", false) else "trapdoor_closed"
 			color_key = cell.get_prop("id", "blue")
 
 		var sprite := Sprite2D.new()

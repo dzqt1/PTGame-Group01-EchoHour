@@ -951,6 +951,11 @@ layout_mode = 2
 [node name="ModeOption" type="OptionButton" parent="CanvasLayer/SidePanel/VBox/PropsContainer" unique_id=1087270469]
 layout_mode = 2
 
+[node name="StartClosedCheck" type="CheckBox" parent="CanvasLayer/SidePanel/VBox/PropsContainer" unique_id=1957298487]
+layout_mode = 2
+button_pressed = true
+text = "Start Closed"
+
 [node name="HSeparator" type="HSeparator" parent="CanvasLayer/SidePanel/VBox" unique_id=688953491]
 layout_mode = 2
 
