@@ -17,7 +17,7 @@ func _ready() -> void:
 	sfx_slider.value = db_to_linear(AudioServer.get_bus_volume_db(sfx_bus_idx))
 	
 func _on_play_official_btn_pressed() -> void:
-	GameSession.play_official_level("res://levels/level_0-1.json")
+	GameSession.play_official_level(GameSession.get_resume_level_path())
 
 func _on_play_custom_btn_pressed() -> void:
 	pass #to be implemented
