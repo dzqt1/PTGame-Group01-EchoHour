@@ -30,24 +30,23 @@ func save_to_file(level_data: LevelData, file_path: String) -> bool:
 		
 	var root_dict := {
 		"level_name": level_data.level_name,
+		"echo_config": {
+			"enabled": level_data.echo_enabled,
+			"echo_delay": level_data.echo_delay,
+			"echo_turn": level_data.echo_turn
+		},
+		"hints": level_data.hints.duplicate(true),
 		"width": level_data.width,
 		"height": level_data.height,
 		"player_spawn": {
 			"x": level_data.player_start_pos.x,
 			"y": level_data.player_start_pos.y
 		},
-		"echo_config": {
-			"enabled": level_data.echo_enabled,
-			"echo_delay": level_data.echo_delay,
-			"echo_turn": level_data.echo_turn
-		}
+		"tiles": tiles_array
 	}
-	if not level_data.hints.is_empty():
-		root_dict["hints"] = level_data.hints.duplicate(true)
-	root_dict["tiles"] = tiles_array
 	
 	# Chuyển sang chuỗi JSON có thụt lề ("\t") để dễ đọc và chỉnh sửa bằng tay khi cần
-	var json_string = JSON.stringify(root_dict, "\t")
+	var json_string = JSON.stringify(root_dict, "\t", false)
 	var file = FileAccess.open(file_path, FileAccess.WRITE)
 	if file == null:
 		push_error("Không thể ghi file tại: " + file_path)

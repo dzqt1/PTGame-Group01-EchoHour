@@ -1,4 +1,10 @@
 {
+	"level_name": "0-2: Button Tutorial",
+	"echo_config": {
+		"enabled": true,
+		"echo_delay": 3,
+		"echo_turn": 3
+	},
 	"hints": [
 		{
 			"key": "Z",
@@ -9,106 +15,82 @@
 			"text": "to reset"
 		}
 	],
-	"echo_config": {
-		"echo_delay": 3,
-		"echo_turn": 5,
-		"enabled": true
-	},
+	"width": 12,
 	"height": 8,
-	"level_name": "0-2: Button Tutorial",
 	"player_spawn": {
-		"x": 1,
-		"y": 2
+		"x": 2,
+		"y": 4
 	},
 	"tiles": [
 		{
-			"type": "normal",
-			"x": 1,
-			"y": 2
+			"x": 3,
+			"y": 2,
+			"type": "goal"
 		},
 		{
-			"type": "normal",
-			"x": 2,
-			"y": 2
+			"x": 4,
+			"y": 2,
+			"type": "normal"
 		},
 		{
-			"properties": {
-				"id": "1",
-				"is_open": false
-			},
+			"x": 5,
+			"y": 2,
 			"type": "trapdoor",
-			"x": 3,
-			"y": 2
-		},
-		{
-			"type": "normal",
-			"x": 4,
-			"y": 2
-		},
-		{
-			"type": "normal",
-			"x": 5,
-			"y": 2
-		},
-		{
 			"properties": {
-				"is_pressed": false,
-				"mode": "hold",
-				"target_id": "1"
-			},
-			"type": "button",
-			"x": 6,
-			"y": 2
+				"id": "blue",
+				"is_open": true,
+				"start_closed": false
+			}
 		},
 		{
-			"type": "normal",
+			"x": 6,
+			"y": 2,
+			"type": "normal"
+		},
+		{
 			"x": 7,
-			"y": 2
+			"y": 2,
+			"type": "normal"
 		},
 		{
-			"type": "normal",
-			"x": 8,
-			"y": 2
+			"x": 7,
+			"y": 3,
+			"type": "ladder"
 		},
 		{
-			"properties": {
-				"id": "red",
-				"is_open": false
-			},
-			"type": "door",
-			"x": 9,
-			"y": 2
+			"x": 2,
+			"y": 4,
+			"type": "normal"
 		},
 		{
-			"type": "goal",
-			"x": 10,
-			"y": 2
-		},
-		{
-			"type": "normal",
 			"x": 3,
-			"y": 5
+			"y": 4,
+			"type": "normal"
 		},
 		{
-			"type": "normal",
 			"x": 4,
-			"y": 5
+			"y": 4,
+			"type": "normal"
 		},
 		{
-			"type": "normal",
 			"x": 5,
-			"y": 5
-		},
-		{
+			"y": 4,
+			"type": "button",
 			"properties": {
 				"is_pressed": false,
 				"mode": "hold",
-				"target_id": "red"
-			},
-			"type": "button",
+				"target_id": "blue"
+			}
+		},
+		{
 			"x": 6,
-			"y": 5
+			"y": 4,
+			"type": "normal"
+		},
+		{
+			"x": 7,
+			"y": 4,
+			"type": "ladder"
 		}
-	],
-	"width": 12
+	]
 }

@@ -1,4 +1,10 @@
 {
+	"level_name": "1-4",
+	"echo_config": {
+		"enabled": true,
+		"echo_delay": 4,
+		"echo_turn": 6
+	},
 	"hints": [
 		{
 			"key": "Z",
@@ -9,128 +15,106 @@
 			"text": "to reset"
 		}
 	],
-	"echo_config": {
-		"echo_delay": 7,
-		"echo_turn": 7,
-		"enabled": true
-	},
+	"width": 12,
 	"height": 8,
-	"level_name": "1-4",
 	"player_spawn": {
-		"x": 8,
+		"x": 2,
 		"y": 2
 	},
 	"tiles": [
 		{
+			"x": 2,
+			"y": 2,
+			"type": "normal"
+		},
+		{
+			"x": 3,
+			"y": 2,
+			"type": "normal"
+		},
+		{
+			"x": 4,
+			"y": 2,
+			"type": "trapdoor",
 			"properties": {
 				"id": "yellow",
 				"is_open": false,
 				"start_closed": true
-			},
-			"type": "trapdoor",
-			"x": 4,
-			"y": 2
+			}
 		},
 		{
-			"type": "normal",
 			"x": 5,
-			"y": 2
+			"y": 2,
+			"type": "normal"
 		},
 		{
-			"type": "normal",
+			"x": 5,
+			"y": 3,
+			"type": "ladder"
+		},
+		{
 			"x": 6,
-			"y": 2
+			"y": 3,
+			"type": "normal"
 		},
 		{
-			"properties": {
-				"id": "yellow",
-				"is_open": true,
-				"start_closed": false
-			},
-			"type": "trapdoor",
 			"x": 7,
-			"y": 2
-		},
-		{
-			"type": "normal",
-			"x": 8,
-			"y": 2
-		},
-		{
+			"y": 3,
+			"type": "button",
 			"properties": {
 				"is_pressed": false,
 				"mode": "hold",
 				"target_id": "yellow"
-			},
-			"type": "button",
-			"x": 4,
-			"y": 3
+			}
 		},
 		{
-			"type": "ladder",
-			"x": 5,
-			"y": 3
-		},
-		{
-			"type": "normal",
-			"x": 6,
-			"y": 3
-		},
-		{
-			"type": "normal",
-			"x": 7,
-			"y": 3
-		},
-		{
-			"type": "ladder",
-			"x": 6,
-			"y": 4
-		},
-		{
-			"type": "normal",
-			"x": 7,
-			"y": 4
-		},
-		{
-			"type": "normal",
 			"x": 8,
-			"y": 4
+			"y": 3,
+			"type": "normal"
 		},
 		{
-			"type": "normal",
 			"x": 9,
-			"y": 4
-		},
-		{
+			"y": 3,
+			"type": "door",
 			"properties": {
-				"id": "yellow",
-				"is_open": false,
-				"start_closed": true
-			},
-			"type": "trapdoor",
-			"x": 3,
-			"y": 5
+				"id": "red",
+				"is_open": false
+			}
 		},
 		{
-			"type": "normal",
+			"x": 10,
+			"y": 3,
+			"type": "goal"
+		},
+		{
 			"x": 4,
-			"y": 5
+			"y": 5,
+			"type": "normal"
 		},
 		{
-			"type": "normal",
 			"x": 5,
-			"y": 5
+			"y": 5,
+			"type": "normal"
 		},
 		{
-			"type": "normal",
+			"x": 5,
+			"y": 6,
+			"type": "ladder"
+		},
+		{
 			"x": 6,
-			"y": 5
+			"y": 6,
+			"type": "normal"
 		},
 		{
-			"type": "goal",
-			"x": 3,
-			"y": 6
+			"x": 7,
+			"y": 6,
+			"type": "button",
+			"properties": {
+				"is_pressed": false,
+				"mode": "toggle",
+				"target_id": "red"
+			}
 		}
-	],
-	"width": 12
+	]
 }

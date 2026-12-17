@@ -1,0 +1,99 @@
+{
+	"level_name": "1-5",
+	"echo_config": {
+		"enabled": true,
+		"echo_delay": 5,
+		"echo_turn": 3
+	},
+	"hints": [
+		{
+			"key": "Z",
+			"text": "to rewind"
+		},
+		{
+			"key": "R",
+			"text": "to reset"
+		}
+	],
+	"width": 12,
+	"height": 8,
+	"player_spawn": {
+		"x": 4,
+		"y": 1
+	},
+	"tiles": [
+		{
+			"x": 4,
+			"y": 1,
+			"type": "trapdoor",
+			"properties": {
+				"id": "1",
+				"is_open": false
+			}
+		},
+		{
+			"x": 5,
+			"y": 1,
+			"type": "normal"
+		},
+		{
+			"x": 5,
+			"y": 2,
+			"type": "ladder"
+		},
+		{
+			"x": 6,
+			"y": 2,
+			"type": "normal"
+		},
+		{
+			"x": 7,
+			"y": 2,
+			"type": "button",
+			"properties": {
+				"is_pressed": false,
+				"mode": "hold",
+				"target_id": "1"
+			}
+		},
+		{
+			"x": 5,
+			"y": 3,
+			"type": "ladder"
+		},
+		{
+			"x": 4,
+			"y": 4,
+			"type": "trapdoor",
+			"properties": {
+				"id": "red",
+				"is_open": false
+			}
+		},
+		{
+			"x": 5,
+			"y": 4,
+			"type": "normal"
+		},
+		{
+			"x": 6,
+			"y": 4,
+			"type": "normal"
+		},
+		{
+			"x": 7,
+			"y": 4,
+			"type": "button",
+			"properties": {
+				"is_pressed": false,
+				"mode": "hold",
+				"target_id": "red"
+			}
+		},
+		{
+			"x": 4,
+			"y": 6,
+			"type": "goal"
+		}
+	]
+}
