@@ -1,0 +1,126 @@
+{
+	"echo_config": {
+		"echo_delay": 7,
+		"echo_turn": 7,
+		"enabled": true
+	},
+	"height": 8,
+	"level_name": "Untitled",
+	"player_spawn": {
+		"x": 8,
+		"y": 2
+	},
+	"tiles": [
+		{
+			"properties": {
+				"id": "yellow",
+				"is_open": false,
+				"start_closed": true
+			},
+			"type": "trapdoor",
+			"x": 4,
+			"y": 2
+		},
+		{
+			"type": "normal",
+			"x": 5,
+			"y": 2
+		},
+		{
+			"type": "normal",
+			"x": 6,
+			"y": 2
+		},
+		{
+			"properties": {
+				"id": "yellow",
+				"is_open": true,
+				"start_closed": false
+			},
+			"type": "trapdoor",
+			"x": 7,
+			"y": 2
+		},
+		{
+			"type": "normal",
+			"x": 8,
+			"y": 2
+		},
+		{
+			"properties": {
+				"is_pressed": false,
+				"mode": "hold",
+				"target_id": "yellow"
+			},
+			"type": "button",
+			"x": 4,
+			"y": 3
+		},
+		{
+			"type": "ladder",
+			"x": 5,
+			"y": 3
+		},
+		{
+			"type": "normal",
+			"x": 6,
+			"y": 3
+		},
+		{
+			"type": "normal",
+			"x": 7,
+			"y": 3
+		},
+		{
+			"type": "ladder",
+			"x": 6,
+			"y": 4
+		},
+		{
+			"type": "normal",
+			"x": 7,
+			"y": 4
+		},
+		{
+			"type": "normal",
+			"x": 8,
+			"y": 4
+		},
+		{
+			"type": "normal",
+			"x": 9,
+			"y": 4
+		},
+		{
+			"properties": {
+				"id": "yellow",
+				"is_open": false,
+				"start_closed": true
+			},
+			"type": "trapdoor",
+			"x": 3,
+			"y": 5
+		},
+		{
+			"type": "normal",
+			"x": 4,
+			"y": 5
+		},
+		{
+			"type": "normal",
+			"x": 5,
+			"y": 5
+		},
+		{
+			"type": "normal",
+			"x": 6,
+			"y": 5
+		},
+		{
+			"type": "goal",
+			"x": 3,
+			"y": 6
+		}
+	],
+	"width": 12
+}
