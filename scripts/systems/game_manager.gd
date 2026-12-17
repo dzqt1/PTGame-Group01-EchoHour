@@ -37,6 +37,7 @@ var undo_history: Array[Dictionary] = []
 
 # Game over (skill issue detected)
 var is_game_over: bool = false
+var device_sprites: Dictionary = {} # Vector2i -> Sprite2D
 
 func _ready() -> void:
 	get_tree().paused = false
@@ -186,6 +187,10 @@ func _update_echo_timeline() -> void:
 
 func build_visual_map() -> void:
 	tile_map.clear()
+	for sprite in device_sprites.values():
+		if is_instance_valid(sprite):
+			sprite.queue_free()
+	device_sprites.clear()
 	for coords in current_level.cells:
 		update_cell_visual(current_level.cells[coords])
 
@@ -199,8 +204,20 @@ func update_cell_visual(cell: TileCell) -> void:
 			visual_key = "door_open" if cell.get_prop("is_open", false) else "door_closed"
 		"trapdoor":
 			visual_key = "trapdoor_open" if cell.get_prop("is_open", false) else "trapdoor_closed"
-			
-	if TILE_SOURCE_MAP.has(visual_key):
+
+	if cell.type in ["button", "door", "trapdoor"]:
+		tile_map.erase_cell(cell.coords)
+		var color_key: String = cell.get_prop("target_id", "blue") if cell.type == "button" else cell.get_prop("id", "blue")
+		var sprite: Sprite2D = device_sprites.get(cell.coords)
+		if sprite == null or not is_instance_valid(sprite):
+			sprite = Sprite2D.new()
+			sprite.position = grid_to_world(cell.coords)
+			sprite.z_index = -1
+			map_container.add_child(sprite)
+			device_sprites[cell.coords] = sprite
+		sprite.texture = LinkColorHelper.get_visual_texture(visual_key)
+		sprite.material = LinkColorHelper.create_color_material(color_key)
+	elif TILE_SOURCE_MAP.has(visual_key):
 		# Với các ảnh rời 32x32, tọa độ atlas luôn là Vector2i(0, 0)
 		tile_map.set_cell(cell.coords, TILE_SOURCE_MAP[visual_key], Vector2i(0, 0))
 	else:

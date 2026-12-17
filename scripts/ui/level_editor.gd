@@ -25,7 +25,7 @@ const BRUSH_TYPES = ["normal", "ladder", "button", "door", "trapdoor", "goal", "
 @onready var brush_selector: OptionButton = $CanvasLayer/SidePanel/VBox/BrushSelector
 
 @onready var props_container: VBoxContainer = $CanvasLayer/SidePanel/VBox/PropsContainer
-@onready var link_id_input: LineEdit = $CanvasLayer/SidePanel/VBox/PropsContainer/LinkIdInput
+@onready var color_option: OptionButton = $CanvasLayer/SidePanel/VBox/PropsContainer/ColorOption
 @onready var mode_option: OptionButton = $CanvasLayer/SidePanel/VBox/PropsContainer/ModeOption
 @onready var file_dialog: FileDialog = $CanvasLayer/FileDialog
 
@@ -38,6 +38,7 @@ var current_level: LevelData
 var exporter := JsonMapExporter.new()
 var loader := JsonMapLoader.new()
 var is_saving_mode: bool = true
+var device_sprites: Dictionary = {} # Vector2i -> Sprite2D
 
 func _ready() -> void:
 	brush_selector.clear()
@@ -45,8 +46,15 @@ func _ready() -> void:
 		brush_selector.add_item(b_type.capitalize())
 		
 	mode_option.clear()
-	mode_option.add_item("toggle")
-	mode_option.add_item("hold")
+	mode_option.add_item("Toggle")
+	mode_option.add_item("Hold")
+
+	color_option.clear()
+	for color_key in LinkColorHelper.COLOR_KEYS:
+		var img := Image.create(16, 16, false, Image.FORMAT_RGBA8)
+		img.fill(LinkColorHelper.get_color(color_key))
+		var icon := ImageTexture.create_from_image(img)
+		color_option.add_icon_item(icon, color_key.capitalize())
 	
 	brush_selector.item_selected.connect(_on_brush_changed)
 	$CanvasLayer/SidePanel/VBox/SizeBox/ResizeBtn.pressed.connect(_on_resize_pressed)
@@ -141,15 +149,13 @@ func _paint_cell(coords: Vector2i) -> void:
 		return
 		
 	var props: Dictionary = {}
-	var link_id = link_id_input.text.strip_edges()
-	if link_id == "":
-		link_id = "obj_1"
+	var link_id := LinkColorHelper.COLOR_KEYS[color_option.selected]
 		
 	match selected_type:
 		"button":
 			props = {
 				"target_id": link_id,
-				"mode": mode_option.get_item_text(mode_option.selected),
+				"mode": mode_option.get_item_text(mode_option.selected).to_lower(),
 				"is_pressed": false
 			}
 		"door", "trapdoor":
@@ -225,13 +231,43 @@ func _on_back_menu_pressed() -> void:
 
 func _refresh_visuals() -> void:
 	tile_map.clear()
+	for sprite in device_sprites.values():
+		if is_instance_valid(sprite):
+			sprite.queue_free()
+	device_sprites.clear()
 	for coords in current_level.cells:
 		_update_cell_visual(current_level.cells[coords])
 	player_marker.position = _grid_to_local(current_level.player_start_pos)
 	_fit_map_to_workspace()
 
 func _update_cell_visual(cell: TileCell) -> void:
-	if TILE_SOURCE_MAP.has(cell.type):
+	if device_sprites.has(cell.coords):
+		var old_sprite: Sprite2D = device_sprites[cell.coords]
+		if is_instance_valid(old_sprite):
+			old_sprite.queue_free()
+		device_sprites.erase(cell.coords)
+
+	if cell.type in ["button", "door", "trapdoor"]:
+		tile_map.erase_cell(cell.coords)
+		var visual_key := "button_released"
+		var color_key := "blue"
+		if cell.type == "button":
+			visual_key = "button_released"
+			color_key = cell.get_prop("target_id", "blue")
+		elif cell.type == "door":
+			visual_key = "door_closed"
+			color_key = cell.get_prop("id", "blue")
+		elif cell.type == "trapdoor":
+			visual_key = "trapdoor_closed"
+			color_key = cell.get_prop("id", "blue")
+
+		var sprite := Sprite2D.new()
+		sprite.texture = LinkColorHelper.get_visual_texture(visual_key)
+		sprite.material = LinkColorHelper.create_color_material(color_key)
+		sprite.position = _grid_to_local(cell.coords)
+		map_container.add_child(sprite)
+		device_sprites[cell.coords] = sprite
+	elif TILE_SOURCE_MAP.has(cell.type):
 		tile_map.set_cell(cell.coords, TILE_SOURCE_MAP[cell.type], Vector2i(0, 0))
 	else:
 		tile_map.erase_cell(cell.coords)
