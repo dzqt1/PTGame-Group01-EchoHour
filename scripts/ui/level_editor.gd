@@ -38,6 +38,8 @@ var current_level: LevelData
 var exporter := JsonMapExporter.new()
 var loader := JsonMapLoader.new()
 var is_saving_mode: bool = true
+var is_painting: bool = false
+var last_painted_coords: Vector2i = Vector2i(-1, -1)
 var device_sprites: Dictionary = {} # Vector2i -> Sprite2D
 var back_confirm_overlay: Control
 
@@ -130,16 +132,24 @@ func _fit_map_to_workspace() -> void:
 # --- Vẽ / Xóa tile bằng chuột ---
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event is InputEventMouseButton and event.pressed:
-		# Chuyển tọa độ chuột màn hình sang tọa độ cục bộ bên trong MapContainer
-		var local_pos = map_container.to_local(get_global_mouse_position())
-		var grid_coords = Vector2i(floor(local_pos.x / BASE_TILE_SIZE), floor(local_pos.y / BASE_TILE_SIZE))
-		
-		if grid_coords.x < 0 or grid_coords.x >= current_level.width or grid_coords.y < 0 or grid_coords.y >= current_level.height:
+	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
+		is_painting = event.pressed
+		if not is_painting:
+			last_painted_coords = Vector2i(-1, -1)
 			return
-			
-		if event.button_index == MOUSE_BUTTON_LEFT:
-			_paint_cell(grid_coords)
+		_try_paint_at_mouse()
+	elif event is InputEventMouseMotion and is_painting:
+		_try_paint_at_mouse()
+
+func _try_paint_at_mouse() -> void:
+	var local_pos = map_container.to_local(get_global_mouse_position())
+	var grid_coords = Vector2i(floor(local_pos.x / BASE_TILE_SIZE), floor(local_pos.y / BASE_TILE_SIZE))
+	if grid_coords.x < 0 or grid_coords.x >= current_level.width or grid_coords.y < 0 or grid_coords.y >= current_level.height:
+		return
+	if grid_coords == last_painted_coords:
+		return
+	last_painted_coords = grid_coords
+	_paint_cell(grid_coords)
 
 func _paint_cell(coords: Vector2i) -> void:
 	var selected_type = BRUSH_TYPES[brush_selector.selected]
