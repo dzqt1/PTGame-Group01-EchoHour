@@ -13,7 +13,7 @@ const TILE_SOURCE_MAP = {
 	"goal": 8
 }
 
-const BRUSH_TYPES = ["normal", "ladder", "button", "door", "trapdoor", "goal", "player_spawn"]
+const BRUSH_TYPES = ["empty", "normal", "ladder", "button", "door", "trapdoor", "goal", "player_spawn"]
 
 @onready var map_container: Node2D = $MapContainer
 @onready var tile_map: TileMapLayer = $MapContainer/TileMapLayer
@@ -137,8 +137,6 @@ func _unhandled_input(event: InputEvent) -> void:
 			
 		if event.button_index == MOUSE_BUTTON_LEFT:
 			_paint_cell(grid_coords)
-		elif event.button_index == MOUSE_BUTTON_RIGHT:
-			_erase_cell(grid_coords)
 
 func _paint_cell(coords: Vector2i) -> void:
 	var selected_type = BRUSH_TYPES[brush_selector.selected]
