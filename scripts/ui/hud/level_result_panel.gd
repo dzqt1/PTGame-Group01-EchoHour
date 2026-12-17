@@ -13,6 +13,7 @@ signal main_menu_pressed
 
 func _ready() -> void:
 	visible = false
+	main_menu_button.text = "Back to Editor" if GameSession.is_testing_from_editor else "Main Menu"
 	retry_button.pressed.connect(func(): retry_pressed.emit())
 	next_level_button.pressed.connect(func(): next_level_pressed.emit())
 	main_menu_button.pressed.connect(func(): main_menu_pressed.emit())
