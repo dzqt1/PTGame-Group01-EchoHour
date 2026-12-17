@@ -40,9 +40,11 @@ var loader := JsonMapLoader.new()
 var is_saving_mode: bool = true
 
 func _ready() -> void:
+	brush_selector.clear()
 	for b_type in BRUSH_TYPES:
 		brush_selector.add_item(b_type.capitalize())
 		
+	mode_option.clear()
 	mode_option.add_item("toggle")
 	mode_option.add_item("hold")
 	
