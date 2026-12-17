@@ -52,7 +52,7 @@
 		},
 		{
 			"properties": {
-				"id": "2",
+				"id": "red",
 				"is_open": false
 			},
 			"type": "trapdoor",
@@ -72,8 +72,8 @@
 		{
 			"properties": {
 				"is_pressed": false,
-				"mode": "hold",
-				"target_id": "2"
+				"mode": "toggle",
+				"target_id": "red"
 			},
 			"type": "button",
 			"x": 7,
