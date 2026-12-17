@@ -39,6 +39,7 @@ var exporter := JsonMapExporter.new()
 var loader := JsonMapLoader.new()
 var is_saving_mode: bool = true
 var device_sprites: Dictionary = {} # Vector2i -> Sprite2D
+var back_confirm_overlay: Control
 
 func _ready() -> void:
 	brush_selector.clear()
@@ -63,6 +64,8 @@ func _ready() -> void:
 	$CanvasLayer/SidePanel/VBox/LoadBtn.pressed.connect(_on_load_pressed)
 	$CanvasLayer/SidePanel/VBox/BackMenuBtn.pressed.connect(_on_back_menu_pressed)
 	file_dialog.file_selected.connect(_on_file_selected)
+
+	_build_back_confirm_dialog()
 	get_viewport().size_changed.connect(_fit_map_to_workspace)
 	
 	_on_brush_changed(0)
@@ -222,8 +225,70 @@ func _load_level_into_editor(path: String) -> void:
 		
 		_refresh_visuals()
 
+func _build_back_confirm_dialog() -> void:
+	back_confirm_overlay = Control.new()
+	back_confirm_overlay.visible = false
+	back_confirm_overlay.set_anchors_preset(Control.PRESET_FULL_RECT)
+	back_confirm_overlay.theme = preload("res://assets/ui/ui_theme.tres")
+	$CanvasLayer.add_child(back_confirm_overlay)
+
+	var backdrop := ColorRect.new()
+	backdrop.set_anchors_preset(Control.PRESET_FULL_RECT)
+	backdrop.color = Color(0, 0, 0, 0.65)
+	back_confirm_overlay.add_child(backdrop)
+
+	var center := CenterContainer.new()
+	center.set_anchors_preset(Control.PRESET_FULL_RECT)
+	back_confirm_overlay.add_child(center)
+
+	var panel := PanelContainer.new()
+	panel.custom_minimum_size = Vector2(400, 0)
+	panel.theme_type_variation = &"HudPanel"
+	center.add_child(panel)
+
+	var margin := MarginContainer.new()
+	margin.add_theme_constant_override("margin_left", 24)
+	margin.add_theme_constant_override("margin_top", 24)
+	margin.add_theme_constant_override("margin_right", 24)
+	margin.add_theme_constant_override("margin_bottom", 24)
+	panel.add_child(margin)
+
+	var vbox := VBoxContainer.new()
+	vbox.add_theme_constant_override("separation", 16)
+	margin.add_child(vbox)
+
+	var title := Label.new()
+	title.text = "LEAVE EDITOR?"
+	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	title.add_theme_font_size_override("font_size", 32)
+	vbox.add_child(title)
+
+	var msg := Label.new()
+	msg.text = "Your current level data will be lost.\nAre you sure you want to go back?"
+	msg.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	msg.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	msg.add_theme_font_size_override("font_size", 20)
+	vbox.add_child(msg)
+
+	var hbox := HBoxContainer.new()
+	hbox.alignment = BoxContainer.ALIGNMENT_CENTER
+	hbox.add_theme_constant_override("separation", 12)
+	vbox.add_child(hbox)
+
+	var cancel_btn := Button.new()
+	cancel_btn.text = "Cancel"
+	cancel_btn.add_theme_font_size_override("font_size", 20)
+	cancel_btn.pressed.connect(func(): back_confirm_overlay.visible = false)
+	hbox.add_child(cancel_btn)
+
+	var leave_btn := Button.new()
+	leave_btn.text = "Leave"
+	leave_btn.add_theme_font_size_override("font_size", 20)
+	leave_btn.pressed.connect(func(): get_tree().change_scene_to_file("res://scenes/ui/menus/main_menu.tscn"))
+	hbox.add_child(leave_btn)
+
 func _on_back_menu_pressed() -> void:
-	get_tree().change_scene_to_file("res://scenes/ui/menus/main_menu.tscn")
+	back_confirm_overlay.visible = true
 
 # --- Vẽ hiển thị và Lưới ---
 
