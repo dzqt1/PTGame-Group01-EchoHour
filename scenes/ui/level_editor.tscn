@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://c5pwsd0aps40x" path="res://scripts/ui/level_editor.gd" id="1_1asxj"]
 [ext_resource type="TileSet" uid="uid://on0ii3hy1anb" path="res://assets/tiles/tile_sets/map_tile.tres" id="2_4b1gh"]
-[ext_resource type="Texture2D" uid="uid://cxe6ojqvh16om" path="res://assets/entities/sprites/player/player.png" id="3_iukno"]
+[ext_resource type="Texture2D" path="res://assets/entities/sprites/player/base.png" id="3_iukno"]
 [ext_resource type="Texture2D" uid="uid://cib34e43vw3j2" path="res://assets/ui/sprites/button_hover.png" id="4_pb6j5"]
 [ext_resource type="FontFile" uid="uid://dfqdcpmsjtqu5" path="res://assets/fonts/peaberry - kinda bit-y/PeaberryBase.ttf" id="5_carsc"]
 [ext_resource type="FontFile" uid="uid://cdogyti2m7b2u" path="res://assets/fonts/peaberry - kinda bit-y/PeaberryMono.ttf" id="6_kyxq8"]
