@@ -14,6 +14,9 @@ var echo_enabled: bool = false
 var echo_delay: int = 0
 var echo_turn: int = 0
 
+# Per-level HUD hints: Array of { "key": String, "text": String }
+var hints: Array = []
+
 func set_cell(cell: TileCell) -> void:
 	cells[cell.coords] = cell
 

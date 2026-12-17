@@ -1,11 +1,21 @@
 {
+	"hints": [
+		{
+			"key": "Z",
+			"text": "to rewind"
+		},
+		{
+			"key": "R",
+			"text": "to reset"
+		}
+	],
 	"echo_config": {
 		"echo_delay": 3,
 		"echo_turn": 5,
 		"enabled": true
 	},
 	"height": 8,
-	"level_name": "Level 0-2: Button Test",
+	"level_name": "0-2: Button Tutorial",
 	"player_spawn": {
 		"x": 1,
 		"y": 2
@@ -92,7 +102,7 @@
 		{
 			"properties": {
 				"is_pressed": false,
-				"mode": "toggle",
+				"mode": "hold",
 				"target_id": "red"
 			},
 			"type": "button",

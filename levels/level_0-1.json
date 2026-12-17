@@ -1,5 +1,11 @@
 {
-	"level_name": "Level 0-1: Moving Test",
+	"hints": [
+		{
+			"key": "ARROWS",
+			"text": "to move"
+		}
+	],
+	"level_name": "0-1: Moving Tutorial",
 	"width": 12,
 	"height": 7,
 	"player_spawn": {

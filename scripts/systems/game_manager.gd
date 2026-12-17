@@ -25,6 +25,7 @@ const TILE_SOURCE_MAP = {
 @onready var result_panel: LevelResultPanel = $CanvasLayer/HudRoot/LevelResultPanel
 @onready var pause_menu: PauseMenu = $CanvasLayer/HudRoot/PauseMenu
 @onready var echo_timeline: EchoTimeline = $CanvasLayer/HudRoot/EchoTimeline
+@onready var hint_panel: HintPanel = $CanvasLayer/HudRoot/HintPanel
 
 var current_level: LevelData
 var map_loader: BaseMapLoader
@@ -157,6 +158,7 @@ func start_level(file_path: String) -> void:
 	current_level = map_loader.load_from_file(file_path)
 	if current_level == null:
 		return
+	hint_panel.set_hints(current_level.hints)
 		
 	# Reset dữ liệu Echo và lịch sử mỗi khi bắt đầu/reset màn chơi
 	move_history.clear()

@@ -42,5 +42,17 @@ func load_from_file(file_path: String) -> LevelData:
 		data.echo_enabled = ec.get("enabled", false)
 		data.echo_delay = int(ec.get("echo_delay", 3))
 		data.echo_turn = int(ec.get("echo_turn", 5))
-	
+
+	if parsed.has("hints"):
+		var hints_array = parsed["hints"]
+		if typeof(hints_array) == TYPE_ARRAY:
+			for hint in hints_array:
+				if typeof(hint) == TYPE_DICTIONARY:
+					var key_text := str(hint.get("key", ""))
+					var text := str(hint.get("text", ""))
+					if key_text != "" or text != "":
+						data.hints.append({"key": key_text, "text": text})
+				elif typeof(hint) == TYPE_STRING and hint != "":
+					data.hints.append({"key": "", "text": hint})
+
 	return data

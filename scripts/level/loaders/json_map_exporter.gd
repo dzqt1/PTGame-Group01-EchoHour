@@ -28,7 +28,7 @@ func save_to_file(level_data: LevelData, file_path: String) -> bool:
 			
 		tiles_array.append(tile_dict)
 		
-	var root_dict: Dictionary = {
+	var root_dict := {
 		"level_name": level_data.level_name,
 		"width": level_data.width,
 		"height": level_data.height,
@@ -40,9 +40,11 @@ func save_to_file(level_data: LevelData, file_path: String) -> bool:
 			"enabled": level_data.echo_enabled,
 			"echo_delay": level_data.echo_delay,
 			"echo_turn": level_data.echo_turn
-		},
-		"tiles": tiles_array
+		}
 	}
+	if not level_data.hints.is_empty():
+		root_dict["hints"] = level_data.hints.duplicate(true)
+	root_dict["tiles"] = tiles_array
 	
 	# Chuyển sang chuỗi JSON có thụt lề ("\t") để dễ đọc và chỉnh sửa bằng tay khi cần
 	var json_string = JSON.stringify(root_dict, "\t")

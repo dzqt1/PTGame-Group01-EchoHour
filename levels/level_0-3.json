@@ -1,11 +1,21 @@
 {
+	"hints": [
+		{
+			"key": "Z",
+			"text": "to rewind"
+		},
+		{
+			"key": "R",
+			"text": "to reset"
+		}
+	],
 	"echo_config": {
 		"echo_delay": 5,
 		"echo_turn": 3,
 		"enabled": true
 	},
 	"height": 8,
-	"level_name": "Level 0-3",
+	"level_name": "0-3",
 	"player_spawn": {
 		"x": 4,
 		"y": 1
@@ -72,7 +82,7 @@
 		{
 			"properties": {
 				"is_pressed": false,
-				"mode": "toggle",
+				"mode": "hold",
 				"target_id": "red"
 			},
 			"type": "button",

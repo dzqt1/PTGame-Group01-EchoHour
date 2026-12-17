@@ -11,10 +11,10 @@ var official_levels: Array[String] = [
 	"res://levels/level_0-1.json",
 	"res://levels/level_0-2.json",
 	"res://levels/level_0-3.json",
-	"res://levels/level_1.json",
-	"res://levels/level_2.json",
-	"res://levels/level_3.json",
-	"res://levels/level_4.json"
+	"res://levels/level_1-1.json",
+	"res://levels/level_1-2.json",
+	"res://levels/level_1-3.json",
+	"res://levels/level_1-4.json",
 ]
 
 func _ready() -> void:

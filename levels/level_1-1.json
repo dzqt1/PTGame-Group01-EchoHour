@@ -1,80 +1,80 @@
 {
+	"hints": [
+		{
+			"key": "Z",
+			"text": "to rewind"
+		},
+		{
+			"key": "R",
+			"text": "to reset"
+		}
+	],
 	"echo_config": {
 		"echo_delay": 4,
 		"echo_turn": 4,
 		"enabled": true
 	},
 	"height": 8,
-	"level_name": "Untitled",
+	"level_name": "1-1",
 	"player_spawn": {
 		"x": 3,
-		"y": 2
+		"y": 3
 	},
 	"tiles": [
 		{
 			"type": "normal",
-			"x": 2,
-			"y": 2
+			"x": 6,
+			"y": 1
 		},
 		{
 			"type": "normal",
 			"x": 3,
-			"y": 2
+			"y": 3
 		},
 		{
 			"type": "normal",
 			"x": 4,
-			"y": 2
-		},
-		{
-			"properties": {
-				"id": "blue",
-				"is_open": true,
-				"start_closed": false
-			},
-			"type": "trapdoor",
-			"x": 5,
-			"y": 2
+			"y": 3
 		},
 		{
 			"type": "normal",
-			"x": 7,
-			"y": 2
-		},
-		{
-			"properties": {
-				"id": "blue",
-				"is_open": true,
-				"start_closed": false
-			},
-			"type": "trapdoor",
 			"x": 5,
 			"y": 3
 		},
 		{
+			"type": "normal",
+			"x": 6,
+			"y": 3
+		},
+		{
 			"properties": {
-				"is_pressed": false,
-				"mode": "hold",
-				"target_id": "yellow"
+				"id": "blue",
+				"is_open": true,
+				"start_closed": false
 			},
-			"type": "button",
+			"type": "trapdoor",
+			"x": 7,
+			"y": 3
+		},
+		{
+			"type": "goal",
+			"x": 8,
+			"y": 3
+		},
+		{
+			"type": "ladder",
+			"x": 4,
+			"y": 4
+		},
+		{
+			"type": "normal",
 			"x": 5,
 			"y": 4
 		},
 		{
-			"properties": {
-				"id": "yellow",
-				"is_open": false,
-				"start_closed": true
-			},
-			"type": "trapdoor",
-			"x": 3,
-			"y": 5
-		},
-		{
 			"type": "normal",
-			"x": 4,
-			"y": 5
+			"x": 6,
+			"y": 4
 		},
 		{
 			"properties": {
@@ -83,27 +83,22 @@
 				"target_id": "blue"
 			},
 			"type": "button",
-			"x": 5,
+			"x": 7,
+			"y": 4
+		},
+		{
+			"type": "normal",
+			"x": 11,
 			"y": 5
 		},
 		{
 			"type": "normal",
-			"x": 6,
-			"y": 5
-		},
-		{
-			"type": "normal",
-			"x": 3,
+			"x": 1,
 			"y": 6
 		},
 		{
 			"type": "normal",
-			"x": 4,
-			"y": 6
-		},
-		{
-			"type": "goal",
-			"x": 5,
+			"x": 10,
 			"y": 6
 		}
 	],
