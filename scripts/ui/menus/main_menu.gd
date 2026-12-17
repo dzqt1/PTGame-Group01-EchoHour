@@ -1,10 +1,51 @@
 extends Control
 
+@onready var menu_panel: PanelContainer = $CenterContainer/Layout/MenuPanel
+@onready var setting_panel: PanelContainer = $CenterContainer/Layout/SettingPanel
+
+@onready var master_slider: HSlider = $CenterContainer/Layout/SettingPanel/VBoxContainer/MasterSlider
+@onready var music_slider: HSlider = $CenterContainer/Layout/SettingPanel/VBoxContainer/MusicSlider
+@onready var sfx_slider: HSlider = $CenterContainer/Layout/SettingPanel/VBoxContainer/SFXSlider
+
+@onready var master_bus_idx: int = AudioServer.get_bus_index("Master")
+@onready var music_bus_idx: int = AudioServer.get_bus_index("Music")
+@onready var sfx_bus_idx: int = AudioServer.get_bus_index("SFX")
+
+func _ready() -> void:
+	master_slider.value = db_to_linear(AudioServer.get_bus_volume_db(master_bus_idx))
+	music_slider.value = db_to_linear(AudioServer.get_bus_volume_db(music_bus_idx))
+	sfx_slider.value = db_to_linear(AudioServer.get_bus_volume_db(sfx_bus_idx))
+	
 func _on_play_official_btn_pressed() -> void:
 	GameSession.play_official_level("res://levels/level_0-1.json")
 
 func _on_play_custom_btn_pressed() -> void:
-	pass # Replace with function body.
+	pass #to be implemented
 
 func _on_editor_btn_pressed() -> void:
 	GameSession.open_editor()
+
+
+func _on_setting_btn_pressed() -> void:
+	menu_panel.visible = false
+	setting_panel.visible = true
+
+func _on_back_btn_pressed() -> void:
+	menu_panel.visible = true
+	setting_panel.visible = false
+
+func _on_master_slider_value_changed(value: float) -> void:
+	_set_bus_volume(master_bus_idx, value)
+
+func _on_music_slider_value_changed(value: float) -> void:
+	_set_bus_volume(music_bus_idx, value)
+
+func _on_sfx_slider_value_changed(value: float) -> void:
+	_set_bus_volume(sfx_bus_idx, value)
+
+func _set_bus_volume(bus_index: int, linear_value: float) -> void:
+	AudioServer.set_bus_volume_db(bus_index, linear_to_db(linear_value))
+	AudioServer.set_bus_mute(bus_index, linear_value <= 0.001)
+
+func _on_quit_btn_pressed() -> void:
+	get_tree().quit()
