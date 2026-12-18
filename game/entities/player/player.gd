@@ -13,7 +13,7 @@ var input_allowed_at_msec: int = 0
 const MOVE_DURATION = 0.15
 
 func _ready() -> void:
-	sprite_frames = SpriteAnimationHelper.build_sprite_frames("res://assets/entities/sprites/player")
+	sprite_frames = SpriteAnimationHelper.build_sprite_frames("res://assets/art/entities/player")
 	play("idle")
 
 func init_position(start_coords: Vector2i, manager: Node2D) -> void:

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://btupk66x2hgaa"
-path="res://.godot/imported/doorclose_blue.png-15ac70e60ef30625b3cbbb097360432a.ctex"
+uid="uid://c1t04aasqmrp5"
+path="res://.godot/imported/button_blue.png-00da546a5750d98fa5b5056c31e7b485.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/tiles/sprites/doorclose_blue.png"
-dest_files=["res://.godot/imported/doorclose_blue.png-15ac70e60ef30625b3cbbb097360432a.ctex"]
+source_file="res://assets/art/tiles/button_blue.png"
+dest_files=["res://.godot/imported/button_blue.png-00da546a5750d98fa5b5056c31e7b485.ctex"]
 
 [params]
 

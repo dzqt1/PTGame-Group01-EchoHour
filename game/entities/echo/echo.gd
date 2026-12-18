@@ -11,7 +11,7 @@ var is_moving: bool = false
 var prev_grid_pos: Vector2i
 
 func _ready() -> void:
-	sprite_frames = SpriteAnimationHelper.build_sprite_frames("res://assets/entities/sprites/echo")
+	sprite_frames = SpriteAnimationHelper.build_sprite_frames("res://assets/art/entities/echo")
 	play("idle")
 
 func setup(start_coords: Vector2i, max_turns: int, manager: Node2D) -> void:

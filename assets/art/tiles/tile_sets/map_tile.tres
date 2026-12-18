@@ -1,14 +1,14 @@
 [gd_resource type="TileSet" format=3 uid="uid://on0ii3hy1anb"]
 
-[ext_resource type="Texture2D" uid="uid://d3p586qp8gwx" path="res://assets/tiles/sprites/normal_tile.png" id="1_ctck2"]
-[ext_resource type="Texture2D" uid="uid://bu3j5s6tjqvyy" path="res://assets/tiles/sprites/ladder_tile.png" id="2_pu3b8"]
-[ext_resource type="Texture2D" uid="uid://c1t04aasqmrp5" path="res://assets/tiles/sprites/button_blue.png" id="3_27iob"]
-[ext_resource type="Texture2D" uid="uid://lggjtqmfopt3" path="res://assets/tiles/sprites/buttondown_blue.png" id="4_hqgn2"]
-[ext_resource type="Texture2D" uid="uid://btupk66x2hgaa" path="res://assets/tiles/sprites/doorclose_blue.png" id="5_vudwb"]
-[ext_resource type="Texture2D" uid="uid://diqjbnjvobsnm" path="res://assets/tiles/sprites/dooropen_blue.png" id="6_3wtnf"]
-[ext_resource type="Texture2D" uid="uid://c8idvvdvjkybe" path="res://assets/tiles/sprites/trapdoorclose_blue.png" id="7_w1r8u"]
-[ext_resource type="Texture2D" uid="uid://co1tkcy4l620h" path="res://assets/tiles/sprites/trapdooropen_blue.png" id="8_j51y1"]
-[ext_resource type="Texture2D" uid="uid://dwfs0nyxsfy13" path="res://assets/tiles/sprites/finish_tile.png" id="9_fx1ri"]
+[ext_resource type="Texture2D" uid="uid://d3p586qp8gwx" path="res://assets/art/tiles/normal_tile.png" id="1_ctck2"]
+[ext_resource type="Texture2D" uid="uid://bu3j5s6tjqvyy" path="res://assets/art/tiles/ladder_tile.png" id="2_pu3b8"]
+[ext_resource type="Texture2D" uid="uid://c1t04aasqmrp5" path="res://assets/art/tiles/button_blue.png" id="3_27iob"]
+[ext_resource type="Texture2D" uid="uid://lggjtqmfopt3" path="res://assets/art/tiles/buttondown_blue.png" id="4_hqgn2"]
+[ext_resource type="Texture2D" uid="uid://btupk66x2hgaa" path="res://assets/art/tiles/doorclose_blue.png" id="5_vudwb"]
+[ext_resource type="Texture2D" uid="uid://diqjbnjvobsnm" path="res://assets/art/tiles/dooropen_blue.png" id="6_3wtnf"]
+[ext_resource type="Texture2D" uid="uid://c8idvvdvjkybe" path="res://assets/art/tiles/trapdoorclose_blue.png" id="7_w1r8u"]
+[ext_resource type="Texture2D" uid="uid://co1tkcy4l620h" path="res://assets/art/tiles/trapdooropen_blue.png" id="8_j51y1"]
+[ext_resource type="Texture2D" uid="uid://dwfs0nyxsfy13" path="res://assets/art/tiles/finish_tile.png" id="9_fx1ri"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_iotsf"]
 texture = ExtResource("1_ctck2")

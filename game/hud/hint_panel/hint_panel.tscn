@@ -1,6 +1,6 @@
 [gd_scene format=3]
 
-[ext_resource type="Theme" uid="uid://cjej2ijijij8r" path="res://assets/ui/ui_theme.tres" id="1_theme"]
+[ext_resource type="Theme" uid="uid://cjej2ijijij8r" path="res://assets/art/ui/styles/ui_theme.tres" id="1_theme"]
 [ext_resource type="Script" path="res://game/hud/hint_panel/hint_panel.gd" id="2_script"]
 
 [node name="HintPanel" type="PanelContainer"]

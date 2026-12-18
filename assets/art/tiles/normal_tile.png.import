@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://diqjbnjvobsnm"
-path="res://.godot/imported/dooropen_blue.png-a3a4134972fad63dbc7347557e2ab8d1.ctex"
+uid="uid://d3p586qp8gwx"
+path="res://.godot/imported/normal_tile.png-9900db1f3231782e34c636ce81a61fc8.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/tiles/sprites/dooropen_blue.png"
-dest_files=["res://.godot/imported/dooropen_blue.png-a3a4134972fad63dbc7347557e2ab8d1.ctex"]
+source_file="res://assets/art/tiles/normal_tile.png"
+dest_files=["res://.godot/imported/normal_tile.png-9900db1f3231782e34c636ce81a61fc8.ctex"]
 
 [params]
 

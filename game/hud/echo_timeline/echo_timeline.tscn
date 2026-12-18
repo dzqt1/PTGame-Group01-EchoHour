@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://dj32x4f8uqttd"]
 
-[ext_resource type="Theme" uid="uid://cjej2ijijij8r" path="res://assets/ui/ui_theme.tres" id="1_theme"]
+[ext_resource type="Theme" uid="uid://cjej2ijijij8r" path="res://assets/art/ui/styles/ui_theme.tres" id="1_theme"]
 [ext_resource type="Script" uid="uid://drlk6l70gvdon" path="res://game/hud/echo_timeline/echo_timeline.gd" id="2_script"]
-[ext_resource type="Texture2D" uid="uid://doc8pww52nbya" path="res://assets/entities/sprites/echo/base.png" id="3_epbnt"]
-[ext_resource type="FontFile" uid="uid://dfqdcpmsjtqu5" path="res://assets/fonts/peaberry - kinda bit-y/PeaberryBase.ttf" id="4_font"]
+[ext_resource type="Texture2D" uid="uid://doc8pww52nbya" path="res://assets/art/entities/echo/base.png" id="3_epbnt"]
+[ext_resource type="FontFile" uid="uid://dfqdcpmsjtqu5" path="res://assets/fonts/peaberry/peaberry_base.ttf" id="4_font"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bar"]
 content_margin_left = 8.0

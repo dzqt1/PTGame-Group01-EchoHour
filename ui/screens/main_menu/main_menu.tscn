@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://xfumtj615rrk"]
 
 [ext_resource type="Script" uid="uid://cxxssranb4ojw" path="res://ui/screens/main_menu/main_menu.gd" id="1_flhq8"]
-[ext_resource type="Theme" uid="uid://cjej2ijijij8r" path="res://assets/ui/ui_theme.tres" id="2_ui_theme"]
-[ext_resource type="Texture2D" uid="uid://ctlgpedhtdxvx" path="res://assets/background/Steampunk-gear-horizon.png" id="3_whicr"]
-[ext_resource type="FontFile" uid="uid://cdogyti2m7b2u" path="res://assets/fonts/peaberry - kinda bit-y/PeaberryMono.ttf" id="4_ct055"]
+[ext_resource type="Theme" uid="uid://cjej2ijijij8r" path="res://assets/art/ui/styles/ui_theme.tres" id="2_ui_theme"]
+[ext_resource type="Texture2D" uid="uid://ctlgpedhtdxvx" path="res://assets/art/backgrounds/steampunk_gear_horizon.png" id="3_whicr"]
+[ext_resource type="FontFile" uid="uid://cdogyti2m7b2u" path="res://assets/fonts/peaberry/peaberry_mono.ttf" id="4_ct055"]
 
 [node name="MainMenu" type="Control" unique_id=429520301]
 texture_filter = 1

@@ -1,6 +1,6 @@
 [gd_resource type="StyleBoxTexture" format=3 uid="uid://dgq6iq5n3w8kv"]
 
-[ext_resource type="Texture2D" uid="uid://d3se70jc6evmu" path="res://assets/ui/sprites/button_normal.png" id="1_cm5m3"]
+[ext_resource type="Texture2D" uid="uid://d3se70jc6evmu" path="res://assets/art/ui/button_normal.png" id="1_cm5m3"]
 
 [resource]
 texture = ExtResource("1_cm5m3")

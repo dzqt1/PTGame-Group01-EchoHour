@@ -1,1 +1,0 @@
-Folder dành âm thanh (BGM/SFX)

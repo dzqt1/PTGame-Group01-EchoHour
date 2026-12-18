@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://lggjtqmfopt3"
-path="res://.godot/imported/buttondown_blue.png-c1b59e72abd5199ba7eced9364889734.ctex"
+uid="uid://dwfs0nyxsfy13"
+path="res://.godot/imported/finish_tile.png-3dfd917e83bc9b2536e64ee3e77674c6.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/tiles/sprites/buttondown_blue.png"
-dest_files=["res://.godot/imported/buttondown_blue.png-c1b59e72abd5199ba7eced9364889734.ctex"]
+source_file="res://assets/art/tiles/finish_tile.png"
+dest_files=["res://.godot/imported/finish_tile.png-3dfd917e83bc9b2536e64ee3e77674c6.ctex"]
 
 [params]
 

@@ -22,12 +22,12 @@ const COLOR_MAP = {
 }
 
 const VISUAL_TEXTURES = {
-	"button_released": preload("res://assets/tiles/sprites/button_blue.png"),
-	"button_pressed": preload("res://assets/tiles/sprites/buttondown_blue.png"),
-	"door_closed": preload("res://assets/tiles/sprites/doorclose_blue.png"),
-	"door_open": preload("res://assets/tiles/sprites/dooropen_blue.png"),
-	"trapdoor_closed": preload("res://assets/tiles/sprites/trapdoorclose_blue.png"),
-	"trapdoor_open": preload("res://assets/tiles/sprites/trapdooropen_blue.png")
+	"button_released": preload("res://assets/art/tiles/button_blue.png"),
+	"button_pressed": preload("res://assets/art/tiles/buttondown_blue.png"),
+	"door_closed": preload("res://assets/art/tiles/doorclose_blue.png"),
+	"door_open": preload("res://assets/art/tiles/dooropen_blue.png"),
+	"trapdoor_closed": preload("res://assets/art/tiles/trapdoorclose_blue.png"),
+	"trapdoor_open": preload("res://assets/art/tiles/trapdooropen_blue.png")
 }
 
 static func get_color(color_key: String) -> Color:

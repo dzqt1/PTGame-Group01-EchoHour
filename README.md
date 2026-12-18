@@ -59,8 +59,8 @@ small text pointer files and the game shows blank tiles.
 | `scripts/level/loaders/*` | Reads and save level JSON |
 | `levels/*.json` | Level data. Only `level_1.json` is loaded |
 | `scenes/*` | Contains scenes, duh |
-| `assets/tiles/sprites/` | 32x32 tile images, drawn at 64x64 |
-| `assets/entities/sprites/` | Player and Echo images |
+| `assets/art/tiles/` | 32x32 tile images, drawn at 64x64 |
+| `assets/art/entities/` | Player and Echo images |
 
 ## Levels
 

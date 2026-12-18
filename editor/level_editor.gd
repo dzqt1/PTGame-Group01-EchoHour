@@ -243,7 +243,7 @@ func _build_back_confirm_dialog() -> void:
 	back_confirm_overlay = Control.new()
 	back_confirm_overlay.visible = false
 	back_confirm_overlay.set_anchors_preset(Control.PRESET_FULL_RECT)
-	back_confirm_overlay.theme = preload("res://assets/ui/ui_theme.tres")
+	back_confirm_overlay.theme = preload("res://assets/art/ui/styles/ui_theme.tres")
 	$CanvasLayer.add_child(back_confirm_overlay)
 
 	var backdrop := ColorRect.new()

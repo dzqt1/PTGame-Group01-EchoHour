@@ -1,7 +1,7 @@
 class_name EchoTimeline
 extends Control
 
-const ARROW_FONT = preload("res://assets/fonts/peaberry - kinda bit-y/PeaberryBase.ttf")
+const ARROW_FONT = preload("res://assets/fonts/peaberry/peaberry_base.ttf")
 const SLOT_SEPARATION := 8.0
 const SLOT_MAX_DIAMETER := 52.0
 const SLOT_MIN_DIAMETER := 22.0
