@@ -1,12 +1,12 @@
 extends Control
 
-@onready var menu_panel: PanelContainer = $CenterContainer/Layout/MenuPanel
-@onready var setting_panel: PanelContainer = $CenterContainer/Layout/SettingPanel
+@onready var menu_panel: PanelContainer = $MenuArea/Layout/MenuPanel
+@onready var setting_panel: PanelContainer = $MenuArea/Layout/SettingPanel
 @onready var level_select_panel: LevelSelectPanel = $LevelSelectPanel
 
-@onready var master_slider: HSlider = $CenterContainer/Layout/SettingPanel/VBoxContainer/MasterSlider
-@onready var music_slider: HSlider = $CenterContainer/Layout/SettingPanel/VBoxContainer/MusicSlider
-@onready var sfx_slider: HSlider = $CenterContainer/Layout/SettingPanel/VBoxContainer/SFXSlider
+@onready var master_slider: HSlider = $MenuArea/Layout/SettingPanel/VBoxContainer/MasterSlider
+@onready var music_slider: HSlider = $MenuArea/Layout/SettingPanel/VBoxContainer/MusicSlider
+@onready var sfx_slider: HSlider = $MenuArea/Layout/SettingPanel/VBoxContainer/SFXSlider
 
 @onready var master_bus_idx: int = AudioServer.get_bus_index("Master")
 @onready var music_bus_idx: int = AudioServer.get_bus_index("Music")
