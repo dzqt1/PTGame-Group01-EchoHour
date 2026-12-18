@@ -85,12 +85,15 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = -28.0
+offset_top = -30.0
+offset_right = 28.0
+offset_bottom = 26.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
 [node name="Emblem" type="TextureRect" parent="TopCenter/BarPanel/HBox/CountdownCircle/Overlay/EmblemCenter" unique_id=1166025578]
-modulate = Color(1, 1, 1, 1)
 texture_filter = 1
 custom_minimum_size = Vector2(56, 56)
 layout_mode = 2

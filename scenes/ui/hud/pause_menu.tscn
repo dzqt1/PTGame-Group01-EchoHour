@@ -63,6 +63,11 @@ custom_minimum_size = Vector2(280, 58)
 layout_mode = 2
 text = "Resume"
 
+[node name="LevelSelectButton" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/ButtonBox"]
+custom_minimum_size = Vector2(280, 58)
+layout_mode = 2
+text = "Level Select"
+
 [node name="MainMenuButton" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/ButtonBox"]
 custom_minimum_size = Vector2(280, 58)
 layout_mode = 2

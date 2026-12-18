@@ -1,5 +1,7 @@
 extends Control
 
+const LEVEL_SELECT_SCENE = preload("res://scenes/ui/menus/level_select_panel.tscn")
+
 @onready var menu_panel: PanelContainer = $CenterContainer/Layout/MenuPanel
 @onready var setting_panel: PanelContainer = $CenterContainer/Layout/SettingPanel
 
@@ -11,13 +13,32 @@ extends Control
 @onready var music_bus_idx: int = AudioServer.get_bus_index("Music")
 @onready var sfx_bus_idx: int = AudioServer.get_bus_index("SFX")
 
+var _level_select_panel: Control
+
 func _ready() -> void:
 	master_slider.value = db_to_linear(AudioServer.get_bus_volume_db(master_bus_idx))
 	music_slider.value = db_to_linear(AudioServer.get_bus_volume_db(music_bus_idx))
 	sfx_slider.value = db_to_linear(AudioServer.get_bus_volume_db(sfx_bus_idx))
 	
 func _on_play_official_btn_pressed() -> void:
-	GameSession.play_official_level(GameSession.get_resume_level_path())
+	_show_level_select()
+
+func _show_level_select() -> void:
+	if _level_select_panel == null:
+		_level_select_panel = LEVEL_SELECT_SCENE.instantiate()
+		add_child(_level_select_panel)
+		_level_select_panel.connect("level_selected", _on_level_selected)
+		_level_select_panel.connect("closed", _on_level_select_closed)
+	menu_panel.visible = false
+	setting_panel.visible = false
+	_level_select_panel.open()
+
+func _on_level_selected(level_path: String) -> void:
+	GameSession.play_official_level(level_path)
+
+func _on_level_select_closed() -> void:
+	menu_panel.visible = true
+	setting_panel.visible = false
 
 func _on_play_custom_btn_pressed() -> void:
 	pass #to be implemented

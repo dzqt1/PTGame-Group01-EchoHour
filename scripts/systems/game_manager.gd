@@ -431,6 +431,7 @@ func trigger_victory() -> void:
 		return
 	is_game_over = true
 	print("Hoàn thành màn chơi: ", current_level.level_name)
+	GameSession.mark_level_cleared(GameSession.current_level_path)
 	AudioManager.play_win()
 	result_panel.show_victory(current_level.level_name, GameSession.has_next_level())
 
