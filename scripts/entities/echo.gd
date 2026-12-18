@@ -20,8 +20,8 @@ func setup(start_coords: Vector2i, max_turns: int, manager: Node2D) -> void:
 	game_manager = manager
 	position = game_manager.grid_to_world(grid_pos)
 	
-	# Tạo hiệu ứng bóng ma (màu xanh ngọc bán trong suốt) để phân biệt với Player
-	modulate = Color(0.3, 0.85, 1.0, 0.65)
+	# Giữ màu sprite gốc (đã overlay xanh), chỉ hạ opacity để phân biệt với Player
+	modulate = Color(1, 1, 1, 0.7)
 	
 	# Kích hoạt ô ngay tại vị trí xuất hiện (nếu spawn đè lên nút bấm)
 	game_manager.on_entity_entered_cell(grid_pos, self)

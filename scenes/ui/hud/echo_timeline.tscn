@@ -90,7 +90,7 @@ grow_vertical = 2
 mouse_filter = 2
 
 [node name="Emblem" type="TextureRect" parent="TopCenter/BarPanel/HBox/CountdownCircle/Overlay/EmblemCenter" unique_id=1166025578]
-modulate = Color(1, 0.86, 0.56, 1)
+modulate = Color(1, 1, 1, 1)
 texture_filter = 1
 custom_minimum_size = Vector2(56, 56)
 layout_mode = 2

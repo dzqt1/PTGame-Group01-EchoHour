@@ -86,7 +86,7 @@ func undo_last_turn() -> void:
 		active_echo.position = grid_to_world(active_echo.grid_pos)
 		active_echo.flip_h = snapshot["echo_flip_h"]
 		active_echo.is_moving = false
-		active_echo.modulate = Color(0.3, 0.85, 1.0, 0.65)
+		active_echo.modulate = Color(1, 1, 1, 0.7)
 	else:
 		if active_echo != null and is_instance_valid(active_echo):
 			active_echo.queue_free()
