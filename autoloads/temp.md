@@ -1,1 +1,0 @@
-Folder dành các Singleton quản lý chung

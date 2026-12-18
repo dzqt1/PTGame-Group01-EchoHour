@@ -1,0 +1,72 @@
+{
+	"level_name": "0-1: Moving Tutorial",
+	"echo_config": {
+		"enabled": true,
+		"echo_delay": 3,
+		"echo_turn": 3
+	},
+	"hints": [
+		{
+			"key": "ARROWS",
+			"text": "to move"
+		}
+	],
+	"width": 12,
+	"height": 7,
+	"player_spawn": {
+		"x": 1,
+		"y": 5
+	},
+	"tiles": [
+		{
+			"x": 4,
+			"y": 2,
+			"type": "normal"
+		},
+		{
+			"x": 5,
+			"y": 2,
+			"type": "normal"
+		},
+		{
+			"x": 6,
+			"y": 2,
+			"type": "normal"
+		},
+		{
+			"x": 6,
+			"y": 2,
+			"type": "goal"
+		},
+		{
+			"x": 4,
+			"y": 3,
+			"type": "ladder"
+		},
+		{
+			"x": 4,
+			"y": 4,
+			"type": "ladder"
+		},
+		{
+			"x": 1,
+			"y": 5,
+			"type": "normal"
+		},
+		{
+			"x": 2,
+			"y": 5,
+			"type": "normal"
+		},
+		{
+			"x": 3,
+			"y": 5,
+			"type": "normal"
+		},
+		{
+			"x": 4,
+			"y": 5,
+			"type": "ladder"
+		}
+	]
+}

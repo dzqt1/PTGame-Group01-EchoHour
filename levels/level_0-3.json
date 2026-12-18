@@ -1,0 +1,114 @@
+{
+	"level_name": "0-3: Multiple Buttons",
+	"echo_config": {
+		"enabled": true,
+		"echo_delay": 3,
+		"echo_turn": 5
+	},
+	"hints": [
+		{
+			"key": "Z",
+			"text": "to rewind"
+		},
+		{
+			"key": "R",
+			"text": "to reset"
+		}
+	],
+	"width": 12,
+	"height": 8,
+	"player_spawn": {
+		"x": 1,
+		"y": 2
+	},
+	"tiles": [
+		{
+			"x": 1,
+			"y": 2,
+			"type": "normal"
+		},
+		{
+			"x": 2,
+			"y": 2,
+			"type": "normal"
+		},
+		{
+			"x": 3,
+			"y": 2,
+			"type": "trapdoor",
+			"properties": {
+				"id": "1",
+				"is_open": false
+			}
+		},
+		{
+			"x": 4,
+			"y": 2,
+			"type": "normal"
+		},
+		{
+			"x": 5,
+			"y": 2,
+			"type": "normal"
+		},
+		{
+			"x": 6,
+			"y": 2,
+			"type": "button",
+			"properties": {
+				"is_pressed": false,
+				"mode": "hold",
+				"target_id": "1"
+			}
+		},
+		{
+			"x": 7,
+			"y": 2,
+			"type": "normal"
+		},
+		{
+			"x": 8,
+			"y": 2,
+			"type": "normal"
+		},
+		{
+			"x": 9,
+			"y": 2,
+			"type": "door",
+			"properties": {
+				"id": "red",
+				"is_open": false
+			}
+		},
+		{
+			"x": 10,
+			"y": 2,
+			"type": "goal"
+		},
+		{
+			"x": 3,
+			"y": 5,
+			"type": "normal"
+		},
+		{
+			"x": 4,
+			"y": 5,
+			"type": "normal"
+		},
+		{
+			"x": 5,
+			"y": 5,
+			"type": "normal"
+		},
+		{
+			"x": 6,
+			"y": 5,
+			"type": "button",
+			"properties": {
+				"is_pressed": false,
+				"mode": "hold",
+				"target_id": "red"
+			}
+		}
+	]
+}

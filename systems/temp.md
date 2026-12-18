@@ -1,1 +1,0 @@
-Folder dành cho các component hệ thống
