@@ -1,7 +1,0 @@
-[gd_scene format=3 uid="uid://dpksvy0lwglo2"]
-
-[ext_resource type="Script" uid="uid://bctxu56jv4ble" path="res://scripts/entities/player.gd" id="2_qhqgy"]
-
-[node name="Player" type="AnimatedSprite2D" unique_id=1241688056]
-offset = Vector2(0, -5)
-script = ExtResource("2_qhqgy")

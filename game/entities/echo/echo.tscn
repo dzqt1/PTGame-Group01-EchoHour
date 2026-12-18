@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://d1wojcv80o166"]
+
+[ext_resource type="Script" uid="uid://cp2qye1up0i5x" path="res://game/entities/echo/echo.gd" id="2_11v73"]
+
+[node name="Echo" type="AnimatedSprite2D" unique_id=2104758832]
+modulate = Color(1, 1, 1, 1)
+offset = Vector2(0, -5)
+script = ExtResource("2_11v73")
