@@ -17,8 +17,6 @@ compatibility/default_parent_skeleton_in_mesh_instance_3d=true
 config/name="Echo Hour"
 run/main_scene="uid://xfumtj615rrk"
 config/features=PackedStringArray("4.8", "Forward Plus")
-<<<<<<<Updatedupstreamrun/main_scene="uid://cgdbyd1touiiv"
-Updatedupstreamrun/main_scene="uid://cgdbyd1touiiv"
 
 [autoload]
 

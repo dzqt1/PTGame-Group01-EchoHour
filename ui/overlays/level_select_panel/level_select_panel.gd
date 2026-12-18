@@ -1,3 +1,4 @@
+class_name LevelSelectPanel
 extends Control
 
 signal level_selected(level_path: String)
@@ -6,68 +7,6 @@ signal closed
 const LEVEL_BUTTON_SIZE := Vector2(68, 42)
 const LEVEL_BUTTON_FONT_SIZE := 20
 const LOCK_ICON_SIZE := 22.0
-
-class LockIcon:
-	extends Control
-
-	var color: Color = Color(0.55, 0.55, 0.6, 1.0)
-
-	func _ready() -> void:
-		mouse_filter = Control.MOUSE_FILTER_IGNORE
-
-	func _draw() -> void:
-		var icon_scale := minf(size.x, size.y) / 22.0
-		var center_x := size.x * 0.5
-		var top_y := (size.y - 22.0 * icon_scale) * 0.5
-		var stroke := 2.2 * icon_scale
-		var shackle_radius := 4.5 * icon_scale
-		var shackle_center_y := top_y + 9.5 * icon_scale
-
-		draw_arc(
-			Vector2(center_x, shackle_center_y),
-			shackle_radius,
-			PI,
-			TAU,
-			16,
-			color,
-			stroke,
-			true
-		)
-		draw_line(
-			Vector2(center_x - shackle_radius, shackle_center_y),
-			Vector2(center_x - shackle_radius, top_y + 11.5 * icon_scale),
-			color,
-			stroke,
-			true
-		)
-		draw_line(
-			Vector2(center_x + shackle_radius, shackle_center_y),
-			Vector2(center_x + shackle_radius, top_y + 11.5 * icon_scale),
-			color,
-			stroke,
-			true
-		)
-
-		var body_style := StyleBoxFlat.new()
-		body_style.bg_color = color
-		body_style.anti_aliasing = true
-		var corner_radius := int(round(2.0 * icon_scale))
-		body_style.corner_radius_top_left = corner_radius
-		body_style.corner_radius_top_right = corner_radius
-		body_style.corner_radius_bottom_right = corner_radius
-		body_style.corner_radius_bottom_left = corner_radius
-		draw_style_box(
-			body_style,
-			Rect2(center_x - 7.0 * icon_scale, top_y + 10.5 * icon_scale, 14.0 * icon_scale, 9.5 * icon_scale)
-		)
-
-		var keyhole_color := Color(0.063, 0.063, 0.157, 1.0)
-		draw_circle(Vector2(center_x, top_y + 14.4 * icon_scale), 1.5 * icon_scale, keyhole_color, true, -1.0, true)
-		draw_rect(
-			Rect2(center_x - 0.8 * icon_scale, top_y + 14.4 * icon_scale, 1.6 * icon_scale, 3.0 * icon_scale),
-			keyhole_color,
-			true
-		)
 
 @onready var chapters_container: VBoxContainer = $CenterContainer/Panel/VBox/Chapters
 @onready var back_button: Button = $CenterContainer/Panel/VBox/BackButton
@@ -108,6 +47,7 @@ func _build_chapters() -> void:
 			chapter_levels[chapter] = []
 			chapter_order.append(chapter)
 		chapter_levels[chapter].append({"level_id": level_id, "path": path})
+
 	for chapter in chapter_order:
 		chapters_container.add_child(_create_chapter_section(chapter, chapter_levels[chapter]))
 
@@ -118,7 +58,7 @@ func _create_chapter_section(chapter: String, levels: Array) -> VBoxContainer:
 
 	var title := Label.new()
 	title.name = "Title"
-	title.text = "Chapter %s" % chapter
+	title.text = tr("Chapter %s") % chapter
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	title.add_theme_font_override("font", get_theme_font("font", "Button"))
 	title.add_theme_font_size_override("font_size", 22)
@@ -137,19 +77,17 @@ func _create_chapter_section(chapter: String, levels: Array) -> VBoxContainer:
 		button.theme_type_variation = &"MainMenuButton"
 		button.add_theme_font_size_override("font_size", LEVEL_BUTTON_FONT_SIZE)
 		button.pressed.connect(_on_level_button_pressed.bind(entry["path"]))
-		_apply_level_state(button, entry["path"], entry["level_id"])
+		if not GameSession.is_level_unlocked(entry["path"]):
+			_lock_level_button(button)
 		row.add_child(button)
 		_level_buttons[entry["path"]] = button
 	section.add_child(row)
 	return section
 
-func _apply_level_state(button: Button, level_path: String, level_id: String) -> void:
-	if GameSession.is_level_unlocked(level_path):
-		button.text = level_id
-		return
+func _lock_level_button(button: Button) -> void:
 	button.text = ""
 	button.disabled = true
-	button.tooltip_text = "Clear the previous level to unlock"
+	button.tooltip_text = tr("Clear the previous level to unlock")
 
 	var lock_icon := LockIcon.new()
 	lock_icon.color = get_theme_color("font_disabled_color", "Button")
@@ -165,7 +103,7 @@ func _apply_level_state(button: Button, level_path: String, level_id: String) ->
 	button.add_child(lock_icon)
 
 func _focus_resume_level() -> void:
-	var resume_path := GameSession.get_resume_level_path()
+	var resume_path: String = GameSession.get_resume_level_path()
 	if _level_buttons.has(resume_path) and not _level_buttons[resume_path].disabled:
 		_level_buttons[resume_path].call_deferred("grab_focus")
 		return

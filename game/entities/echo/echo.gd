@@ -2,6 +2,7 @@ class_name EchoEntity
 extends AnimatedSprite2D
 
 const MOVE_DURATION = 0.15
+const TINT := Color(1, 1, 1, 0.7)
 
 var grid_pos: Vector2i
 var game_manager: Node2D
@@ -19,9 +20,7 @@ func setup(start_coords: Vector2i, max_turns: int, manager: Node2D) -> void:
 	remaining_turns = max_turns
 	game_manager = manager
 	position = game_manager.grid_to_world(grid_pos)
-	
-	# Giữ màu sprite gốc (đã overlay xanh), chỉ hạ opacity để phân biệt với Player
-	modulate = Color(1, 1, 1, 0.7)
+	modulate = TINT
 	
 	# Kích hoạt ô ngay tại vị trí xuất hiện (nếu spawn đè lên nút bấm)
 	game_manager.on_entity_entered_cell(grid_pos, self)

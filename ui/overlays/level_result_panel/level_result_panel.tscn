@@ -60,8 +60,7 @@ horizontal_alignment = 1
 [node name="MessageLabel" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/HeaderBox" unique_id=1085944965]
 layout_mode = 2
 theme_override_font_sizes/font_size = 32
-text = "Level Completed!\\n
-"
+text = "Level Completed!"
 horizontal_alignment = 1
 autowrap_mode = 2
 

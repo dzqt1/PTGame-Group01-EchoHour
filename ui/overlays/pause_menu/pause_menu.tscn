@@ -2,6 +2,7 @@
 
 [ext_resource type="Theme" uid="uid://cjej2ijijij8r" path="res://assets/art/ui/styles/ui_theme.tres" id="1_theme"]
 [ext_resource type="Script" path="res://ui/overlays/pause_menu/pause_menu.gd" id="2_script"]
+[ext_resource type="PackedScene" path="res://ui/overlays/level_select_panel/level_select_panel.tscn" id="3_level_select"]
 
 [node name="PauseMenu" type="Control"]
 visible = false
@@ -72,3 +73,6 @@ text = "Level Select"
 custom_minimum_size = Vector2(280, 58)
 layout_mode = 2
 text = "Main Menu"
+
+[node name="LevelSelectPanel" parent="." instance=ExtResource("3_level_select")]
+layout_mode = 1

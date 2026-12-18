@@ -8,6 +8,9 @@ const SLOT_MIN_DIAMETER := 22.0
 const MAX_BAR_WIDTH := 840.0
 const BAR_HORIZONTAL_SPACE := 110.0
 
+const FILLED_FONT_COLOR := Color(0.95, 0.84, 0.52, 1.0)
+const HIGHLIGHTED_FONT_COLOR := Color(1.0, 0.96, 0.78, 1.0)
+
 @onready var countdown_label: Label = $TopCenter/BarPanel/HBox/CountdownCircle/Overlay/CountdownBadge
 @onready var countdown_circle: PanelContainer = $TopCenter/BarPanel/HBox/CountdownCircle
 @onready var slots_container: HBoxContainer = $TopCenter/BarPanel/HBox/SlotsContainer
@@ -21,27 +24,14 @@ var _countdown_normal_style: StyleBox
 var _countdown_glow_style: StyleBoxFlat
 var _slot_diameter: float = 0.0
 
-
 func _ready() -> void:
 	slots_container.add_theme_constant_override("separation", int(SLOT_SEPARATION))
 	_countdown_normal_style = countdown_circle.get_theme_stylebox("panel")
 	if _countdown_normal_style is StyleBoxFlat:
 		var glow := _countdown_normal_style.duplicate() as StyleBoxFlat
-		glow.bg_color = Color(0.14, 0.22, 0.38, 0.98)
-		glow.border_color = Color(1.0, 0.92, 0.62, 1.0)
-		glow.border_width_left = 2
-		glow.border_width_top = 2
-		glow.border_width_right = 2
-		glow.border_width_bottom = 2
-		glow.shadow_color = Color(1.0, 0.84, 0.38, 0.9)
-		glow.shadow_size = 3
-		glow.expand_margin_left = 1.5
-		glow.expand_margin_top = 1.5
-		glow.expand_margin_right = 1.5
-		glow.expand_margin_bottom = 1.5
+		_apply_glow(glow, 2)
 		_countdown_glow_style = glow
 	visible = false
-
 
 func update_state(echo_enabled: bool, echo_delay: int, echo_turn: int, move_history: Array[Vector2i], highlighted_slot: int = -1) -> void:
 	var delay := maxi(echo_delay, 0)
@@ -70,22 +60,20 @@ func update_state(echo_enabled: bool, echo_delay: int, echo_turn: int, move_hist
 			var direction: Vector2i = move_history[i]
 			label.text = _direction_arrow(direction)
 			if i == highlighted_slot:
-				label.add_theme_color_override("font_color", Color(1.0, 0.96, 0.78, 1.0))
+				label.add_theme_color_override("font_color", HIGHLIGHTED_FONT_COLOR)
 				panel.add_theme_stylebox_override("panel", _highlighted_style)
 			else:
-				label.add_theme_color_override("font_color", Color(0.95, 0.84, 0.52, 1.0))
+				label.add_theme_color_override("font_color", FILLED_FONT_COLOR)
 				panel.add_theme_stylebox_override("panel", _filled_style)
 		else:
 			label.text = ""
 			panel.add_theme_stylebox_override("panel", _empty_style)
-
 
 func _compute_slot_diameter(slot_count: int) -> float:
 	var viewport_width := get_viewport_rect().size.x
 	var bar_max_width := minf(viewport_width - 80.0, MAX_BAR_WIDTH)
 	var available := bar_max_width - BAR_HORIZONTAL_SPACE - maxi(slot_count - 1, 0) * SLOT_SEPARATION
 	return clampf(available / maxf(slot_count, 1.0), SLOT_MIN_DIAMETER, SLOT_MAX_DIAMETER)
-
 
 func _rebuild_slots(slot_count: int, diameter: float) -> void:
 	for child in slots_container.get_children():
@@ -94,7 +82,7 @@ func _rebuild_slots(slot_count: int, diameter: float) -> void:
 	_slot_panels.clear()
 	_slot_labels.clear()
 	_slot_diameter = diameter
-	_empty_style = _make_slot_style(diameter, false)
+	_empty_style = _make_slot_style(diameter)
 	_filled_style = _make_slot_style(diameter, true)
 	_highlighted_style = _make_slot_style(diameter, true, true)
 
@@ -114,7 +102,7 @@ func _rebuild_slots(slot_count: int, diameter: float) -> void:
 		label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 		label.add_theme_font_override("font", ARROW_FONT)
 		label.add_theme_font_size_override("font_size", font_size)
-		label.add_theme_color_override("font_color", Color(0.95, 0.84, 0.52, 1.0))
+		label.add_theme_color_override("font_color", FILLED_FONT_COLOR)
 		label.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.55))
 		label.add_theme_constant_override("shadow_offset_x", 1)
 		label.add_theme_constant_override("shadow_offset_y", 2)
@@ -125,8 +113,7 @@ func _rebuild_slots(slot_count: int, diameter: float) -> void:
 		_slot_panels.append(panel)
 		_slot_labels.append(label)
 
-
-func _make_slot_style(diameter: float, filled: bool, highlighted: bool = false) -> StyleBoxFlat:
+func _make_slot_style(diameter: float, filled: bool = false, highlighted: bool = false) -> StyleBoxFlat:
 	var style := StyleBoxFlat.new()
 	var radius := int(ceilf(diameter * 0.5))
 	style.corner_radius_top_left = radius
@@ -144,18 +131,7 @@ func _make_slot_style(diameter: float, filled: bool, highlighted: bool = false) 
 	style.content_margin_top = 6.0
 	style.content_margin_bottom = 0.0
 	if highlighted:
-		style.bg_color = Color(0.14, 0.22, 0.38, 0.98)
-		style.border_color = Color(1.0, 0.92, 0.62, 1.0)
-		style.border_width_left = 3
-		style.border_width_top = 3
-		style.border_width_right = 3
-		style.border_width_bottom = 3
-		style.shadow_color = Color(1.0, 0.84, 0.38, 0.9)
-		style.shadow_size = 3
-		style.expand_margin_left = 1.5
-		style.expand_margin_top = 1.5
-		style.expand_margin_right = 1.5
-		style.expand_margin_bottom = 1.5
+		_apply_glow(style, 3)
 	elif filled:
 		style.bg_color = Color(0.10, 0.17, 0.30, 0.95)
 		style.border_color = Color(0.85, 0.67, 0.34, 1.0)
@@ -164,6 +140,19 @@ func _make_slot_style(diameter: float, filled: bool, highlighted: bool = false) 
 		style.border_color = Color(0.38, 0.41, 0.50, 0.75)
 	return style
 
+func _apply_glow(style: StyleBoxFlat, border_width: int) -> void:
+	style.bg_color = Color(0.14, 0.22, 0.38, 0.98)
+	style.border_color = Color(1.0, 0.92, 0.62, 1.0)
+	style.border_width_left = border_width
+	style.border_width_top = border_width
+	style.border_width_right = border_width
+	style.border_width_bottom = border_width
+	style.shadow_color = Color(1.0, 0.84, 0.38, 0.9)
+	style.shadow_size = 3
+	style.expand_margin_left = 1.5
+	style.expand_margin_top = 1.5
+	style.expand_margin_right = 1.5
+	style.expand_margin_bottom = 1.5
 
 func _direction_arrow(direction: Vector2i) -> String:
 	match direction:

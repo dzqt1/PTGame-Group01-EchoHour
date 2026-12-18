@@ -1,42 +1,38 @@
 class_name JsonMapLoader
-extends BaseMapLoader
+extends RefCounted
 
-func load_from_file(file_path: String) -> LevelData:
+static func load_from_file(file_path: String) -> LevelData:
 	if not FileAccess.file_exists(file_path):
-		push_error("JSON Loader: Không tìm thấy file " + file_path)
+		push_error("JSON loader: file not found: %s" % file_path)
 		return null
-		
-	var file = FileAccess.open(file_path, FileAccess.READ)
+
+	var file := FileAccess.open(file_path, FileAccess.READ)
+	if file == null:
+		push_error("JSON loader: cannot open: %s" % file_path)
+		return null
 	var parsed = JSON.parse_string(file.get_as_text())
-	
 	if typeof(parsed) != TYPE_DICTIONARY or not parsed.has("tiles"):
-		push_error("JSON Loader: Sai cấu trúc dữ liệu trong " + file_path)
+		push_error("JSON loader: invalid level data in %s" % file_path)
 		return null
-		
-	var data = LevelData.new()
-	data.level_name = parsed.get("level_name", "Unknown")
+
+	var data := LevelData.new()
+	data.level_name = str(parsed.get("level_name", "Unknown"))
 	data.width = int(parsed.get("width", 10))
 	data.height = int(parsed.get("height", 10))
-	
-	var spawn = parsed.get("player_spawn", {"x": 0, "y": 0})
-	data.player_start_pos = Vector2i(int(spawn["x"]), int(spawn["y"]))
-	
-	# Khởi tạo toàn bộ lưới là các ô "empty" mặc định
+
+	var spawn: Dictionary = parsed.get("player_spawn", {"x": 0, "y": 0})
+	data.player_start_pos = Vector2i(int(spawn.get("x", 0)), int(spawn.get("y", 0)))
+
 	for y in range(data.height):
 		for x in range(data.width):
-			var pos = Vector2i(x, y)
-			data.set_cell(TileCell.new(pos, "empty"))
-			
-	# Ghi đè các ô có dữ liệu từ mảng tiles
-	var tiles_array: Array = parsed["tiles"]
-	for item in tiles_array:
-		var pos = Vector2i(int(item["x"]), int(item["y"]))
-		var tile_type: String = item.get("type", "empty")
+			data.set_cell(TileCell.new(Vector2i(x, y), TileCell.TYPE_EMPTY))
+
+	for item in parsed["tiles"]:
+		var pos := Vector2i(int(item["x"]), int(item["y"]))
+		var tile_type := str(item.get("type", TileCell.TYPE_EMPTY))
 		var props: Dictionary = item.get("properties", {})
-		
-		var cell = TileCell.new(pos, tile_type, props)
-		data.set_cell(cell)
-	
+		data.set_cell(TileCell.new(pos, tile_type, props))
+
 	if parsed.has("echo_config"):
 		var ec: Dictionary = parsed["echo_config"]
 		data.echo_enabled = ec.get("enabled", false)
