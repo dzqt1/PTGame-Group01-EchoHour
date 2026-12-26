@@ -8,11 +8,11 @@
 	"hints": [
 		{
 			"key": "Z",
-			"text": "to rewind"
+			"text": "HINT_TO_REWIND"
 		},
 		{
 			"key": "R",
-			"text": "to reset"
+			"text": "HINT_TO_RESET"
 		}
 	],
 	"width": 12,

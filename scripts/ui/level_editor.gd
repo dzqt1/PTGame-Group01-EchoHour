@@ -272,13 +272,13 @@ func _build_back_confirm_dialog() -> void:
 	margin.add_child(vbox)
 
 	var title := Label.new()
-	title.text = "LEAVE EDITOR?"
+	title.text = "EDITOR_LEAVE_TITLE"
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	title.add_theme_font_size_override("font_size", 32)
 	vbox.add_child(title)
 
 	var msg := Label.new()
-	msg.text = "Your current level data will be lost.\nAre you sure you want to go back?"
+	msg.text = "EDITOR_LEAVE_MSG"
 	msg.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	msg.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	msg.add_theme_font_size_override("font_size", 20)
@@ -290,13 +290,13 @@ func _build_back_confirm_dialog() -> void:
 	vbox.add_child(hbox)
 
 	var cancel_btn := Button.new()
-	cancel_btn.text = "Cancel"
+	cancel_btn.text = "EDITOR_CANCEL"
 	cancel_btn.add_theme_font_size_override("font_size", 20)
 	cancel_btn.pressed.connect(func(): back_confirm_overlay.visible = false)
 	hbox.add_child(cancel_btn)
 
 	var leave_btn := Button.new()
-	leave_btn.text = "Leave"
+	leave_btn.text = "EDITOR_LEAVE"
 	leave_btn.add_theme_font_size_override("font_size", 20)
 	leave_btn.pressed.connect(func(): get_tree().change_scene_to_file("res://scenes/ui/menus/main_menu.tscn"))
 	hbox.add_child(leave_btn)

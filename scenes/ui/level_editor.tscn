@@ -841,7 +841,7 @@ layout_mode = 2
 layout_mode = 2
 theme_override_fonts/font = ExtResource("5_carsc")
 theme_override_font_sizes/font_size = 30
-text = "LEVEL EDITOR"
+text = "EDITOR_TITLE"
 horizontal_alignment = 1
 
 [node name="HSeparator3" type="HSeparator" parent="CanvasLayer/SidePanel/VBox" unique_id=1265037056]
@@ -851,20 +851,20 @@ layout_mode = 2
 layout_mode = 2
 theme_override_fonts/font = ExtResource("6_kyxq8")
 theme_override_font_sizes/font_size = 20
-text = "Level name:"
+text = "EDITOR_LEVEL_NAME"
 horizontal_alignment = 1
 
 [node name="LevelNameInput" type="LineEdit" parent="CanvasLayer/SidePanel/VBox" unique_id=1804180141]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("6_kyxq8")
 theme_override_font_sizes/font_size = 20
-placeholder_text = "Level name"
+placeholder_text = "EDITOR_LEVEL_NAME_PLACEHOLDER"
 
 [node name="Label4" type="Label" parent="CanvasLayer/SidePanel/VBox" unique_id=778427454]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("6_kyxq8")
 theme_override_font_sizes/font_size = 20
-text = "Level size:"
+text = "EDITOR_LEVEL_SIZE"
 horizontal_alignment = 1
 
 [node name="SizeBox" type="HBoxContainer" parent="CanvasLayer/SidePanel/VBox" unique_id=887111230]
@@ -893,7 +893,7 @@ theme_override_styles/normal = ExtResource("7_jdh12")
 theme_override_styles/pressed = ExtResource("8_fio7n")
 theme_override_styles/hover = ExtResource("9_xdf1u")
 theme_override_styles/disabled = ExtResource("10_jha66")
-text = "Resize"
+text = "EDITOR_RESIZE"
 
 [node name="HSeparator4" type="HSeparator" parent="CanvasLayer/SidePanel/VBox" unique_id=818581895]
 layout_mode = 2
@@ -902,7 +902,7 @@ layout_mode = 2
 layout_mode = 2
 theme_override_fonts/font = ExtResource("6_kyxq8")
 theme_override_font_sizes/font_size = 20
-text = "Select tile:"
+text = "EDITOR_SELECT_TILE"
 horizontal_alignment = 1
 
 [node name="BrushSelector" type="OptionButton" parent="CanvasLayer/SidePanel/VBox" unique_id=423512378]
@@ -937,13 +937,13 @@ layout_mode = 2
 layout_mode = 2
 theme_override_fonts/font = ExtResource("6_kyxq8")
 theme_override_font_sizes/font_size = 20
-text = "Tile properties:"
+text = "EDITOR_TILE_PROPERTIES"
 horizontal_alignment = 1
 
 [node name="IdLabel" type="Label" parent="CanvasLayer/SidePanel/VBox/PropsContainer" unique_id=1705931159]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("6_kyxq8")
-text = "Color:"
+text = "EDITOR_COLOR"
 
 [node name="ColorOption" type="OptionButton" parent="CanvasLayer/SidePanel/VBox/PropsContainer" unique_id=1504490784]
 layout_mode = 2
@@ -954,7 +954,7 @@ layout_mode = 2
 [node name="StartClosedCheck" type="CheckBox" parent="CanvasLayer/SidePanel/VBox/PropsContainer" unique_id=1957298487]
 layout_mode = 2
 button_pressed = true
-text = "Start Closed"
+text = "EDITOR_START_CLOSED"
 
 [node name="HSeparator" type="HSeparator" parent="CanvasLayer/SidePanel/VBox" unique_id=688953491]
 layout_mode = 2
@@ -966,7 +966,7 @@ layout_mode = 2
 layout_mode = 2
 theme_override_fonts/font = ExtResource("6_kyxq8")
 theme_override_font_sizes/font_size = 20
-text = "Using Echo?"
+text = "EDITOR_USING_ECHO"
 
 [node name="EchoParamsBox" type="HBoxContainer" parent="CanvasLayer/SidePanel/VBox/EchoSection" unique_id=1283277228]
 layout_mode = 2
@@ -1002,7 +1002,7 @@ theme_override_styles/normal = ExtResource("7_jdh12")
 theme_override_styles/pressed = ExtResource("8_fio7n")
 theme_override_styles/hover = ExtResource("9_xdf1u")
 theme_override_styles/disabled = ExtResource("10_jha66")
-text = "Play"
+text = "EDITOR_PLAY"
 
 [node name="SaveBtn" type="Button" parent="CanvasLayer/SidePanel/VBox" unique_id=1584762548]
 custom_minimum_size = Vector2(0, 40)
@@ -1013,7 +1013,7 @@ theme_override_styles/normal = ExtResource("7_jdh12")
 theme_override_styles/pressed = ExtResource("8_fio7n")
 theme_override_styles/hover = ExtResource("9_xdf1u")
 theme_override_styles/disabled = ExtResource("10_jha66")
-text = "Save"
+text = "EDITOR_SAVE"
 
 [node name="LoadBtn" type="Button" parent="CanvasLayer/SidePanel/VBox" unique_id=479996131]
 custom_minimum_size = Vector2(0, 40)
@@ -1024,7 +1024,7 @@ theme_override_styles/normal = ExtResource("7_jdh12")
 theme_override_styles/pressed = ExtResource("8_fio7n")
 theme_override_styles/hover = ExtResource("9_xdf1u")
 theme_override_styles/disabled = ExtResource("10_jha66")
-text = "Load"
+text = "EDITOR_LOAD"
 
 [node name="BackMenuBtn" type="Button" parent="CanvasLayer/SidePanel/VBox" unique_id=1877112097]
 custom_minimum_size = Vector2(0, 40)
@@ -1035,7 +1035,7 @@ theme_override_styles/normal = ExtResource("7_jdh12")
 theme_override_styles/pressed = ExtResource("8_fio7n")
 theme_override_styles/hover = ExtResource("9_xdf1u")
 theme_override_styles/disabled = ExtResource("10_jha66")
-text = "Back"
+text = "EDITOR_BACK"
 
 [node name="FileDialog" type="FileDialog" parent="CanvasLayer" unique_id=390561628]
 access = 1

@@ -75,32 +75,32 @@ alignment = 1
 custom_minimum_size = Vector2(300, 50)
 layout_mode = 2
 theme_type_variation = &"MainMenuButton"
-text = "Play"
+text = "MENU_PLAY"
 
 [node name="PlayCustomBtn" type="Button" parent="CenterContainer/Layout/MenuPanel/VBoxContainer" unique_id=341530850]
 visible = false
 custom_minimum_size = Vector2(300, 50)
 layout_mode = 2
 theme_type_variation = &"MainMenuButton"
-text = "Custom Level"
+text = "MENU_CUSTOM_LEVEL"
 
 [node name="EditorBtn" type="Button" parent="CenterContainer/Layout/MenuPanel/VBoxContainer" unique_id=1014337455]
 custom_minimum_size = Vector2(300, 50)
 layout_mode = 2
 theme_type_variation = &"MainMenuButton"
-text = "Editor"
+text = "MENU_EDITOR"
 
 [node name="SettingBtn" type="Button" parent="CenterContainer/Layout/MenuPanel/VBoxContainer" unique_id=218915054]
 custom_minimum_size = Vector2(300, 50)
 layout_mode = 2
 theme_type_variation = &"MainMenuButton"
-text = "Setting"
+text = "MENU_SETTING"
 
 [node name="QuitBtn" type="Button" parent="CenterContainer/Layout/MenuPanel/VBoxContainer" unique_id=1369485788]
 custom_minimum_size = Vector2(300, 50)
 layout_mode = 2
 theme_type_variation = &"MainMenuButton"
-text = "Quit"
+text = "MENU_QUIT"
 
 [node name="SettingPanel" type="PanelContainer" parent="CenterContainer/Layout" unique_id=1920031058]
 visible = false
@@ -118,7 +118,7 @@ alignment = 1
 layout_mode = 2
 theme_override_fonts/font = ExtResource("4_ct055")
 theme_override_font_sizes/font_size = 20
-text = "Master Volume:"
+text = "MENU_MASTER_VOL"
 
 [node name="MasterSlider" type="HSlider" parent="CenterContainer/Layout/SettingPanel/VBoxContainer" unique_id=935009378]
 custom_minimum_size = Vector2(260, 16)
@@ -131,7 +131,7 @@ value = 1.0
 layout_mode = 2
 theme_override_fonts/font = ExtResource("4_ct055")
 theme_override_font_sizes/font_size = 20
-text = "Music Volume:"
+text = "MENU_MUSIC_VOL"
 
 [node name="MusicSlider" type="HSlider" parent="CenterContainer/Layout/SettingPanel/VBoxContainer" unique_id=916890212]
 custom_minimum_size = Vector2(260, 16)
@@ -144,7 +144,7 @@ value = 1.0
 layout_mode = 2
 theme_override_fonts/font = ExtResource("4_ct055")
 theme_override_font_sizes/font_size = 20
-text = "SFX Volume:"
+text = "MENU_SFX_VOL"
 
 [node name="SFXSlider" type="HSlider" parent="CenterContainer/Layout/SettingPanel/VBoxContainer" unique_id=1426794287]
 custom_minimum_size = Vector2(260, 16)
@@ -153,12 +153,28 @@ max_value = 1.0
 step = 0.05
 value = 1.0
 
+[node name="LanguageLabel" type="Label" parent="CenterContainer/Layout/SettingPanel/VBoxContainer" unique_id=1512904321]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("4_ct055")
+theme_override_font_sizes/font_size = 20
+text = "MENU_LANGUAGE"
+
+[node name="LanguageOption" type="OptionButton" parent="CenterContainer/Layout/SettingPanel/VBoxContainer" unique_id=1512904322]
+custom_minimum_size = Vector2(260, 38)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+item_count = 2
+popup/item_0/text = "English"
+popup/item_0/id = 0
+popup/item_1/text = "Tiếng Việt"
+popup/item_1/id = 1
+
 [node name="BackBtn" type="Button" parent="CenterContainer/Layout/SettingPanel/VBoxContainer" unique_id=1878577771]
 custom_minimum_size = Vector2(260, 42)
 layout_mode = 2
 theme_type_variation = &"MainMenuButton"
 theme_override_font_sizes/font_size = 20
-text = "Back"
+text = "MENU_BACK"
 
 [connection signal="pressed" from="CenterContainer/Layout/MenuPanel/VBoxContainer/PlayOfficialBtn" to="." method="_on_play_official_btn_pressed"]
 [connection signal="pressed" from="CenterContainer/Layout/MenuPanel/VBoxContainer/PlayCustomBtn" to="." method="_on_play_custom_btn_pressed"]
@@ -168,4 +184,5 @@ text = "Back"
 [connection signal="value_changed" from="CenterContainer/Layout/SettingPanel/VBoxContainer/MasterSlider" to="." method="_on_master_slider_value_changed"]
 [connection signal="value_changed" from="CenterContainer/Layout/SettingPanel/VBoxContainer/MusicSlider" to="." method="_on_music_slider_value_changed"]
 [connection signal="value_changed" from="CenterContainer/Layout/SettingPanel/VBoxContainer/SFXSlider" to="." method="_on_sfx_slider_value_changed"]
+[connection signal="item_selected" from="CenterContainer/Layout/SettingPanel/VBoxContainer/LanguageOption" to="." method="_on_language_option_item_selected"]
 [connection signal="pressed" from="CenterContainer/Layout/SettingPanel/VBoxContainer/BackBtn" to="." method="_on_back_btn_pressed"]

@@ -33,6 +33,10 @@ window/size/window_width_override=960
 window/size/window_height_override=640
 window/stretch/mode="canvas_items"
 
+[internationalization]
+
+locale/translations=PackedStringArray("res://translations/translations.en.translation", "res://translations/translations.vi.translation")
+
 [rendering]
 
 environment/defaults/default_clear_color=Color(0.0470588, 0.0666667, 0.101961, 1)

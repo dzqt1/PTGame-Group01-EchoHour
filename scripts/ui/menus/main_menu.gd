@@ -8,6 +8,7 @@ const LEVEL_SELECT_SCENE = preload("res://scenes/ui/menus/level_select_panel.tsc
 @onready var master_slider: HSlider = $CenterContainer/Layout/SettingPanel/VBoxContainer/MasterSlider
 @onready var music_slider: HSlider = $CenterContainer/Layout/SettingPanel/VBoxContainer/MusicSlider
 @onready var sfx_slider: HSlider = $CenterContainer/Layout/SettingPanel/VBoxContainer/SFXSlider
+@onready var language_option: OptionButton = $CenterContainer/Layout/SettingPanel/VBoxContainer/LanguageOption
 
 @onready var master_bus_idx: int = AudioServer.get_bus_index("Master")
 @onready var music_bus_idx: int = AudioServer.get_bus_index("Music")
@@ -19,6 +20,9 @@ func _ready() -> void:
 	master_slider.value = db_to_linear(AudioServer.get_bus_volume_db(master_bus_idx))
 	music_slider.value = db_to_linear(AudioServer.get_bus_volume_db(music_bus_idx))
 	sfx_slider.value = db_to_linear(AudioServer.get_bus_volume_db(sfx_bus_idx))
+	var current_locale := TranslationServer.get_locale().get_slice("_", 0)
+	var locale_idx := GameSession.SUPPORTED_LOCALES.find(current_locale)
+	language_option.selected = locale_idx if locale_idx != -1 else 0
 	
 func _on_play_official_btn_pressed() -> void:
 	_show_level_select()
@@ -63,6 +67,10 @@ func _on_music_slider_value_changed(value: float) -> void:
 
 func _on_sfx_slider_value_changed(value: float) -> void:
 	_set_bus_volume(sfx_bus_idx, value)
+
+func _on_language_option_item_selected(index: int) -> void:
+	if index >= 0 and index < GameSession.SUPPORTED_LOCALES.size():
+		GameSession.set_locale(GameSession.SUPPORTED_LOCALES[index])
 
 func _set_bus_volume(bus_index: int, linear_value: float) -> void:
 	AudioServer.set_bus_volume_db(bus_index, linear_to_db(linear_value))

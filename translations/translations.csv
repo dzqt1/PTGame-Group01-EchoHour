@@ -1,0 +1,58 @@
+keys,en,vi
+MENU_PLAY,Play,Chơi
+MENU_CUSTOM_LEVEL,Custom Level,Màn tùy chỉnh
+MENU_EDITOR,Editor,Tạo màn
+MENU_SETTING,Setting,Cài đặt
+MENU_QUIT,Quit,Thoát
+MENU_MASTER_VOL,Master Volume:,Âm lượng chung:
+MENU_MUSIC_VOL,Music Volume:,Nhạc nền:
+MENU_SFX_VOL,SFX Volume:,Hiệu ứng âm thanh:
+MENU_LANGUAGE,Language:,Ngôn ngữ:
+MENU_BACK,Back,Quay lại
+LEVEL_SELECT_TITLE,SELECT LEVEL,CHỌN LEVEL
+LEVEL_CHAPTER,Chapter %s,Chương %s
+LEVEL_LOCKED_TOOLTIP,Clear the previous level to unlock,Vượt qua màn trước để mở khóa
+PAUSE_TITLE,PAUSED,TẠM DỪNG
+PAUSE_RESUME,Resume,Tiếp tục
+PAUSE_LEVEL_SELECT,Level Select,Chọn màn
+PAUSE_MAIN_MENU,Main Menu,Menu chính
+PAUSE_BACK_EDITOR,Back to Editor,Về trình tạo màn
+RESULT_VICTORY,VICTORY!,CHIẾN THẮNG!
+RESULT_DEFEAT,DEFEAT,THẤT BẠI
+RESULT_COMPLETED_LEVEL,Completed\n%s,Hoàn thành\n%s
+RESULT_COMPLETED_DEFAULT,Level Completed!,Hoàn thành màn chơi!
+RESULT_DEFEAT_DEFAULT,Time paradox! Try again.,Nghịch lý thời gian! Thử lại nhé.
+RESULT_RETRY,Retry,Chơi lại
+RESULT_NEXT_LEVEL,Next Level,Màn tiếp
+EDITOR_TITLE,LEVEL EDITOR,TRÌNH TẠO MÀN
+EDITOR_LEVEL_NAME,Level name:,Tên màn:
+EDITOR_LEVEL_NAME_PLACEHOLDER,Level name,Nhập tên màn
+EDITOR_LEVEL_SIZE,Level size:,Kích thước màn:
+EDITOR_RESIZE,Resize,Đổi cỡ
+EDITOR_SELECT_TILE,Select tile:,Chọn ô:
+EDITOR_TILE_NORMAL,normal,nền thường
+EDITOR_TILE_LADDER,ladder,thang
+EDITOR_TILE_BUTTON,button,nút bấm
+EDITOR_TILE_DOOR,door,cửa
+EDITOR_TILE_TRAPDOOR,trapdoor,cửa sập
+EDITOR_TILE_GOAL,goal,đích
+EDITOR_TILE_PLAYER_SPAWN,player_spawn,vị trí người chơi
+EDITOR_TILE_PROPERTIES,Tile properties:,Thuộc tính ô:
+EDITOR_COLOR,Color:,Màu sắc:
+EDITOR_START_CLOSED,Start Closed,Đóng sẵn
+EDITOR_USING_ECHO,Using Echo?,Dùng Echo?
+EDITOR_PLAY,Play,Chơi thử
+EDITOR_SAVE,Save,Lưu
+EDITOR_LOAD,Load,Tải
+EDITOR_BACK,Back,Quay lại
+EDITOR_LEAVE_TITLE,LEAVE EDITOR?,RỜI TRÌNH TẠO MÀN?
+EDITOR_LEAVE_MSG,"Your current level data will be lost.\nAre you sure you want to go back?","Dữ liệu màn chơi hiện tại sẽ bị mất.\nBạn có chắc chắn muốn quay lại?"
+EDITOR_CANCEL,Cancel,Hủy
+EDITOR_LEAVE,Leave,Rời đi
+HINT_ARROWS,ARROWS,PHÍM MŨI TÊN
+HINT_TO_MOVE,to move,để di chuyển
+HINT_TO_REWIND,to rewind,để quay lại
+HINT_TO_RESET,to reset,để đặt lại
+LVL_0_1_NAME,0-1: Moving Tutorial,0-1: Hướng dẫn di chuyển
+LVL_0_2_NAME,0-2: Button Tutorial,0-2: Hướng dẫn nút bấm
+LVL_0_3_NAME,0-3: Multiple Buttons,0-3: Nhiều nút bấm

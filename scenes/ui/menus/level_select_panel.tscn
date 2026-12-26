@@ -1,10 +1,10 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://bg8v1eayvm7vj"]
 
-[ext_resource type="Theme" path="res://assets/ui/ui_theme.tres" id="1_theme"]
-[ext_resource type="Script" path="res://scripts/ui/menus/level_select_panel.gd" id="2_script"]
-[ext_resource type="FontFile" path="res://assets/fonts/peaberry - kinda bit-y/PeaberryBase.ttf" id="3_font"]
+[ext_resource type="Theme" uid="uid://cjej2ijijij8r" path="res://assets/ui/ui_theme.tres" id="1_theme"]
+[ext_resource type="Script" uid="uid://dijkbstor8j00" path="res://scripts/ui/menus/level_select_panel.gd" id="2_script"]
+[ext_resource type="FontFile" uid="uid://dfqdcpmsjtqu5" path="res://assets/fonts/peaberry - kinda bit-y/PeaberryBase.ttf" id="3_font"]
 
-[node name="LevelSelectPanel" type="Control"]
+[node name="LevelSelectPanel" type="Control" unique_id=1894313297]
 visible = false
 layout_mode = 3
 anchors_preset = 15
@@ -15,7 +15,7 @@ grow_vertical = 2
 theme = ExtResource("1_theme")
 script = ExtResource("2_script")
 
-[node name="Dim" type="ColorRect" parent="."]
+[node name="Dim" type="ColorRect" parent="." unique_id=1476769712]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -24,7 +24,7 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 0.6)
 
-[node name="CenterContainer" type="CenterContainer" parent="."]
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=2003293378]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -35,32 +35,32 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="Panel" type="PanelContainer" parent="CenterContainer"]
+[node name="Panel" type="PanelContainer" parent="CenterContainer" unique_id=2086627975]
 layout_mode = 2
 theme_type_variation = &"OrnatePanel"
 
-[node name="VBox" type="VBoxContainer" parent="CenterContainer/Panel"]
+[node name="VBox" type="VBoxContainer" parent="CenterContainer/Panel" unique_id=1445003345]
 layout_mode = 2
 theme_override_constants/separation = 16
 alignment = 1
 
-[node name="Header" type="Label" parent="CenterContainer/Panel/VBox"]
+[node name="Header" type="Label" parent="CenterContainer/Panel/VBox" unique_id=893754925]
 layout_mode = 2
 theme_override_colors/font_shadow_color = Color(0, 0, 0, 0)
 theme_override_fonts/font = ExtResource("3_font")
 theme_override_font_sizes/font_size = 30
-text = "SELECT LEVEL"
+text = "LEVEL_SELECT_TITLE"
 horizontal_alignment = 1
 
-[node name="Chapters" type="VBoxContainer" parent="CenterContainer/Panel/VBox"]
+[node name="Chapters" type="VBoxContainer" parent="CenterContainer/Panel/VBox" unique_id=1230322516]
 layout_mode = 2
 theme_override_constants/separation = 14
 alignment = 1
 
-[node name="BackButton" type="Button" parent="CenterContainer/Panel/VBox"]
+[node name="BackButton" type="Button" parent="CenterContainer/Panel/VBox" unique_id=935555736]
 custom_minimum_size = Vector2(200, 42)
 layout_mode = 2
 size_flags_horizontal = 4
 theme_type_variation = &"MainMenuButton"
 theme_override_font_sizes/font_size = 20
-text = "Back"
+text = "MENU_BACK"

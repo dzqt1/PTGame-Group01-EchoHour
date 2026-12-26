@@ -1,5 +1,5 @@
 {
-	"level_name": "0-3: Multiple Buttons",
+	"level_name": "LVL_0_3_NAME",
 	"echo_config": {
 		"enabled": true,
 		"echo_delay": 3,
@@ -8,11 +8,11 @@
 	"hints": [
 		{
 			"key": "Z",
-			"text": "to rewind"
+			"text": "HINT_TO_REWIND"
 		},
 		{
 			"key": "R",
-			"text": "to reset"
+			"text": "HINT_TO_RESET"
 		}
 	],
 	"width": 12,

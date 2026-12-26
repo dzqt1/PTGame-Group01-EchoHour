@@ -73,11 +73,24 @@ class LockIcon:
 @onready var back_button: Button = $CenterContainer/Panel/VBox/BackButton
 
 var _level_buttons: Dictionary = {}
+var _chapter_titles: Dictionary = {}
 
 func _ready() -> void:
 	back_button.pressed.connect(close)
 	_build_chapters()
 	visible = false
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_TRANSLATION_CHANGED and is_node_ready():
+		_update_texts()
+
+func _update_texts() -> void:
+	for chapter in _chapter_titles:
+		var title_label: Label = _chapter_titles[chapter]
+		title_label.text = tr("LEVEL_CHAPTER") % chapter
+	for button in _level_buttons.values():
+		if button.disabled:
+			button.tooltip_text = tr("LEVEL_LOCKED_TOOLTIP")
 
 func open() -> void:
 	visible = true
@@ -118,12 +131,13 @@ func _create_chapter_section(chapter: String, levels: Array) -> VBoxContainer:
 
 	var title := Label.new()
 	title.name = "Title"
-	title.text = "Chapter %s" % chapter
+	title.text = tr("LEVEL_CHAPTER") % chapter
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	title.add_theme_font_override("font", get_theme_font("font", "Button"))
 	title.add_theme_font_size_override("font_size", 22)
 	title.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0))
 	section.add_child(title)
+	_chapter_titles[chapter] = title
 
 	var row := HBoxContainer.new()
 	row.name = "Levels"
@@ -149,7 +163,7 @@ func _apply_level_state(button: Button, level_path: String, level_id: String) ->
 		return
 	button.text = ""
 	button.disabled = true
-	button.tooltip_text = "Clear the previous level to unlock"
+	button.tooltip_text = tr("LEVEL_LOCKED_TOOLTIP")
 
 	var lock_icon := LockIcon.new()
 	lock_icon.color = get_theme_color("font_disabled_color", "Button")

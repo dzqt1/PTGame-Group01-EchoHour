@@ -54,14 +54,13 @@ theme_override_constants/separation = 4
 [node name="TitleLabel" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/HeaderBox" unique_id=204041248]
 layout_mode = 2
 theme_override_font_sizes/font_size = 60
-text = "VICTORY!"
+text = "RESULT_VICTORY"
 horizontal_alignment = 1
 
 [node name="MessageLabel" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/HeaderBox" unique_id=1085944965]
 layout_mode = 2
 theme_override_font_sizes/font_size = 32
-text = "Level Completed!\\n
-"
+text = "RESULT_COMPLETED_DEFAULT"
 horizontal_alignment = 1
 autowrap_mode = 2
 
@@ -72,14 +71,14 @@ theme_override_constants/separation = 10
 [node name="RetryButton" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/ButtonBox" unique_id=342761588]
 layout_mode = 2
 theme_override_font_sizes/font_size = 20
-text = "Retry"
+text = "RESULT_RETRY"
 
 [node name="NextLevelButton" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/ButtonBox" unique_id=393750917]
 layout_mode = 2
 theme_override_font_sizes/font_size = 20
-text = "Next Level"
+text = "RESULT_NEXT_LEVEL"
 
 [node name="MainMenuButton" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/ButtonBox" unique_id=235848984]
 layout_mode = 2
 theme_override_font_sizes/font_size = 20
-text = "Main Menu"
+text = "PAUSE_MAIN_MENU"

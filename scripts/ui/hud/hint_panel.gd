@@ -17,10 +17,10 @@ func set_hints(hints: Array) -> void:
 		var key_text := ""
 		var text := ""
 		if typeof(hint) == TYPE_DICTIONARY:
-			key_text = str(hint.get("key", ""))
-			text = str(hint.get("text", ""))
+			key_text = tr(str(hint.get("key", "")))
+			text = tr(str(hint.get("text", "")))
 		elif typeof(hint) == TYPE_STRING:
-			text = str(hint)
+			text = tr(str(hint))
 		if key_text == "" and text == "":
 			continue
 

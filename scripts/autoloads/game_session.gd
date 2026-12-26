@@ -3,6 +3,9 @@ extends Node
 const CUSTOM_LEVEL_DIR = "user://custom_levels/"
 const TEMP_TEST_PATH = "user://custom_levels/_temp_test.json"
 const PROGRESS_PATH = "user://progress.cfg"
+const SETTINGS_PATH = "user://settings.cfg"
+
+const SUPPORTED_LOCALES: Array[String] = ["en", "vi"]
 
 var current_level_path: String = "res://levels/level_0-1.json"
 var is_testing_from_editor: bool = false
@@ -27,7 +30,27 @@ func _ready() -> void:
 	# Đảm bảo thư mục lưu level của người chơi luôn tồn tại
 	if not DirAccess.dir_exists_absolute(CUSTOM_LEVEL_DIR):
 		DirAccess.make_dir_recursive_absolute(CUSTOM_LEVEL_DIR)
+	_load_settings()
 	_load_progress()
+
+func _load_settings() -> void:
+	var cfg := ConfigFile.new()
+	if cfg.load(SETTINGS_PATH) != OK:
+		return
+	var saved_locale := str(cfg.get_value("localization", "locale", "en"))
+	if saved_locale in SUPPORTED_LOCALES:
+		TranslationServer.set_locale(saved_locale)
+
+func set_locale(locale: String) -> void:
+	if locale not in SUPPORTED_LOCALES:
+		return
+	TranslationServer.set_locale(locale)
+	var cfg := ConfigFile.new()
+	cfg.load(SETTINGS_PATH)
+	cfg.set_value("localization", "locale", locale)
+	var err := cfg.save(SETTINGS_PATH)
+	if err != OK:
+		push_error("Could not save settings: %s" % error_string(err))
 
 func _load_progress() -> void:
 	cleared_levels.clear()

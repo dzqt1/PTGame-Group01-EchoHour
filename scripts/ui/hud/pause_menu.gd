@@ -16,10 +16,17 @@ var _level_select_panel: Control
 
 func _ready() -> void:
 	visible = false
-	main_menu_button.text = "Back to Editor" if GameSession.is_testing_from_editor else "Main Menu"
+	_update_texts()
 	resume_button.pressed.connect(func(): resume_pressed.emit())
 	level_select_button.pressed.connect(_show_level_select)
 	main_menu_button.pressed.connect(func(): main_menu_pressed.emit())
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_TRANSLATION_CHANGED and is_node_ready():
+		_update_texts()
+
+func _update_texts() -> void:
+	main_menu_button.text = tr("PAUSE_BACK_EDITOR") if GameSession.is_testing_from_editor else tr("PAUSE_MAIN_MENU")
 
 func _show_level_select() -> void:
 	if _level_select_panel == null:

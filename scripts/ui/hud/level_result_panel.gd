@@ -13,15 +13,22 @@ signal main_menu_pressed
 
 func _ready() -> void:
 	visible = false
-	main_menu_button.text = "Back to Editor" if GameSession.is_testing_from_editor else "Main Menu"
+	_update_texts()
 	retry_button.pressed.connect(func(): retry_pressed.emit())
 	next_level_button.pressed.connect(func(): next_level_pressed.emit())
 	main_menu_button.pressed.connect(func(): main_menu_pressed.emit())
 
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_TRANSLATION_CHANGED and is_node_ready():
+		_update_texts()
+
+func _update_texts() -> void:
+	main_menu_button.text = tr("PAUSE_BACK_EDITOR") if GameSession.is_testing_from_editor else tr("PAUSE_MAIN_MENU")
+
 func show_victory(level_name: String, can_next_level: bool) -> void:
-	title_label.text = "VICTORY!"
+	title_label.text = tr("RESULT_VICTORY")
 	title_label.modulate = Color(0.45, 0.95, 0.55)
-	message_label.text = "Completed\n" + level_name if level_name != "" else "Level Completed!"
+	message_label.text = tr("RESULT_COMPLETED_LEVEL") % tr(level_name) if level_name != "" else tr("RESULT_COMPLETED_DEFAULT")
 	retry_button.visible = false
 	next_level_button.visible = true
 	next_level_button.disabled = not can_next_level
@@ -29,9 +36,9 @@ func show_victory(level_name: String, can_next_level: bool) -> void:
 	visible = true
 
 func show_defeat(reason: String = "") -> void:
-	title_label.text = "DEFEAT"
+	title_label.text = tr("RESULT_DEFEAT")
 	title_label.modulate = Color(1.0, 0.4, 0.4)
-	message_label.text = reason if reason != "" else "Time paradox! Try again."
+	message_label.text = tr(reason) if reason != "" else tr("RESULT_DEFEAT_DEFAULT")
 	retry_button.visible = true
 	next_level_button.visible = false
 	main_menu_button.visible = true
